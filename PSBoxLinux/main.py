@@ -145,7 +145,7 @@ class MainForm():
         while(True):
             time.sleep(1)
             try:
-                boottime=(datetime.datetime.now()-self.PSBoxStartTime).seconds
+                boottime=(datetime.datetime.now()-datetime.datetime.fromtimestamp(psutil.boot_time())).seconds
                 m,s=divmod(boottime,60)
                 h,m=divmod(m,60)
                 ttt=str(h)+"h"+str(m)+"m"+str(s)+"s"
