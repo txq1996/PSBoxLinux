@@ -153,7 +153,6 @@ class MainForm():
         while (True):
             time.sleep(1)
             try:
-<<<<<<< HEAD
                 boottime = (datetime.datetime.now() - datetime.datetime.fromtimestamp(psutil.boot_time())).seconds
                 m, s = divmod(boottime, 60)
                 h, m = divmod(m, 60)
@@ -169,33 +168,12 @@ class MainForm():
                         self.Btn_CPUTemp.config(bg="red", fg='white')
                         self.Log_Error('CPU温度过高:' + str(self.CPUCoreTemp))
                     self.temperr = 0
-            except:
-                self.temperr = self.temperr + 1
-                self.Log_Error("温度读取错误:%d/5" % self.temperr)
-
-    # 摄像头测试
-=======
-                boottime=(datetime.datetime.now()-datetime.datetime.fromtimestamp(psutil.boot_time())).seconds
-                m,s=divmod(boottime,60)
-                h,m=divmod(m,60)
-                ttt=str(h)+"h"+str(m)+"m"+str(s)+"s"
-                TEXT =  "启动时间:"+ttt+"  CPU使用率:"+str(psutil.cpu_percent())+"%"
-                self.LAB_Title.config(text= TEXT)
-                if(self.temperr<5):
-                    self.CPUCoreTemp=int(os.popen(PyUtil.Config.Read("command","getcpucoretemp")).read())
-                    if(self.MaxCPUCoreTemp<self.CPUCoreTemp):
-                        self.MaxCPUCoreTemp=self.CPUCoreTemp
-                    self.Btn_CPUTemp.config(text="CPU温度\n"+str(self.CPUCoreTemp)+" Max:"+str(self.MaxCPUCoreTemp))
-                    if(self.CPUCoreTemp>int(PyUtil.Config.Read("psbox","cpuwarntemp"))):
-                        self.Btn_CPUTemp.config(bg="red",fg='white')
-                        self.Log_Error('CPU温度过高:'+str(self.CPUCoreTemp))
-                    self.temperr=0
             except :
                 self.temperr=self.temperr+1
                 self.Log_Error("温度读取错误:%d/5"%self.temperr)
 
     #摄像头测试
->>>>>>> d5cf9564c56dc92df6ac5fdc4e76190b0d1c6138
+
     def CarmeaTest(self):
         code, ref = subprocess.getstatusoutput('python3 cameratest.py')
         if (code != 0):
