@@ -283,7 +283,8 @@ class MainForm():
     def Start_Test(self):
         #os.system("zenity --entry")
         #测试员
-        code1, ref1 = subprocess.getstatusoutput('zenity --entry --title="测试员" --text="请输入测试员"')
+        code1, ref1 = subprocess.getstatusoutput('kdialog --inputbox "测试" >/tmp/aa')
+        ref1=io.open("/tmp/aa").read()
         if (code1 != 0):
             self.BtnStartTest.config(bg="red", fg='white')
             self.Log_Error('测试员信息输入错误')
@@ -294,7 +295,9 @@ class MainForm():
             self.TXT_User.insert(tkinter.END, ref1)
 
         #SN
-        code2, ref2 = subprocess.getstatusoutput('zenity --entry --title="主机SN" --text="请输入主机SN" --width 300')
+        code2, ref2 = subprocess.getstatusoutput('kdialog --inputbox "测试" >/tmp/aa')
+        ref2=io.open("/tmp/aa").read()
+
         if (code2 != 0):
             self.BtnStartTest.config(bg="red", fg='white')
             self.Log_Error('SN输入错误')
