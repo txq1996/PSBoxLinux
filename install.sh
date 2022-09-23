@@ -11,7 +11,7 @@ $yum || yum="apt"
 
 echo $passwd | sudo -S $yum update
 #echo $passwd | sudo -S $yum upgrade -y
-echo $passwd | sudo -S $yum install kdialog python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk python3-opencv lm-sensors stress -y
+echo $passwd | sudo -S $yum install kdialog jq python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk python3-opencv lm-sensors stress -y
 
 echo $passwd | sudo -S rm -rf $psboxlinuxpath
 unzip -o PSBoxLinux.zip  -d $psboxlinuxpath

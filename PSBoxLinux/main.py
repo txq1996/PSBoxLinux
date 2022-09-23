@@ -116,10 +116,15 @@ class MainForm():
                                             command=self.CarmeaTest)
         self.BtnCameraTest.place(x=460, y=130, width=140, height=70)
 
-        # 开始测试  功能没写
+        # Samrt
+        self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke",
+                                           command=self.diskSmart)
+        self.BTN_diskinifo.place(x=610, y=130, width=140, height=70)
+
+        # 开始测试
         self.BtnStartTest = tkinter.Button(self.Form, text="开始测试", font=DefFont, bg="whitesmoke",
                                            command=self.Start_Test)
-        self.BtnStartTest.place(x=610, y=130, width=140, height=70)
+        self.BtnStartTest.place(x=760, y=130, width=140, height=70)
 
         # 清除并关机
         self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",
@@ -138,6 +143,7 @@ class MainForm():
 
     def SubTestThread(self):
         # 自动开始测试
+        self.diskSmart()
         if (os.path.exists("首件信息.txt")):
             self.BTN_pzhd.config(text="配置核对", command=self.CheckInfo)
             self.CheckInfo()
@@ -222,6 +228,16 @@ class MainForm():
             self.Log_Info(ref)
         else:
             self.BTN_OSActive.config(bg="red", fg='white')
+            self.Log_Error(ref)
+
+    #smart测试
+    def diskSmart(self):
+        code, ref = subprocess.getstatusoutput("bash sh/diskinfo.sh")
+        if (code == 0):
+            self.BTN_diskinifo.config(bg="green", fg='white')
+            self.Log_Info(ref)
+        else:
+            self.BTN_diskinifo.config(bg="red", fg='white')
             self.Log_Error(ref)
 
     # 配置检测
