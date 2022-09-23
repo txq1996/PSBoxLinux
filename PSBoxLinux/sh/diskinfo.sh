@@ -12,6 +12,8 @@ do
 		if((power_Conut >= standardNumbers));then
 		  echo $line使用次数超标!使用次数:$power_Conut次
 		  pass=1
+		else
+		  echo $line使用次数:$power_Conut次
 		fi
 
 	#判断使用时长是否超标
@@ -19,6 +21,8 @@ do
 	if (( power_Time >= standardTime)); then
 	    echo $line使用时长超标!使用时间:$power_Time小时
 	    pass=1
+	else
+	  echo $line使用时长:$power_Time小时
 	fi
 done
 exit $pass
