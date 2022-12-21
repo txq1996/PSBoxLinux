@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest  
+    steps:
+    
+    - name: Checkout
+      uses: actions/checkout@v3
+
+
+    - name: 打包
+      run: |
+        cd PSBoxLinux
+        zip -r ../PSBoxLinux.zip *
+        cd ..
+        zip -r Release.zip PSBoxLinux.zip install.sh
+
+    - name: 上传Release
+      uses: softprops/action-gh-release@v1
+      with:
+          tag_name: Release
+          files: Release.zip
+    
