@@ -15,6 +15,7 @@ jobs:
     - name: Generate release tag
       id: tag
       run: |
+        cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
         echo "::set-output name=release_tag::UserBuild_$(date +"%Y.%m.%d_%H-%M")"
 
 
