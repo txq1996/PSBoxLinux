@@ -23,11 +23,11 @@ jobs:
         cd PSBoxLinux
         zip -r ../PSBoxLinux.zip *
         cd ..
-        zip -r Release.zip PSBoxLinux.zip install.sh
+        zip -r ${{ steps.tag.outputs.release_tag }}.zip PSBoxLinux.zip install.sh
 
     - name: 上传Release
       uses: softprops/action-gh-release@v1
       with:
           tag_name: ${{ steps.tag.outputs.release_tag }}
-          files: Release.zip
+          files: ${{ steps.tag.outputs.release_tag }}.zip
     
