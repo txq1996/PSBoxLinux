@@ -16,7 +16,7 @@ jobs:
       id: tag
       run: |
         cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
-        echo "::set-output name=release_tag::UserBuild_$(date +"%Y.%m.%d_%H-%M")"
+        echo "::set-output name=release_tag::UserBuild_$(date +"%Y.%m.%d_%H-%M-%S")"
 
 
     - name: 打包
