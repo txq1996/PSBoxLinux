@@ -16,7 +16,7 @@ jobs:
       id: tag
       run: |
         cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
-        echo "{release_tag}={UserBuild_$(date +"%Y.%m.%d_%H-%M-%S")}" >> $GITHUB_OUTPUT
+        echo "release_tag=UserBuild_$(date +"%Y.%m.%d_%H-%M-%S")" >> $GITHUB_OUTPUT
 
 
 
