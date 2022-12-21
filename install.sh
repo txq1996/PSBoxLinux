@@ -43,3 +43,4 @@ chmod 777 -R $psboxlinuxpath
 echo "$psboxlinxdesktop"
 echo $passwd | sudo -S cp "$psboxlinxdesktop" $psboxlinuxstartup && echo "启动项创建成功!"
 sleep 10
+
