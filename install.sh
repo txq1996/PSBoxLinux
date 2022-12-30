@@ -11,7 +11,7 @@ $yum || yum="apt"
 
 echo $passwd | sudo -S $yum update
 #echo $passwd | sudo -S $yum upgrade -y
-echo $passwd | sudo -S $yum install kdialog jq smartmontools python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk python3-opencv lm-sensors stress -y || echo 组件安装失败
+echo $passwd | sudo -S $yum install scrot kdialog jq smartmontools python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk python3-opencv lm-sensors stress -y || echo 组件安装失败
 echo $passwd | sudo -S rm -rf $psboxlinuxpath
 unzip -o PSBoxLinux.zip  -d $psboxlinuxpath
 
@@ -38,9 +38,9 @@ echo $passwd | sudo -S rm -rf $psboxlinuxpath
 echo $passwd | sudo -S killall python3
 EOF
 
-chmod 777 "$psboxlinxdesktop"
-chmod 777 -R $psboxlinuxpath
+chmod 755 -R "$psboxlinuxpath/"
+chmod +x "$psboxlinxdesktop"
+chmod +x "$psboxlinuxpath/sh/*.sh"
 echo "$psboxlinxdesktop"
 echo $passwd | sudo -S cp "$psboxlinxdesktop" $psboxlinuxstartup && echo "启动项创建成功!"
-sleep 10
 
