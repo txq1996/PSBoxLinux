@@ -220,10 +220,10 @@ class MainForm():
     def USBTest(self):
         code, ref = subprocess.getstatusoutput("bash sh/USBCheck.sh")
         if (code == 0):
-            self.BTN_diskinifo.config(bg="green", fg='white')
+            self.BTN_USB.config(bg="green", fg='white')
             self.Log_Info(ref)
         else:
-            self.BTN_diskinifo.config(bg="red", fg='white')
+            self.BTN_USB.config(bg="red", fg='white')
             self.Log_Error(ref)
 
     # 激活信息
@@ -348,10 +348,10 @@ class MainForm():
     def DVDTest(self):
         code, ref = subprocess.getstatusoutput("bash sh/DVDCheck.sh")
         if (code == 0):
-            self.BTN_diskinifo.config(bg="green", fg='white')
+            self.BTN_DvdTest.config(bg="green", fg='white')
             self.Log_Info(ref)
         else:
-            self.BTN_diskinifo.config(bg="red", fg='white')
+            self.BTN_DvdTest.config(bg="red", fg='white')
             self.Log_Error(ref)
 
     def Log_Error(self, logmsg):
