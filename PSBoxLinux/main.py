@@ -328,7 +328,6 @@ class MainForm():
             self.TXT_SN.delete('1.0', tkinter.END)
             self.TXT_SN.insert('insert', ref2)
 
-
     # 上传测试日志
     def UpLoadTestLog(self):
         CDK = ""
@@ -336,10 +335,20 @@ class MainForm():
         HWINFO = io.open("当前信息.txt").read()
         HWHealth = self.LAB_Title.cget("text") + self.Btn_CPUTemp.cget("text")
         SoftInfo = "" + "\n测试员：" + self.TXT_User.get("1.0", tkinter.END).strip()
-        if (MES.UploadTestLog(SN=SN, HWHealth=HWHealth, CDK=CDK, SoftInfo=SoftInfo, HWInfo=HWINFO)):
-            self.Log_Info("测试日志上传成功")
-            self.BTN_UploadTestLog.config(bg="green", fg='white')
+        code, ref = subprocess.getstatusoutput("bash sh/Upload.sh "+SN)
+        if (code == 0):
+            self.Log_Info("测试截图上传成功")
         else:
+            self.Log_Error("测试截图上传失败\n"+ref)
+            return
+        try:
+            if (MES.UploadTestLog(SN=SN, HWHealth=HWHealth, CDK=CDK, SoftInfo=SoftInfo, HWInfo=HWINFO)):
+                self.Log_Info("测试日志上传成功")
+                self.BTN_UploadTestLog.config(bg="green", fg='white')
+            else:
+                self.Log_Error("测试日志上传失败")
+                self.BTN_UploadTestLog.config(bg="red", fg='white')
+        except:
             self.Log_Error("测试日志上传失败")
             self.BTN_UploadTestLog.config(bg="red", fg='white')
             
