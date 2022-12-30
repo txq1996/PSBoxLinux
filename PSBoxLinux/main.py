@@ -93,6 +93,12 @@ class MainForm():
                                           command=self.BtnCPUTempPress)
         self.Btn_CPUTemp.place(x=760, y=50, width=140, height=70)
 
+        
+        #DVD测试
+        self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD测试", font=DefFont, bg="whitesmoke",
+                                                command=self.DVDTest)
+        self.BTN_DvdTest.place(x=910, y=50, width=140, height=70)
+        
         # 上传测试日志
         self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke",
                                                 command=self.UpLoadTestLog)
@@ -212,13 +218,13 @@ class MainForm():
 
     # USB测试
     def USBTest(self):
-        usb = os.popen("lsscsi  | grep USB").read();
-        ref = tkinter.messagebox.askquestion(title="提示", message="检测到以下USB设备，是否通过？\n" + usb)
-        self.Log_Info("找到以下USB设备\n" + usb)
-        if (ref == 'yes'):
-            self.BTN_USB.config(bg="green", fg='white')
+        code, ref = subprocess.getstatusoutput("bash sh/USBCheck.sh")
+        if (code == 0):
+            self.BTN_diskinifo.config(bg="green", fg='white')
+            self.Log_Info(ref)
         else:
-            self.BTN_USB.config(bg="red", fg='white')
+            self.BTN_diskinifo.config(bg="red", fg='white')
+            self.Log_Error(ref)
 
     # 激活信息
     def Active(self):
@@ -336,6 +342,17 @@ class MainForm():
         else:
             self.Log_Error("测试日志上传失败")
             self.BTN_UploadTestLog.config(bg="red", fg='white')
+            
+            
+    # DVD测试
+    def DVDTest(self):
+        code, ref = subprocess.getstatusoutput("bash sh/DVDCheck.sh")
+        if (code == 0):
+            self.BTN_diskinifo.config(bg="green", fg='white')
+            self.Log_Info(ref)
+        else:
+            self.BTN_diskinifo.config(bg="red", fg='white')
+            self.Log_Error(ref)
 
     def Log_Error(self, logmsg):
         LogMsg = PyUtil.DatetimeNowStr() + "-[ERROR]:" + str(logmsg)
