@@ -17,6 +17,7 @@ unzip -o PSBoxLinux.zip  -d $psboxlinuxpath
 
 cat > $psboxlinuxpath/psboxlinux.sh << EOF
 #!/bin/sh
+echo $passwd | sudo -S pulseaudio --start --log-target=syslog
 cd $psboxlinuxpath
 echo $passwd | sudo -S python3 main.py
 EOF
