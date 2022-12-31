@@ -5,7 +5,7 @@ FindNum=`find /media/ -maxdepth 3 -name 'A2D8A6E2-1A3A-896A-14A2-62DA54DAEB89' |
 
 if ((FindNum >= CheckUSBNum)); then
 	echo USB检测通过；找到USB数量:$FindNum / $CheckUSBNum
-	pass=0
+	Pass=0
 else 
 	echo USB检测失败；找到USB数量:$FindNum / $CheckUSBNum
 fi
