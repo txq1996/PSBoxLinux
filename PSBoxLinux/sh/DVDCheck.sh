@@ -5,7 +5,7 @@ FindNum=`find /media/ -maxdepth 3 -name 'DVD根目录文件，请修改为DVD根
 
 if ((FindNum >= CheckDVDNum)); then
 	echo DVD检测通过；找到DVD数量:$FindNum / $CheckDVDNum
-	pass=0
+	Pass=0
 else 
 	echo DVD检测失败；找到DVD数量:$FindNum / $CheckDVDNum
 fi
