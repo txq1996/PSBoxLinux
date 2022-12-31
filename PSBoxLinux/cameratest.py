@@ -1,46 +1,47 @@
-import cv2
 import tkinter
 import PIL.Image
 import PIL.ImageTk
+import subprocess
 
-def Capture():
-  cap = cv2.VideoCapture(0)
-  if(cap.isOpened()==False):
-    print("摄像头调用失败")
-    exit(1)
-  ret, frame = cap.read()
-  frame = cv2.flip(frame, 1)
-  cv2.imwrite("/tmp/capture.png", frame) # 保存路径
-  cap.release()
+class MainForm():
+    def __init__(self):
+        self.photo=None
+        self.image_Label=None
+        self.Form = tkinter.Tk()
+        self.Form.title("PSBox For Linux 摄像头测试")
+        self.Form.resizable(False, False)
+        self.Form.geometry('1208x850+50+50')
+        #屏蔽关闭按钮
+        self.Form.protocol("WM_DELETE_WINDOW", self.callback)
 
+        self.Form.BTNSUCCESS=tkinter.Button(self.Form,text="重试",bg="whitesmoke",command=self.Capture)
+        self.Form.BTNSUCCESS.place(x=400,y=800,width=100,height=40)
 
-Capture()
+        self.Form.BTNSUCCESS=tkinter.Button(self.Form,text="通过",bg="whitesmoke",command=self.Exit0)
+        self.Form.BTNSUCCESS.place(x=550,y=800,width=100,height=40)
 
-CameraForm = tkinter.Tk()
-CameraForm.title("PSBox For Linux Camera Test")
-CameraForm.resizable(False, False)
-CameraForm.geometry('1208x850+50+50')
-img = PIL.Image.open('/tmp/capture.png')
-photo = PIL.ImageTk.PhotoImage(img)
-image_Label = tkinter.Label(CameraForm,image=photo)
-image_Label.grid(row=0, column=1)
+        self.Form.BTNFAIL=tkinter.Button(self.Form,text="失败",bg="whitesmoke",command=self.Exit1)
+        self.Form.BTNFAIL.place(x=700,y=800,width=100,height=40)
 
+        self.Capture()
+        self.Form.mainloop()
 
-def Exit0():
-  exit(0)
-def Exit1():
-  exit(1)
+    def Exit0(self):
+      exit(0)
+    def Exit1(self):
+      exit(1)
+    def callback(self):
+      return
 
+    def Capture(self):
+      code, ref = subprocess.getstatusoutput("cd /tmp/ && mplayer -vo png -frames 1 tv://")
+      if (code != 0):
+        print(ref)
+        exit(code)
+      else:
+        img = PIL.Image.open('/tmp/00000001.png')
+        self.photo = PIL.ImageTk.PhotoImage(img)
+        self.image_Label = tkinter.Label(self.Form,image=self.photo)  
+        self.image_Label.grid(row=0, column=1)
 
-def callback():
-  return
- 
-CameraForm.protocol("WM_DELETE_WINDOW", callback)
-CameraForm.BTNSUCCESS=tkinter.Button(CameraForm,text="Success",bg="whitesmoke",command=Exit0)
-CameraForm.BTNSUCCESS.place(x=500,y=800,width=100,height=40)
-
-CameraForm.BTNFAIL=tkinter.Button(CameraForm,text="Fail",bg="whitesmoke",command=Exit1)
-CameraForm.BTNFAIL.place(x=650,y=800,width=100,height=40)
-
-CameraForm.mainloop()
-exit(0)
+MainForm()
