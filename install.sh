@@ -39,9 +39,9 @@ echo $passwd | sudo -S rm -rf $psboxlinuxpath
 echo $passwd | sudo -S killall python3
 EOF
 
-chmod 755 -R $psboxlinuxpath/
-chmod +x $psboxlinxdesktop
-chmod +x $psboxlinuxpath/sh/*.sh
+chmod 755 -R "$psboxlinuxpath/"
+chmod +x "$psboxlinxdesktop"
+chmod +x "$psboxlinuxpath"/sh/*.sh
 echo "$psboxlinxdesktop"
 echo $passwd | sudo -S cp "$psboxlinxdesktop" $psboxlinuxstartup && echo "启动项创建成功!"
 
