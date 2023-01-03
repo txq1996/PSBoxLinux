@@ -12,7 +12,7 @@ do
 	if((power_Conut >= standardNumbers));then
 		echo $line使用次数超标!使用次数:$power_Conut次
 		pass=1
-	elif(power_Conut=="null");then
+	elif((power_Conut=="null"));then
 		echo $line使用次数读取失败! $power_Conut
 		pass=1
 	else
@@ -24,7 +24,7 @@ do
 	if ((power_Time >= standardTime)); then
 		echo $line使用时长超标!使用时间:$power_Time小时
 		pass=1
-	elif(power_Time=="null");then
+	elif((power_Time=="null"));then
 		echo $line使用时长读取失败! $power_Time
 		pass=1
 	else
