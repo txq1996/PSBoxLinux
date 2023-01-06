@@ -24,9 +24,6 @@ do
 	if ((power_Time >= standardTime)); then
 		echo $line使用时长超标!使用时间:$power_Time小时
 		pass=1
-	elif((power_Time=="null"));then
-		echo $line使用时长读取失败! $power_Time
-		pass=1
 	else
 		echo $line使用时长:$power_Time小时
 	fi
