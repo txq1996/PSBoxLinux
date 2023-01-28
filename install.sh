@@ -33,10 +33,10 @@ EOF
 
 cat > $psboxlinuxpath/sh/clearandshutdown.sh << EOF
 #!/bin/sh
-echo $passwd | sudo -S rm -rf $psboxlinuxstartup
-echo $passwd | sudo -S rm -rf "$psboxlinxdesktop"
-echo $passwd | sudo -S rm -rf $psboxlinuxpath
-echo $passwd | sudo -S killall python3
+echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
+echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
+echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
+echo $passwd | sudo -S killall python3 && sync
 EOF
 
 chmod 755 -R "$psboxlinuxpath/"
@@ -44,4 +44,4 @@ chmod +x "$psboxlinxdesktop"
 chmod +x "$psboxlinuxpath"/sh/*.sh
 echo "$psboxlinxdesktop"
 echo $passwd | sudo -S cp "$psboxlinxdesktop" $psboxlinuxstartup && echo "启动项创建成功!"
-
+sync
