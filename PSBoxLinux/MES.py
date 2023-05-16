@@ -4,7 +4,7 @@ import json
 import PyUtil
 import operator
 
-url = "192.168.110.3:9000"
+url = "10.1.1.200:9000"
 def MesTOKEN():
     return {
         'Authorization':'Bearer 00ec1394-3182-4f93-a482-9600d523a0f4',
