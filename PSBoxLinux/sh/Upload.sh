@@ -3,7 +3,7 @@ umount /mnt/ScreenShot
 rm -rf /mnt/ScreenShot
 mkdir -p /mnt/ScreenShot
 mkdir -p Upload
-mount -t cifs -o "rw,dir_mode=0777,file_mode=0777,username=test,password=test" //10.3.2.200/Share/ScreenShot /mnt/ScreenShot || exit 1
+mount -t cifs -o "rw,dir_mode=0777,file_mode=0777,username=test,password=test" //10.1.1.200/Share/ScreenShot /mnt/ScreenShot || exit 1
 cd Upload
 scrot ScreentShot.png || exit 1
 cd ..
