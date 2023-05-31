@@ -303,16 +303,16 @@ class MainForm():
         HWINFO = io.open("当前信息.txt").read()
         HWHealth = self.LAB_Title.cget("text") + self.Btn_CPUTemp.cget("text")
         SoftInfo = "" + "\n测试员：" + self.TXT_User.get("1.0", tkinter.END).strip()
-        code, ref = subprocess.getstatusoutput("bash sh/Upload.sh "+SN)
-        if (code == 0):
-            self.Log_Info("测试截图上传成功")
-        else:
-            self.Log_Error("测试截图上传失败\n"+ref)
-            return
         try:
             if (MES.UploadTestLog(SN=SN, HWHealth=HWHealth, CDK=CDK, SoftInfo=SoftInfo, HWInfo=HWINFO)):
                 self.Log_Info("测试日志上传成功")
                 self.BTN_UploadTestLog.config(bg="green", fg='white')
+                code, ref = subprocess.getstatusoutput("bash sh/Upload.sh "+SN)
+                if (code == 0):
+                    self.Log_Info("测试截图上传成功")
+                else:
+                    self.Log_Error("测试截图上传失败\n"+ref)
+                return
             else:
                 self.Log_Error("测试日志上传失败")
                 self.BTN_UploadTestLog.config(bg="red", fg='white')
