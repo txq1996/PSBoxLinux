@@ -127,11 +127,6 @@ class MainForm():
                                            command=self.diskSmart)
         self.BTN_diskinifo.place(x=610, y=130, width=140, height=70)
 
-        # 开始测试
-        self.BtnStartTest = tkinter.Button(self.Form, text="开始测试", font=DefFont, bg="whitesmoke",
-                                           command=self.Start_Test)
-        self.BtnStartTest.place(x=760, y=130, width=140, height=70)
-
         # 清除并关机
         self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",
                                                    command=self.ClearAndShutdown)
@@ -300,33 +295,6 @@ class MainForm():
             self.BTN_Stress.config(text="稳定性测试")
             self.Log_Error("停止稳定性测试")
             self.BTN_Stress.config(bg="red", fg='white')
-
-    # 开始测试
-    def Start_Test(self):
-        #os.system("zenity --entry")
-        #测试员
-        code1, ref1 = subprocess.getstatusoutput('kdialog --inputbox "测试" >/tmp/aa')
-        ref1=io.open("/tmp/aa").read()
-        if (code1 != 0):
-            self.BtnStartTest.config(bg="red", fg='white')
-            self.Log_Error('测试员信息输入错误')
-            return
-        else:
-            # test_User=(ref1.split("failed")[1].strip())    #格式化文本
-            self.TXT_User.delete('1.0', tkinter.END)
-            self.TXT_User.insert(tkinter.END, ref1)
-
-        #SN
-        code2, ref2 = subprocess.getstatusoutput('kdialog --inputbox "测试" >/tmp/aa')
-        ref2=io.open("/tmp/aa").read()
-
-        if (code2 != 0):
-            self.BtnStartTest.config(bg="red", fg='white')
-            self.Log_Error('SN输入错误')
-            return
-        else:
-            self.TXT_SN.delete('1.0', tkinter.END)
-            self.TXT_SN.insert('insert', ref2)
 
     # 上传测试日志
     def UpLoadTestLog(self):
