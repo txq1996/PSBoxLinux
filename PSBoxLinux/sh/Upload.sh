@@ -1,14 +1,9 @@
 #!/bin/sh
-umount /mnt/ScreenShot
-rm -rf /mnt/ScreenShot
-mkdir -p /mnt/ScreenShot
 mkdir -p Upload
-mount -t cifs -o "rw,dir_mode=0777,file_mode=0777,username=Guest,password=" //10.1.1.200/Share/ScreenShot /mnt/ScreenShot || exit 1
-cd Upload
+cd Upload || exit 1
+rm -rf *
 scrot ScreentShot.png || exit 1
 cd ..
 rm -rf Upload.zip
 zip Upload.zip Upload/ -r || exit 1
-cp Upload.zip /mnt/ScreenShot/$1.zip || exit 1
-umount /mnt/ScreenShot || exit 1
-rm -rf /mnt/ScreenShot || exit 1
+curl -X "POST" "http://10.1.1.200:5010/api/testlog/uploadfile?KEY=652605571&SN=$1" -H "accept: */*" -H "Content-Type: multipart/form-data" -F "File=@Upload.zip;type=application/zip"
