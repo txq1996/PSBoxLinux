@@ -7,7 +7,7 @@ import operator
 url = "10.1.1.200:9000"
 def MesTOKEN():
     return {
-        'Authorization':'Bearer eb5bd49d-9072-4a7d-963b-4787a8374a7d',
+        'Authorization':'Bearer 48a16412-7bef-418d-9abd-ff47c4ece38c',
         'Content-Type':'application/json'
     }
     res = requests.get("http://"+url+"/oauthserver/oauth/token?username=username&password=password.&client_id=MIClient&client_secret=secret&grant_type=password")
