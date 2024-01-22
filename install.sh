@@ -17,9 +17,8 @@ unzip -o PSBoxLinux.zip  -d $psboxlinuxpath
 
 cat > $psboxlinuxpath/psboxlinux.sh << EOF
 #!/bin/sh
-echo $passwd | sudo -S pulseaudio --start --log-target=syslog
 cd $psboxlinuxpath
-echo $passwd | sudo -S python3 main.py
+python3 main.py
 EOF
 
 cat > "$psboxlinxdesktop" << EOF
@@ -38,6 +37,8 @@ echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
 echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
 echo $passwd | sudo -S killall python3 && sync
 EOF
+
+echo $passwd > "$psboxlinuxpath/passwd"
 
 chmod 755 -R "$psboxlinuxpath/"
 chmod +x "$psboxlinxdesktop"

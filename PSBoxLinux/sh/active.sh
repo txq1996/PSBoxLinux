@@ -1,7 +1,7 @@
 #!/bin/sh
 os=`cat /etc/issue`
 echo "操作系统：$os"
-if [[ $os =~ 'UnionTech' ]]
+if [[ $os =~ 'UnionTech' ]] || [[ $os =~ 'UOS' ]]
 then
 	info=`uos-activator-cmd`
 	echo "$info"

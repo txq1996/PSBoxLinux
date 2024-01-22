@@ -42,7 +42,7 @@ class MainForm():
         self.scroll.config(command=self.TXT_LOG.yview)
         self.TXT_LOG.config(yscrollcommand=self.scroll.set)
         self.Log_Info("程序启动...")
-
+        self.passwd = open("passwd", "r").readline().strip()
         # 系统信息
         self.LAB_Title = tkinter.Label(self.Form, text="启动时间:", font=DefFont)
         self.LAB_Title.place(x=5, y=812, width=1200)
@@ -233,7 +233,7 @@ class MainForm():
 
     #smart测试
     def diskSmart(self):
-        code, ref = subprocess.getstatusoutput("bash sh/diskinfo.sh")
+        code, ref = subprocess.getstatusoutput("echo "+self.passwd+" | sudo -S bash sh/diskinfo.sh")
         if (code == 0):
             self.BTN_diskinifo.config(bg="green", fg='white')
             self.Log_Info(ref)
