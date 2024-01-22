@@ -243,7 +243,7 @@ class MainForm():
 
     # 配置检测
     def CheckInfo(self):
-        os.system("echo "+self.passwd+" | sudo -S "+"PyUtil.Config.Read("command", "createinfo"))
+        os.system("echo "+self.passwd+" | sudo -S "+PyUtil.Config.Read("command", "createinfo"))
         code, ref = subprocess.getstatusoutput("diff 当前信息.txt 首件信息.txt")
         if (code == 0):
             self.Log_Info("配置核对成功")
