@@ -213,7 +213,7 @@ class MainForm():
 
     # USB测试
     def USBTest(self):
-        code, ref = subprocess.getstatusoutput("bash sh/USBCheck.sh")
+        code, ref = subprocess.getstatusoutput("echo "+self.passwd+" | sudo -S "+"bash sh/USBCheck.sh")
         if (code == 0):
             self.BTN_USB.config(bg="green", fg='white')
             self.Log_Info(ref)
@@ -323,7 +323,7 @@ class MainForm():
             
     # DVD测试
     def DVDTest(self):
-        code, ref = subprocess.getstatusoutput("bash sh/DVDCheck.sh")
+        code, ref = subprocess.getstatusoutput("echo "+self.passwd+" | sudo -S "+"bash sh/DVDCheck.sh")
         if (code == 0):
             self.BTN_DvdTest.config(bg="green", fg='white')
             self.Log_Info(ref)

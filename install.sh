@@ -1,4 +1,8 @@
 #!/bin/bash
+if [ "$EUID" -eq 0 ]; then
+  echo "请以普通账户运行此脚本，当前账户：root"
+  exit 1
+fi
 echo -n "请输入ROOT密码："
 read passwd
 #passwd='1234'
