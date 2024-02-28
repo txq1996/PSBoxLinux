@@ -36,6 +36,7 @@ EOF
 
 cat > $psboxlinuxpath/sh/clearandshutdown.sh << EOF
 #!/bin/sh
+echo $passwd | sudo -S rm -rf ~/.local/share/Trash/*
 echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
 echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
 echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
@@ -44,6 +45,7 @@ EOF
 
 cat > $psboxlinuxpath/sh/clear.sh << EOF
 #!/bin/sh
+echo $passwd | sudo -S rm -rf ~/.local/share/Trash/*
 echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
 echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
 echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
