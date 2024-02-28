@@ -15,7 +15,7 @@ $yum || yum="apt"
 
 echo $passwd | sudo -S $yum update
 #echo $passwd | sudo -S $yum upgrade -y
-echo $passwd | sudo -S $yum install curl mplayer scrot jq smartmontools python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk lm-sensors stress -y || echo 组件安装失败
+echo $passwd | sudo -S $yum install curl mplayer scrot jq smartmontools python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk lm-sensors stress -y
 echo $passwd | sudo -S rm -rf $psboxlinuxpath
 unzip -o PSBoxLinux.zip  -d $psboxlinuxpath
 
@@ -39,7 +39,14 @@ cat > $psboxlinuxpath/sh/clearandshutdown.sh << EOF
 echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
 echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
 echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
-echo $passwd | sudo -S killall python3 && sync
+echo $passwd | sudo -S killall python3 && sync && shutdown
+EOF
+
+cat > $psboxlinuxpath/sh/clear.sh << EOF
+#!/bin/sh
+echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
+echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
+echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
 EOF
 
 echo $passwd > "$psboxlinuxpath/passwd"

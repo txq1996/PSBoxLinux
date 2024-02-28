@@ -84,24 +84,20 @@ class MainForm():
         self.BTN_OSActive.place(x=460, y=50, width=140, height=70)
 
         # 稳定性测试
-        self.BTN_Stress = tkinter.Button(self.Form, text="稳定性测试", font=DefFont, bg="whitesmoke",
-                                         command=self.StressTest)
+        self.BTN_Stress = tkinter.Button(self.Form, text="稳定性测试", font=DefFont, bg="whitesmoke",command=self.StressTest)
         self.BTN_Stress.place(x=610, y=50, width=140, height=70)
 
         # CPU温度
-        self.Btn_CPUTemp = tkinter.Button(self.Form, text="CPU温度", font=DefFont, bg="green", fg="white",
-                                          command=self.BtnCPUTempPress)
+        self.Btn_CPUTemp = tkinter.Button(self.Form, text="CPU温度", font=DefFont, bg="green", fg="white",command=self.BtnCPUTempPress)
         self.Btn_CPUTemp.place(x=760, y=50, width=140, height=70)
 
         
         #DVD测试
-        self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD测试", font=DefFont, bg="whitesmoke",
-                                                command=self.DVDTest)
+        self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD测试", font=DefFont, bg="whitesmoke",command=self.DVDTest)
         self.BTN_DvdTest.place(x=910, y=50, width=140, height=70)
         
         # 上传测试日志
-        self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke",
-                                                command=self.UpLoadTestLog)
+        self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke",command=self.UpLoadTestLog)
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=70)
 
         # 声音播放
@@ -113,22 +109,23 @@ class MainForm():
         self.AudioListen.place(x=160, y=130, width=140, height=70)
 
         # 播放录制音频
-        self.AudioRecordPlay = tkinter.Button(self.Form, text="播放录制音频", font=DefFont, bg="whitesmoke",
-                                              command=self.playrecord)
+        self.AudioRecordPlay = tkinter.Button(self.Form, text="播放录制音频", font=DefFont, bg="whitesmoke",command=self.playrecord)
         self.AudioRecordPlay.place(x=310, y=130, width=140, height=70)
 
         # 播放录制音频
-        self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke",
-                                            command=self.CarmeaTest)
+        self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke",command=self.CarmeaTest)
         self.BtnCameraTest.place(x=460, y=130, width=140, height=70)
 
         # Samrt
-        self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke",
-                                           command=self.diskSmart)
+        self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke",command=self.diskSmart)
         self.BTN_diskinifo.place(x=610, y=130, width=140, height=70)
 
+        # 清除测试软件
+        self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=self.Clear)
+        self.BTN_Clear.place(x=910, y=130, width=140, height=70)
+
         # 清除并关机
-        self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",
+        self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",
                                                    command=self.ClearAndShutdown)
         self.BTN_ClearAndShutdown.place(x=1060, y=130, width=140, height=70)
 
@@ -189,6 +186,10 @@ class MainForm():
         else:
             self.BtnCameraTest.config(bg="green", fg='white')
             self.Log_Info('摄像头测试通过')
+
+    # 清除测试软件
+    def Clear(self):
+        os.system(PyUtil.Config.Read("command", "clear"))
 
     # 清除并关机
     def ClearAndShutdown(self):
