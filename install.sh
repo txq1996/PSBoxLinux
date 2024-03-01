@@ -49,6 +49,7 @@ echo $passwd | sudo -S rm -rf ~/.local/share/Trash/*
 echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
 echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
 echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
+echo $passwd | sudo -S killall python3
 EOF
 
 echo $passwd > "$psboxlinuxpath/passwd"
