@@ -40,7 +40,7 @@ echo $passwd | sudo -S rm -rf ~/.local/share/Trash/*
 echo $passwd | sudo -S rm -rf $psboxlinuxstartup && sync
 echo $passwd | sudo -S rm -rf "$psboxlinxdesktop" && sync
 echo $passwd | sudo -S rm -rf $psboxlinuxpath && sync
-echo $passwd | sudo -S killall python3 && sync && shutdown
+echo $passwd | sudo -S killall python3;poweroff
 EOF
 
 cat > $psboxlinuxpath/sh/clear.sh << EOF
