@@ -1,0 +1,23 @@
+#!/bin/bash
+
+
+
+#带一个参数为静默
+bash bin/BIOS/PXK1110017.sh silent
+
+if [[ $? != '0' ]] 
+then
+	echo "升级错误"
+	exit 1
+fi
+
+
+touch pass/$(basename "$0").pass
+echo "BIOS升级完成，系统即将重启"
+
+sleep 10
+
+
+reboot
+sleep 10
+exit 0

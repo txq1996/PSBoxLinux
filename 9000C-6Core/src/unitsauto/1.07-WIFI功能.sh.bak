@@ -1,0 +1,15 @@
+nmcli dev wifi connect 'ipason' password 'ipason@ps123' || exit 1
+wpa_cli -i wlan0 list_network | grep ipason && res=1
+nmcli con del 'ipason' 
+
+if [[ $res != 1 ]] 
+then
+	echo "WIFI连接失败"
+	exit 1
+fi
+
+
+
+
+touch pass/$(basename "$0").pass
+exit 0

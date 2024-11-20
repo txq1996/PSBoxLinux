@@ -1,0 +1,681 @@
+10:55:28.345 /buzzer /enter
+10:55:28.346 <- 0x04 0x38 0x01 0x01
+10:55:28.346 -> 0x00
+10:55:28.346 return[pass]
+10:55:59.379 /buzzer /set
+10:55:59.380 <- 0x04 0x39 0x01 0x01
+10:55:59.380 -> 0x00
+10:55:59.380 return[pass]
+10:56:14.925 /buzzer /set
+10:56:14.926 <- 0x04 0x39 0x01 0x00
+10:56:14.926 -> 0x00
+10:56:14.926 return[pass]
+10:56:29.759 /buzzer /mode
+10:56:29.760 <- 0x04 0xb8 0x00 0x00
+10:56:29.760 -> 0x00 0x01 0x01
+10:56:29.760 return[test mode]
+10:56:42.109 /buzzer /exit
+10:56:42.110 <- 0x04 0x38 0x01 0x00
+10:56:42.110 -> 0x00
+10:56:42.110 return[pass]
+10:56:45.436 /buzzer /mode
+10:56:45.438 <- 0x04 0xb8 0x00 0x00
+10:56:45.438 -> 0x00 0x01 0x00
+10:56:45.438 return[normal mode]
+11:17:33.227 /powerbutton /mode
+11:17:33.231 <- 0x04 0xbb 0x00 0x00
+11:17:33.231 -> 0x00 0x01 0x00
+11:17:33.231 return[normal mode]
+11:17:57.353 /powerbutton /enter
+11:17:57.355 <- 0x04 0x3b 0x01 0x01
+11:17:57.355 -> 0x00
+11:17:57.355 return[pass]
+11:18:0.939 /powerbutton /mode
+11:18:0.940 <- 0x04 0xbb 0x00 0x00
+11:18:0.940 -> 0x00 0x01 0x01
+11:18:0.940 return[test mode]
+11:18:18.703 /powerbutton /get_time
+11:18:18.704 <- 0x04 0x3d 0x00 0x00
+11:18:18.704 -> 0x00 0x01 0x01 0x65
+11:18:18.704 return[100]
+11:18:25.851 /powerbutton /get_time
+11:18:25.852 <- 0x04 0x3d 0x00 0x00
+11:18:25.852 -> 0x00 0x01 0x01 0x65
+11:18:25.852 return[100]
+11:18:27.175 /powerbutton /get_time
+11:18:27.176 <- 0x04 0x3d 0x00 0x00
+11:18:27.176 -> 0x00 0x01 0x01 0x65
+11:18:27.177 return[100]
+11:21:24.962 /powerbutton /get_time
+11:21:24.963 <- 0x04 0x3d 0x00 0x00
+11:21:24.963 -> 0x00 0x01 0x01 0x65
+11:21:24.963 return[100]
+11:21:29.160 /powerbutton /get_time
+11:21:29.164 <- 0x04 0x3d 0x00 0x00
+11:21:29.164 -> 0x00 0x01 0x01 0x65
+11:21:29.164 return[100]
+11:21:30.151 /powerbutton /get_time
+11:21:30.152 <- 0x04 0x3d 0x00 0x00
+11:21:30.152 -> 0x00 0x01 0x01 0x65
+11:21:30.152 return[100]
+11:21:31.17 /powerbutton /get_time
+11:21:31.17 <- 0x04 0x3d 0x00 0x00
+11:21:31.17 -> 0x00 0x01 0x01 0x65
+11:21:31.17 return[100]
+11:21:32.102 /powerbutton /get_time
+11:21:32.102 <- 0x04 0x3d 0x00 0x00
+11:21:32.102 -> 0x00 0x01 0x01 0x65
+11:21:32.102 return[100]
+11:21:35.478 /powerbutton /get_time
+11:21:35.479 <- 0x04 0x3d 0x00 0x00
+11:21:35.479 -> 0x00 0x01 0x01 0x65
+11:21:35.479 return[100]
+11:21:37.88 /powerbutton /get_time
+11:21:37.91 <- 0x04 0x3d 0x00 0x00
+11:21:37.91 -> 0x00 0x01 0x01 0x65
+11:21:37.91 return[100]
+11:21:59.497 /powerbutton /exit
+11:21:59.498 <- 0x04 0x3b 0x01 0x00
+11:21:59.498 -> 0x00
+11:21:59.498 return[pass]
+11:22:5.916 /powerbutton /mode
+11:22:5.916 <- 0x04 0xbb 0x00 0x00
+11:22:5.916 -> 0x00 0x01 0x00
+11:22:5.916 return[normal mode]
+11:30:28.582 /powerbutton /enter
+11:30:28.585 <- 0x04 0x3b 0x01 0x01
+11:30:28.585 -> 0x00
+11:30:28.585 return[pass]
+11:30:47.565 /powerbutton /mode
+11:30:47.566 <- 0x04 0xbb 0x00 0x00
+11:30:47.566 -> 0x00 0x01 0x01
+11:30:47.566 return[test mode]
+11:31:12.365 /powerbutton /get_time
+11:31:12.366 <- 0x04 0x3d 0x00 0x00
+11:31:12.366 -> 0x00 0x01 0x01 0x00
+11:31:12.366 return[0]
+11:31:15.120 /powerbutton /get_time
+11:31:15.121 <- 0x04 0x3d 0x00 0x00
+11:31:15.122 -> 0x00 0x01 0x01 0x00
+11:31:15.122 return[0]
+11:31:19.383 /powerbutton /get_time
+11:31:19.383 <- 0x04 0x3d 0x00 0x00
+11:31:19.384 -> 0x00 0x01 0x01 0x00
+11:31:19.384 return[0]
+11:31:25.615 /powerbutton /get_time
+11:31:25.616 <- 0x04 0x3d 0x00 0x00
+11:31:25.616 -> 0x00 0x01 0x01 0x00
+11:31:25.616 return[0]
+11:31:26.964 /powerbutton /get_time
+11:31:26.965 <- 0x04 0x3d 0x00 0x00
+11:31:26.965 -> 0x00 0x01 0x01 0x00
+11:31:26.965 return[0]
+11:31:34.366 /powerbutton /get_time
+11:31:34.368 <- 0x04 0x3d 0x00 0x00
+11:31:34.368 -> 0x00 0x01 0x01 0x00
+11:31:34.368 return[0]
+11:31:55.929 /powerbutton /get_time
+11:31:55.930 <- 0x04 0x3d 0x00 0x00
+11:31:55.931 -> 0x00 0x01 0x01 0x00
+11:31:55.931 return[0]
+11:31:57.263 /powerbutton /get_time
+11:31:57.264 <- 0x04 0x3d 0x00 0x00
+11:31:57.265 -> 0x00 0x01 0x01 0x00
+11:31:57.265 return[0]
+11:31:59.531 /powerbutton /mode
+11:31:59.531 <- 0x04 0xbb 0x00 0x00
+11:31:59.531 -> 0x00 0x01 0x01
+11:31:59.532 return[test mode]
+11:32:2.16 /powerbutton /get_time
+11:32:2.16 <- 0x04 0x3d 0x00 0x00
+11:32:2.16 -> 0x00 0x01 0x01 0x00
+11:32:2.16 return[0]
+11:32:8.870 /powerbutton /get_time
+11:32:8.870 <- 0x04 0x3d 0x00 0x00
+11:32:8.870 -> 0x00 0x01 0x01 0x00
+11:32:8.870 return[0]
+11:38:19.0 /powerbutton /mode
+11:38:19.2 <- 0x04 0xbb 0x00 0x00
+11:38:19.2 -> 0x00 0x01 0x00
+11:38:19.2 return[normal mode]
+11:38:28.451 /powerbutton /enter
+11:38:28.452 <- 0x04 0x3b 0x01 0x01
+11:38:28.452 -> 0x00
+11:38:28.452 return[pass]
+11:38:30.336 /powerbutton /mode
+11:38:30.337 <- 0x04 0xbb 0x00 0x00
+11:38:30.337 -> 0x00 0x01 0x01
+11:38:30.337 return[test mode]
+11:38:36.678 /powerbutton /get_time
+11:38:36.680 <- 0x04 0x3d 0x00 0x00
+11:38:36.680 -> 0x00 0x01 0x01 0x00
+11:38:36.680 return[0]
+11:38:41.907 /powerbutton /get_time
+11:38:41.908 <- 0x04 0x3d 0x00 0x00
+11:38:41.908 -> 0x00 0x01 0x01 0x00
+11:38:41.908 return[0]
+11:38:44.137 /powerbutton /mode
+11:38:44.137 <- 0x04 0xbb 0x00 0x00
+11:38:44.138 -> 0x00 0x01 0x01
+11:38:44.138 return[test mode]
+11:38:51.62 /powerbutton /mode
+11:38:51.63 <- 0x04 0xbb 0x00 0x00
+11:38:51.63 -> 0x00 0x01 0x01
+11:38:51.63 return[test mode]
+11:38:53.230 /powerbutton /get_time
+11:38:53.231 <- 0x04 0x3d 0x00 0x00
+11:38:53.231 -> 0x00 0x01 0x01 0x00
+11:38:53.231 return[0]
+11:38:59.782 /powerbutton /get_time
+11:38:59.783 <- 0x04 0x3d 0x00 0x00
+11:38:59.783 -> 0x00 0x01 0x01 0x00
+11:38:59.783 return[0]
+11:41:23.532 /powerbutton /help
+11:41:43.67 /powerbutton /get_count
+11:41:43.68 <- 0x04 0xbc 0x00 0x00
+11:41:43.68 -> 0x00 0x02 0x03 0x03
+11:41:43.68 return[3]
+11:41:50.746 /powerbutton /get_count
+11:41:50.747 <- 0x04 0xbc 0x00 0x00
+11:41:50.747 -> 0x40 0x01 0xea 0x03
+11:41:50.747 return[The test mode is not entered.]
+11:41:56.555 /powerbutton /mode
+11:41:56.556 <- 0x04 0xbb 0x00 0x00
+11:41:56.556 -> 0x00 0x01 0x00
+11:41:56.556 return[normal mode]
+11:42:1.639 /powerbutton /enter
+11:42:1.641 <- 0x04 0x3b 0x01 0x01
+11:42:1.641 -> 0x00
+11:42:1.641 return[pass]
+11:42:4.300 /powerbutton /get_count
+11:42:4.301 <- 0x04 0xbc 0x00 0x00
+11:42:4.301 -> 0x00 0x02 0x00 0x00
+11:42:4.301 return[0]
+11:42:45.365 /powerbutton /get_count
+11:42:45.368 <- 0x04 0xbc 0x00 0x00
+11:42:45.368 -> 0x40 0x01 0xea 0x00
+11:42:45.368 return[The test mode is not entered.]
+11:42:48.593 /powerbutton /enter
+11:42:48.594 <- 0x04 0x3b 0x01 0x01
+11:42:48.594 -> 0x00
+11:42:48.594 return[pass]
+11:42:50.815 /powerbutton /get_count
+11:42:50.816 <- 0x04 0xbc 0x00 0x00
+11:42:50.816 -> 0x00 0x02 0x00 0x00
+11:42:50.816 return[0]
+11:42:58.869 /powerbutton /get_count
+11:42:58.870 <- 0x04 0xbc 0x00 0x00
+11:42:58.870 -> 0x40 0x01 0xea 0x00
+11:42:58.870 return[The test mode is not entered.]
+11:43:3.437 /powerbutton /enter
+11:43:3.438 <- 0x04 0x3b 0x01 0x01
+11:43:3.438 -> 0x00
+11:43:3.439 return[pass]
+11:43:6.74 /powerbutton /get_count
+11:43:6.76 <- 0x04 0xbc 0x00 0x00
+11:43:6.76 -> 0x00 0x02 0x00 0x00
+11:43:6.76 return[0]
+11:43:11.635 /powerbutton /get_count
+11:43:11.636 <- 0x04 0xbc 0x00 0x00
+11:43:11.636 -> 0x40 0x01 0xea 0x00
+11:43:11.636 return[The test mode is not entered.]
+11:43:24.258 /powerbutton /enter
+11:43:24.259 <- 0x04 0x3b 0x01 0x01
+11:43:24.259 -> 0x00
+11:43:24.259 return[pass]
+11:43:29.389 /powerbutton /mode
+11:43:29.390 <- 0x04 0xbb 0x00 0x00
+11:43:29.390 -> 0x00 0x01 0x01
+11:43:29.390 return[test mode]
+11:43:40.704 /powerbutton /get_count
+11:43:40.705 <- 0x04 0xbc 0x00 0x00
+11:43:40.705 -> 0x00 0x02 0x01 0x01
+11:43:40.705 return[1]
+11:43:44.930 /powerbutton /get_count
+11:43:44.930 <- 0x04 0xbc 0x00 0x00
+11:43:44.930 -> 0x40 0x01 0xea 0x01
+11:43:44.931 return[The test mode is not entered.]
+11:44:29.895 /powerbutton /enter
+11:44:29.896 <- 0x04 0x3b 0x01 0x01
+11:44:29.896 -> 0x00
+11:44:29.896 return[pass]
+11:44:31.527 /powerbutton /mode
+11:44:31.527 <- 0x04 0xbb 0x00 0x00
+11:44:31.528 -> 0x00 0x01 0x01
+11:44:31.528 return[test mode]
+11:44:42.88 /powerbutton /get_count
+11:44:42.89 <- 0x04 0xbc 0x00 0x00
+11:44:42.89 -> 0x00 0x02 0x01 0x01
+11:44:42.89 return[1]
+11:44:44.668 /powerbutton /mode
+11:44:44.669 <- 0x04 0xbb 0x00 0x00
+11:44:44.669 -> 0x00 0x01 0x00
+11:44:44.669 return[normal mode]
+11:44:49.512 /powerbutton /get_count
+11:44:49.513 <- 0x04 0xbc 0x00 0x00
+11:44:49.513 -> 0x40 0x01 0xea 0x01
+11:44:49.513 return[The test mode is not entered.]
+11:46:36.77 /powerbutton /help
+13:51:43.534 /powerbutton /help
+13:51:46.879 /powerbutton /mode
+13:51:46.882 <- 0x04 0xbb 0x00 0x00
+13:51:46.882 -> 0x00 0x01 0x00
+13:51:46.882 return[normal mode]
+13:51:51.199 /powerbutton /enter
+13:51:51.200 <- 0x04 0x3b 0x01 0x01
+13:51:51.200 -> 0x00
+13:51:51.200 return[pass]
+13:51:53.42 /powerbutton /mode
+13:51:53.44 <- 0x04 0xbb 0x00 0x00
+13:51:53.44 -> 0x00 0x01 0x01
+13:51:53.44 return[test mode]
+13:51:57.430 /powerbutton /get_count
+13:51:57.432 <- 0x04 0xbc 0x00 0x00
+13:51:57.432 -> 0x00 0x02 0x00 0x00
+13:51:57.432 return[0]
+13:52:3.795 /powerbutton /get_count
+13:52:3.795 <- 0x04 0xbc 0x00 0x00
+13:52:3.795 -> 0x40 0x01 0xea 0x00
+13:52:3.795 return[The test mode is not entered.]
+13:58:58.654 /coldboot /enter
+13:58:58.654 <- 0x04 0x0e 0x01 0x01
+13:58:58.655 -> 0x00
+13:58:58.655 return[pass]
+13:59:4.991 /coldboot /mode
+13:59:4.992 <- 0x04 0x8e 0x00 0x00
+13:59:4.992 -> 0x00 0x01 0x01
+13:59:4.992 return[test mode]
+13:59:16.372 /coldboot /help
+14:0:3.605 /coldboot /s3time
+14:0:29.353 /coldboot /coldboottime
+14:0:29.354 <- 0x04 0x0f 0x01 0x3c
+14:0:29.354 -> 0x00
+14:0:29.354 return[pass]
+14:0:45.585 /coldboot /get_time
+14:0:45.586 <- 0x04 0x8f 0x00 0x00
+14:0:45.586 -> 0x00 0x01 0x3c
+14:0:45.586 return[60]
+14:11:2.538 /thermal /help
+14:11:9.563 /thermal /enter
+14:11:9.563 return[pass]
+14:11:13.406 /thermal /mode
+14:11:13.406 return[test mode]
+14:11:22.487 /thermal /get_adc
+14:11:22.490 return[43011
+]
+14:11:25.424 /thermal /get_adc
+14:11:25.427 return[52
+]
+14:11:27.299 /thermal /get_adc
+14:11:27.301 return[58
+]
+14:11:29.21 /thermal /get_adc
+14:11:29.25 return[65
+]
+14:11:30.343 /thermal /get_adc
+14:11:30.345 return[67
+]
+14:11:33.291 /thermal /get_adc
+14:11:33.294 return[48
+]
+14:11:35.626 /thermal /get_adc
+14:11:35.628 return[49
+]
+14:11:37.813 /thermal /get_adc
+14:11:37.818 return[48
+]
+14:11:39.703 /thermal /get_adc
+14:11:39.707 return[48
+]
+14:11:42.0 /thermal /get_adc
+14:11:42.2 return[-40
+]
+14:11:45.60 /thermal /get_adc
+14:11:45.63 return[45250
+]
+14:11:49.795 /thermal /get_adc
+14:11:49.797 return[64888
+]
+14:11:51.917 /thermal /get_adc
+14:11:51.919 return[55250
+]
+14:11:55.351 /thermal /get_adc
+14:11:55.354 return[56545
+]
+14:12:2.221 /thermal /mode
+14:12:2.221 return[test mode]
+14:12:6.880 /thermal /exit
+14:12:6.880 return[pass]
+14:12:11.612 /thermal /mode
+14:12:11.612 return[test mode]
+15:36:35.688 /mfg /ode
+15:36:39.812 /mfg /mode
+15:36:39.813 <- 0x04 0x88 0x00 0x00
+15:36:39.813 -> 0x00 0x01 0x00
+15:36:39.813 return[normal mode]
+15:37:3.152 /mfg /getstatus
+15:37:3.153 <- 0x04 0x89 0x00 0x00
+15:37:3.153 -> 0x40 0x01 0xea
+15:37:3.153 return[The test mode is not entered.]
+15:37:16.747 /mfg /enter
+15:37:16.749 <- 0x04 0x08 0x01 0x01
+15:37:16.749 -> 0x00
+15:37:16.749 return[pass]
+15:37:19.111 /mfg /getstatus
+15:37:19.112 <- 0x04 0x89 0x00 0x00
+15:37:19.112 -> 0x00 0x01 0x01
+15:37:19.112 return[open]
+15:37:24.505 /mfg /mode
+15:37:24.506 <- 0x04 0x88 0x00 0x00
+15:37:24.506 -> 0x00 0x01 0x01
+15:37:24.506 return[test mode]
+15:37:37.760 /mfg /set
+15:37:37.762 <- 0x04 0x09 0x01 0x00
+15:37:37.762 -> 0x00
+15:37:37.762 return[pass]
+15:37:41.258 /mfg /getstatus
+15:37:41.259 <- 0x04 0x89 0x00 0x00
+15:37:41.259 -> 0x00 0x01 0x00
+15:37:41.259 return[close]
+15:37:48.651 /mfg /mode
+15:37:48.652 <- 0x04 0x88 0x00 0x00
+15:37:48.652 -> 0x00 0x01 0x01
+15:37:48.652 return[test mode]
+15:38:40.751 /mfg /mode
+15:38:40.752 <- 0x04 0x88 0x00 0x00
+15:38:40.752 -> 0x00 0x01 0x01
+15:38:40.752 return[test mode]
+15:38:45.106 /mfg /set
+15:38:45.108 <- 0x04 0x09 0x01 0x00
+15:38:45.108 -> 0x00
+15:38:45.108 return[pass]
+15:38:47.126 /mfg /mode
+15:38:47.127 <- 0x04 0x88 0x00 0x00
+15:38:47.127 -> 0x00 0x01 0x01
+15:38:47.127 return[test mode]
+15:38:49.771 /mfg /getstatus
+15:38:49.772 <- 0x04 0x89 0x00 0x00
+15:38:49.772 -> 0x00 0x01 0x00
+15:38:49.772 return[close]
+15:39:39.288 /mfg /get
+15:39:44.322 /mfg /getstatus
+15:39:44.323 <- 0x04 0x89 0x00 0x00
+15:39:44.323 -> 0x00 0x01 0x00
+15:39:44.323 return[close]
+15:53:32.882 /mfg /enter
+15:53:32.882 <- 0x04 0x08 0x01 0x01
+15:53:32.883 -> 0x00
+15:53:32.883 return[pass]
+15:53:38.536 /mfg /mode
+15:53:38.537 <- 0x04 0x88 0x00 0x00
+15:53:38.537 -> 0x00 0x01 0x01
+15:53:38.537 return[test mode]
+15:53:58.306 /mfg /get
+15:54:2.236 /mfg /getstatus
+15:54:2.237 <- 0x04 0x89 0x00 0x00
+15:54:2.237 -> 0x00 0x01 0x00
+15:54:2.237 return[close]
+16:4:1.640 /mfg /set
+16:4:1.642 <- 0x04 0x09 0x01 0x00
+16:4:1.642 -> 0x00
+16:4:1.642 return[pass]
+16:16:41.641 /mfg /getstatus
+16:16:41.642 <- 0x04 0x89 0x00 0x00
+16:16:41.642 -> 0x00 0x01 0x00
+16:16:41.642 return[close]
+16:19:37.419 /mfg /set
+16:19:37.419 return[expect status error]
+16:20:15.499 /mfg /help
+16:58:40.341 /mfg /help
+16:58:54.148 /mfg /set
+16:58:54.150 <- 0x04 0x09 0x01 0x01
+16:58:54.150 -> 0x00
+16:58:54.150 return[pass]
+16:58:58.613 /mfg /getstatus
+16:58:58.614 <- 0x04 0x89 0x00 0x00
+16:58:58.614 -> 0x00 0x01 0x01
+16:58:58.614 return[open]
+17:6:15.77 /mfg /getstatus
+17:6:15.78 <- 0x04 0x89 0x00 0x00
+17:6:15.78 -> 0x00 0x01 0x01
+17:6:15.78 return[open]
+17:10:43.207 /mfg /getstatus
+17:10:43.208 <- 0x04 0x89 0x00 0x00
+17:10:43.208 -> 0x40 0x01 0xea
+17:10:43.208 return[The test mode is not entered.]
+17:11:1.585 /mfg /enter
+17:11:1.587 <- 0x04 0x08 0x01 0x01
+17:11:1.587 -> 0x00
+17:11:1.587 return[pass]
+17:11:3.757 /mfg /getstatus
+17:11:3.759 <- 0x04 0x89 0x00 0x00
+17:11:3.759 -> 0x00 0x01 0x01
+17:11:3.759 return[open]
+17:11:12.335 /mfg /getstatus
+17:11:12.336 <- 0x04 0x89 0x00 0x00
+17:11:12.336 -> 0x40 0x01 0xea
+17:11:12.336 return[The test mode is not entered.]
+17:11:14.34 /mfg /enter
+17:11:14.35 <- 0x04 0x08 0x01 0x01
+17:11:14.35 -> 0x00
+17:11:14.35 return[pass]
+17:11:15.719 /mfg /getstatus
+17:11:15.720 <- 0x04 0x89 0x00 0x00
+17:11:15.720 -> 0x00 0x01 0x00
+17:11:15.720 return[close]
+17:11:22.58 /mfg /getstatus
+17:11:22.58 <- 0x04 0x89 0x00 0x00
+17:11:22.58 -> 0x00 0x01 0x00
+17:11:22.58 return[close]
+18:49:36.278 /ac_recovery /mode
+18:50:21.10 /ac /mode
+18:50:21.11 <- 0x04 0x8a 0x00 0x00
+18:50:21.11 -> 0x00 0x01 0x00
+18:50:21.11 return[normal mode]
+18:50:26.10 /ac /enter
+18:50:26.11 <- 0x04 0x0a 0x01 0x01
+18:50:26.11 -> 0x00
+18:50:26.11 return[pass]
+18:50:28.397 /ac /mode
+18:50:28.398 <- 0x04 0x8a 0x00 0x00
+18:50:28.398 -> 0x00 0x01 0x01
+18:50:28.398 return[test mode]
+18:50:34.511 /ac /get
+18:50:34.512 <- 0x04 0x8b 0x00 0x00
+18:50:34.512 -> 0x00 0x01 0x02
+18:50:34.512 return[on]
+19:44:17.920 /ac /set
+19:44:17.921 <- 0x04 0x0b 0x01 0x00
+19:44:17.921 -> 0x00
+19:44:17.921 return[pass]
+19:44:20.32 /ac /get
+19:44:20.33 <- 0x04 0x8b 0x00 0x00
+19:44:20.33 -> 0x00 0x01 0x00
+19:44:20.33 return[off]
+19:44:25.347 /ac /set
+19:44:25.349 <- 0x04 0x0b 0x01 0x02
+19:44:25.349 -> 0x00
+19:44:25.349 return[pass]
+19:44:27.338 /ac /get
+19:44:27.338 <- 0x04 0x8b 0x00 0x00
+19:44:27.338 -> 0x00 0x01 0x02
+19:44:27.338 return[on]
+19:44:31.40 /ac /set
+19:44:31.42 <- 0x04 0x0b 0x01 0x01
+19:44:31.42 -> 0x00
+19:44:31.42 return[pass]
+19:44:32.500 /ac /get
+19:44:32.501 <- 0x04 0x8b 0x00 0x00
+19:44:32.501 -> 0x00 0x01 0x01
+19:44:32.501 return[last]
+19:58:39.793 /ac /get
+19:58:39.794 <- 0x04 0x8b 0x00 0x00
+19:58:39.794 -> 0x00 0x01 0x00
+19:58:39.794 return[off]
+20:1:52.386 /ac /get
+20:1:52.387 <- 0x04 0x8b 0x00 0x00
+20:1:52.387 -> 0x00 0x01 0x00
+20:1:52.387 return[off]
+20:5:34.450 /ac /get
+20:5:34.451 <- 0x04 0x8b 0x00 0x00
+20:5:34.451 -> 0x00 0x01 0x00
+20:5:34.451 return[off]
+20:5:55.600 /ac /help
+20:6:14.524 /ac /exit
+20:6:14.525 <- 0x04 0x0a 0x01 0x00
+20:6:14.525 -> 0x00
+20:6:14.525 return[pass]
+20:6:17.576 /ac /get
+20:6:17.577 <- 0x04 0x8b 0x00 0x00
+20:6:17.577 -> 0x00 0x01 0x00
+20:6:17.577 return[off]
+20:6:22.51 /ac /mode
+20:6:22.51 <- 0x04 0x8a 0x00 0x00
+20:6:22.51 -> 0x00 0x01 0x00
+20:6:22.51 return[normal mode]
+20:6:25.416 /ac /get
+20:6:25.416 <- 0x04 0x8b 0x00 0x00
+20:6:25.417 -> 0x00 0x01 0x00
+20:6:25.417 return[off]
+20:6:35.539 /ac /set
+20:6:35.539 <- 0x04 0x0b 0x01 0x02
+20:6:35.539 -> 0x40
+20:6:35.539 return[The test mode is not entered.]
+19:49:57.416 /coldboot /mode
+19:49:57.417 <- 0x04 0x8e 0x00 0x00
+19:49:57.417 -> 0x00 0x00 0x00
+19:49:57.417 return[Unknown error.]
+19:50:8.518 /coldboot /enter
+19:50:8.518 <- 0x04 0x0e 0x01 0x01
+19:50:8.519 -> 0x00
+19:50:8.519 return[Unknown error.]
+19:51:4.811 /coldboot /mode
+19:51:4.813 <- 0x04 0x8e 0x00 0x00
+19:51:4.813 -> 0x00 0x00 0x00
+19:51:4.813 return[Unknown error.]
+19:54:2.552 /ecver /ver
+19:54:2.553 <- 0x06 0x81 0x00 0x00
+19:54:2.553 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+19:54:2.553 return[Unknown error.]
+20:4:46.811 /ecver /ver
+20:4:46.812 <- 0x06 0x81 0x00 0x00
+20:4:46.812 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+20:4:46.812 return[Unknown error.]
+20:12:5.727 /ecver /ver
+20:12:5.728 <- 0x06 0x81 0x00 0x00
+20:12:5.728 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+20:12:5.728 return[Unknown error.]
+20:13:13.7 /ecver /ver
+20:13:13.10 <- 0x06 0x81 0x00 0x00
+20:13:13.10 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+20:13:13.10 return[Unknown error.]
+20:13:33.879 /mfg /mode
+20:13:33.880 <- 0x04 0x88 0x00 0x00
+20:13:33.880 -> 0x00 0x00 0x00
+20:13:33.880 return[Unknown error.]
+20:23:8.933 /ecver /ver
+20:23:8.935 <- 0x06 0x81 0x00 0x00
+20:23:8.935 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+20:23:8.935 return[Unknown error.]
+20:30:0.917 /ecver /ver
+20:30:0.917 <- 0x06 0x81 0x00 0x00
+20:30:0.917 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+20:30:0.917 return[Unknown error.]
+20:34:14.153 /ecver /ver
+20:34:14.154 <- 0x06 0x81 0x00 0x00
+20:34:14.154 -> 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+20:34:14.154 return[Unknown error.]
+20:34:19.874 /mfg /mode
+20:34:19.875 <- 0x04 0x88 0x00 0x00
+20:34:19.875 -> 0x00 0x00 0x00
+20:34:19.875 return[Unknown error.]
+10:36:53.547 /coldboot /gettime
+10:36:58.404 /coldboot /get_time
+10:36:58.405 <- 0x04 0x8f 0x00 0x00
+10:36:58.405 -> 0x40 0x01 0xea
+10:36:58.405 return[The test mode is not entered.]
+10:37:4.951 /coldboot /mode
+10:37:4.952 <- 0x04 0x8e 0x00 0x00
+10:37:4.952 -> 0x00 0x01 0x00
+10:37:4.952 return[normal mode]
+13:56:12.671 /coldboot /mode
+13:56:12.672 <- 0x04 0x8e 0x00 0x00
+13:56:12.672 -> 0x00 0x01 0x00
+13:56:12.672 return[normal mode]
+13:56:15.796 /coldboot /enter
+13:56:15.797 <- 0x04 0x0e 0x01 0x01
+13:56:15.797 -> 0x00
+13:56:15.797 return[pass]
+13:56:30.582 /coldboot /mode
+13:56:30.584 <- 0x04 0x8e 0x00 0x00
+13:56:30.584 -> 0x00 0x01 0x01
+13:56:30.584 return[test mode]
+13:56:44.161 /coldboot /coldboottime
+13:56:44.162 <- 0x04 0x0f 0x01 0x3c
+13:56:44.162 -> 0x00
+13:56:44.162 return[pass]
+13:56:54.869 /coldboot /get_time
+13:56:54.870 <- 0x04 0x8f 0x00 0x00
+13:56:54.870 -> 0x00 0x01 0x3c
+13:56:54.870 return[60]
+14:3:49.108 /coldboot /enter
+14:3:49.110 <- 0x04 0x0e 0x01 0x01
+14:3:49.110 -> 0x00
+14:3:49.110 return[pass]
+14:3:52.270 /coldboot /coldboottime
+14:3:52.271 <- 0x04 0x0f 0x01 0x3c
+14:3:52.271 -> 0x00
+14:3:52.271 return[pass]
+14:3:54.926 /coldboot /get_time
+14:3:54.927 <- 0x04 0x8f 0x00 0x00
+14:3:54.927 -> 0x00 0x01 0x3c
+14:3:54.927 return[60]
+13:59:27.809 /coldboot /enter
+13:59:27.810 <- 0x04 0x0e 0x01 0x01
+13:59:27.810 -> 0x00
+13:59:27.810 return[pass]
+13:59:31.796 /coldboot /get_time
+13:59:31.797 <- 0x04 0x8f 0x00 0x00
+13:59:31.797 -> 0x00 0x01 0x00
+13:59:31.797 return[0]
+13:59:35.823 /coldboot /coldboottime
+13:59:35.824 <- 0x04 0x0f 0x01 0x3c
+13:59:35.824 -> 0x00
+13:59:35.824 return[pass]
+13:59:38.198 /coldboot /get_time
+13:59:38.199 <- 0x04 0x8f 0x00 0x00
+13:59:38.199 -> 0x00 0x01 0x3c
+13:59:38.199 return[60]
+13:59:39.663 /coldboot /enter
+13:59:39.664 <- 0x04 0x0e 0x01 0x01
+13:59:39.664 -> 0x00
+13:59:39.664 return[pass]
+13:59:43.157 /coldboot /get_time
+13:59:43.157 <- 0x04 0x8f 0x00 0x00
+13:59:43.158 -> 0x00 0x01 0x00
+13:59:43.158 return[0]
+13:59:46.319 /coldboot /coldboottime
+13:59:46.320 <- 0x04 0x0f 0x01 0x3c
+13:59:46.320 -> 0x00
+13:59:46.320 return[pass]
+13:59:10.500 /coldboot /enter
+13:59:10.501 <- 0x04 0x0e 0x01 0x01
+13:59:10.501 -> 0x00
+13:59:10.501 return[pass]
+13:59:14.377 /coldboot /coldboottime
+13:59:14.378 <- 0x04 0x0f 0x01 0x3c
+13:59:14.378 -> 0x00
+13:59:14.378 return[pass]
+13:59:8.885 /coldboot /mode
+13:59:8.886 <- 0x04 0x8e 0x00 0x00
+13:59:8.886 -> 0x00 0x01 0x00
+13:59:8.886 return[normal mode]
+17:40:43.538 /ac /enter
+17:40:43.539 <- 0x04 0x0a 0x01 0x01
+17:40:43.539 -> 0x80
+17:40:43.539 return[Not in mfg mode(0x80)]
+21:22:18.449 /mfgmode /enter
+21:22:29.728 /ac /enter
+21:22:29.728 <- 0x04 0x0a 0x01 0x01
+21:22:29.728 -> 0x00
+21:22:29.728 return[pass]

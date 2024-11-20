@@ -1,0 +1,11 @@
+res=$( ( hcitool inq )  2>/dev/null | wc -l)
+
+
+if [ $res -lt 2 ];
+then
+	echo "未扫描到任何蓝牙设备"
+	exit 1
+fi
+
+touch pass/$(basename "$0").pass
+exit 0
