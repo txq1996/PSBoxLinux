@@ -24,10 +24,9 @@ echo "DMI信息校验失败，开始写入DMI信息"
 #进入DMI文件目录，开始写入DMI信息
 cd bin/DMI
 cat > "DMI.ini" << EOF
-Type1_ProductName=DQ100
+Type1_ProductName=DQ100-1200
 Type1_SerialNumber=$SN
 Type1_Manufacturer=IPASON
-Type2_Product=DQ100
 EOF
 
 ./DMI.out 
