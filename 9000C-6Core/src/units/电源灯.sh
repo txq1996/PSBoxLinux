@@ -1,8 +1,9 @@
 chmod 777 /sys/class/leds/blue/brightness
 chmod 777 /sys/class/leds/blue/delay_off
+sleep 1
 
 
-echo 0 > /sys/class/leds/blue/delay_off
+echo 0 > /sys/class/leds/blue/brightness
 (zenity --question --text="电源灯已设置为[熄灭]，请检查，正确则点击正常并继续，错误则点击异常" --width=400 --height=200 --ok-label="正常" --cancel-label="异常" ) 2>/dev/null 
 # 检查用户选择的按钮
 if [ $? -eq 0 ]; then
@@ -23,7 +24,7 @@ else
   exit 1
 fi
 
-sleep 2
+sleep 1
 
 
 echo 500 > /sys/class/leds/blue/delay_off
@@ -36,7 +37,7 @@ else
   exit 1
 fi
 
-sleep 2
+sleep 1
 
 
 

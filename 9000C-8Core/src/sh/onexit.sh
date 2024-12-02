@@ -1,4 +1,4 @@
 #!/bin/bash
-#程序退出时调用
+#绋嬪簭閫�鍑烘椂璋冪敤
 pkill stress > /dev/null
 pkill memtester > /dev/null

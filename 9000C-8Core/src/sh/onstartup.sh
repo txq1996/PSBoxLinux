@@ -1,5 +1,5 @@
 #!/bin/bash
-#³ÌĞòÆô¶¯Ê±µ÷ÓÃ
+#ç¨‹åºå¯åŠ¨æ—¶è°ƒç”¨
 mkdir -p /run/pass
 mkdir -p pass
 mkdir -p info

@@ -12,7 +12,7 @@ fi
 
 
 #判断是否已经写入SN，已经写入则不在写入
-BSN=$(dmidecode -t1 | grep 'Serial Number' | awk -F ':' '{print $2}' | xargs)
+BSN=$(dmidecode -t11 | grep 'String 2' | awk -F ':' '{print $2}' | xargs)
 if [[ $BSN == $SN ]] 
 then
 	echo "DMI信息校验成功"
@@ -24,10 +24,9 @@ echo "DMI信息校验失败，开始写入DMI信息"
 #进入DMI文件目录，开始写入DMI信息
 cd bin/DMI
 cat > "DMI.ini" << EOF
-Type1_ProductName=DQ100
-Type1_SerialNumber=$SN
+Type1_ProductName=Q100
 Type1_Manufacturer=IPASON
-Type2_Product=DQ100
+Type11_String2=$SN
 EOF
 
 ./DMI.out 
