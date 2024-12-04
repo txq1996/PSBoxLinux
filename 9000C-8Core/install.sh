@@ -12,9 +12,9 @@ startup="/etc/xdg/autostart/LinuxTestTools.desktop"
 
 echo $passwd | sudo -S rm -rf $path
 unzip -O utf8 -o data.zip -d $path 
-echo $passwd | sudo -S sudo apt update
-echo $passwd | sudo -S apt install lshw zenity curl mplayer scrot jq smartmontools stress ntpdate curl python3-psutil python3-tk  -y
-
+#echo $passwd | sudo -S sudo apt update
+#echo $passwd | sudo -S apt install lshw zenity curl mplayer scrot jq smartmontools stress ntpdate curl python3-psutil python3-tk  -y
+echo $passwd | sudo -S dpkg -i $path/deb/*
 cat > $path/run.sh << EOF
 #!/bin/sh
 cd $path
@@ -23,7 +23,7 @@ while true
 do
     clear
     echo $passwd | sudo -S python3 main.py
-    if [ -f "stop.txt" ]; then
+    if [ ! -f "main.py" ]; then
         break
     fi
     sleep 1 

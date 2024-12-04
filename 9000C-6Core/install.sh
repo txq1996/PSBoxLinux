@@ -19,7 +19,7 @@ while true
 do
     clear
     sudo python3 main.py
-    if [ -f "stop.txt" ]; then
+    if [ ! -f "main.py" ]; then
         break
     fi
     sleep 1 

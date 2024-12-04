@@ -15,6 +15,6 @@ rm -rf update.zip
 
 touch pass/$(basename "$0").pass
 echo "更新成功，程序即将重启"
-sleep 5
+sleep 2
 pkill python3
 exit 0
