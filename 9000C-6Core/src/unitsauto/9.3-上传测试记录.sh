@@ -5,6 +5,11 @@ SNINFO=$(cat SNINFO)
 rm -rf ScreentShot.png 
 rm -rf testlog.zip
 
+while :; do
+    scrot ScreentShot.png && break
+    echo "截图错误，等待5S"
+    sleep 5
+done
 
 scrot ScreentShot.png || exit 1
 
