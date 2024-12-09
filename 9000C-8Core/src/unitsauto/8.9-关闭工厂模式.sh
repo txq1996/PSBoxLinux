@@ -36,5 +36,6 @@ then
 fi
 
 
-touch pass/$(basename "$0").pass
+touch /run/pass/$(basename "$0").pass
+
 exit 0
