@@ -1,6 +1,5 @@
 #!/bin/bash
 res=$(bin/HuaweiECtool/HuaweiECtool /mfg /enter)
-flag='flag/requestupdatemcu'
 echo "进入MFG测试模式[$res]"
 if [[ $res != 'pass' ]] 
 then
@@ -23,15 +22,15 @@ then
 	fi
 	echo "工厂模式MCU升级完成，系统即将重启"
 	#创建TAG，下次开机升级正式MCU
-	touch $flag
 	sleep 10
 	reboot
 	sleep 10
 	exit 1
 fi
 
-#工厂模式打开，检测是否刷过工厂模式MCU，升级正式MCU
-if [ -f $flag ]; then
+#检测是否是是工厂模式MCU，升级正式MCU
+res=$(bin/HuaweiECtool/HuaweiECtool /ecver /ver | awk -F ':' '{print $2}')
+if echo $res | grep -q "9."; then
 	echo  "开始升级商用MCU"
 	bash bin/MCU/PanguX_ECLESS_MCU_software_0501014481_V1011_0170_Update.sh 1
 	if [[ $? != '0' ]] 
@@ -40,7 +39,6 @@ if [ -f $flag ]; then
 		exit 1
 	fi
 	echo "升级商用MCU成功，系统即将重启"
-	rm -rf $flag
 	sleep 10
 	reboot
 	sleep 10
