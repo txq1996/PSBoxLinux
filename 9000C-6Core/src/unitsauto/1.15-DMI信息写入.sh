@@ -12,7 +12,7 @@ fi
 
 
 #判断是否已经写入SN，已经写入则不在写入
-BSN=$(dmidecode -t1 | grep 'Serial Number' | awk -F ':' '{print $2}' | xargs)
+BSN=$(dmidecode -t11 | grep 'String 2' | awk -F ':' '{print $2}' | xargs)
 if [[ $BSN == $SN ]] 
 then
 	echo "DMI信息校验成功"
@@ -21,12 +21,37 @@ then
 fi
 
 echo "DMI信息校验失败，开始写入DMI信息"
+
+
+echo "开始读取MTM信息 "
+
+mtm=$(cat SNINFO | jq -r .mtm || exit 1)
+echo "MTM:$mtm"
+
+code=$(curl -s -o MTMINFO -w "%{http_code}" -X 'GET' "http://10.3.2.200:5010/api/mes/mtm?PN=$mtm" -H 'accept: */*')
+MTMINFO=$(cat MTMINFO)
+if [[ $code  != '200' ]] 
+then
+	echo "MTM信息读取错误"
+	echo $MTMINFO
+	rm -rf MTMINFO
+	exit 1
+fi
+
+MTMINFO=$(cat MTMINFO)
+echo "MTM信息读取成功，开始读取productModel"
+
+#读取
+productModel=$(cat MTMINFO | jq .productModel -r | tr -d '[一-龥]')
+
+echo "productModel: $productModel ，开始写入DMI"
+
 #进入DMI文件目录，开始写入DMI信息
 cd bin/DMI
 cat > "DMI.ini" << EOF
-Type1_ProductName=DQ100
-Type1_SerialNumber=$SN
+Type1_ProductName=$productModel
 Type1_Manufacturer=IPASON
+Type11_String2=$SN
 EOF
 
 ./DMI.out 
