@@ -26,7 +26,7 @@ class MainForm():
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
         self.Form.title("PSBox For Linux")
-        self.Form.iconphoto(False, tkinter.PhotoImage(file="psbox.png"))
+        self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
         self.Form.geometry('1208x850+50+50')  # width*height+left+top
         # self.Form.config(bg="skyblue")
         # TxtLog
@@ -41,7 +41,6 @@ class MainForm():
         self.scroll.place(x=1190, y=272, height=540, width=15)
         self.scroll.config(command=self.TXT_LOG.yview)
         self.TXT_LOG.config(yscrollcommand=self.scroll.set)
-        self.passwd = open("passwd", "r").readline().strip()
         # 系统信息
         self.LAB_Title = tkinter.Label(self.Form, text="启动时间:", font=DefFont)
         self.LAB_Title.place(x=5, y=812, width=1200)
@@ -168,7 +167,7 @@ class MainForm():
                 TEXT = "启动时间:" + ttt + "  CPU使用率:" + str(psutil.cpu_percent()) + "%"
                 self.LAB_Title.config(text=TEXT)
                 if (self.temperr < 5):
-                    code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/getcoretemp.sh")
+                    code, ref = PyUtil.ExecCommand("bash sh/getcoretemp.sh")
                     if (code != 0):
                         self.Log_Error(ref)
                         raise Exception(ref) 
@@ -232,7 +231,7 @@ class MainForm():
 
     # 激活信息
     def Active(self):
-        code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/checkactive.sh")
+        code, ref = PyUtil.ExecCommand("bash sh/checkactive.sh")
         if (code == 0):
             self.BTN_OSActive.config(bg="green", fg='white')
             self.Log_Info('系统激活校验通过\n'+ref)
@@ -242,7 +241,7 @@ class MainForm():
 
     #smart测试
     def diskSmart(self):
-        code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/checksmart.sh")
+        code, ref = PyUtil.ExecCommand("bash sh/checksmart.sh")
         if (code == 0):
             self.BTN_diskinifo.config(bg="green", fg='white')
             self.Log_Info('Smart校验通过\n'+ref)
@@ -252,7 +251,7 @@ class MainForm():
 
     # 配置检测
     def CheckInfo(self):
-        code, info = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/sysinfo.sh")
+        code, info = PyUtil.ExecCommand("bash sh/sysinfo.sh")
         if (code == 0):
             open('Current.info', 'w').write(info)
             code, ref = PyUtil.ExecCommand("diff Current.info First.info")
@@ -271,7 +270,7 @@ class MainForm():
 
     # 制作首件
     def CreateFirst(self):
-        code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/sysinfo.sh")
+        code, ref = PyUtil.ExecCommand("bash sh/sysinfo.sh")
         if (code == 0):
             self.Log_Info("首件信息创建完成\n" + ref);
             open('First.info', 'w').write(ref)
@@ -321,7 +320,7 @@ class MainForm():
     # 检查BIOS版本
     def CheckBiosVer(self):
         open('SN', 'w').write(self.TXT_SN.get("1.0", tkinter.END).strip())
-        code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/checkbiosver.sh")
+        code, ref = PyUtil.ExecCommand("bash sh/checkbiosver.sh")
         if (code == 0):
             self.BTN_CheckBiosVer.config(bg="green", fg='white')
             self.Log_Info(ref)
@@ -331,13 +330,13 @@ class MainForm():
     
     # 上传测试日志
     def UpLoadTestLog(self):
-        code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/getcdkey.sh")
+        code, ref = PyUtil.ExecCommand("bash sh/getcdkey.sh")
         CDK = io.open("/tmp/oscdkey").read()
         self.Log_Info("CDKEY:"+CDK)
         SN = self.TXT_SN.get("1.0", tkinter.END).strip()
         code, ref = PyUtil.ExecCommand("ip addr | grep link/ether | awk '{print $2}'")
         HWINFO = io.open("Current.info").read()+"\n"+ref
-        code, ref = PyUtil.ExecCommand("echo "+self.passwd+"|sudo -S bash sh/checksmart.sh")
+        code, ref = PyUtil.ExecCommand("bash sh/checksmart.sh")
         HWHealth = self.LAB_Title.cget("text") + self.Btn_CPUTemp.cget("text")+"\n"+ref
         SoftInfo = "" + "\n测试员：" + self.TXT_User.get("1.0", tkinter.END).strip()
         try:
