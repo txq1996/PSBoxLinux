@@ -330,31 +330,14 @@ class MainForm():
     
     # 上传测试日志
     def UpLoadTestLog(self):
-        code, ref = PyUtil.ExecCommand("bash sh/getcdkey.sh")
-        CDK = io.open("/tmp/oscdkey").read()
-        self.Log_Info("CDKEY:"+CDK)
-        SN = self.TXT_SN.get("1.0", tkinter.END).strip()
-        code, ref = PyUtil.ExecCommand("ip addr | grep link/ether | awk '{print $2}'")
-        HWINFO = io.open("Current.info").read()+"\n"+ref
-        code, ref = PyUtil.ExecCommand("bash sh/checksmart.sh")
-        HWHealth = self.LAB_Title.cget("text") + self.Btn_CPUTemp.cget("text")+"\n"+ref
-        SoftInfo = "" + "\n测试员：" + self.TXT_User.get("1.0", tkinter.END).strip()
-        try:
-            if (MES.UploadTestLog(SN=SN, HWHealth=HWHealth, CDK=CDK, SoftInfo=SoftInfo, HWInfo=HWINFO)):
-                self.Log_Info("测试日志上传成功")
-                self.BTN_UploadTestLog.config(bg="green", fg='white')
-                code, ref = PyUtil.ExecCommand("bash sh/uploadlog.sh "+SN)
-                if (code == 0):
-                    self.Log_Info("测试截图上传成功")
-                else:
-                    self.Log_Error("测试截图上传失败\n"+ref)
-                return
-            else:
-                self.Log_Error("测试日志上传失败")
-                self.BTN_UploadTestLog.config(bg="red", fg='white')
-        except:
-            self.Log_Error("测试日志上传失败")
+        code, ref = PyUtil.ExecCommand("bash sh/uploadlog.sh")
+        if (code == 0):
+            self.BTN_UploadTestLog.config(bg="green", fg='white')
+            self.Log_Info(ref)
+        else:
             self.BTN_UploadTestLog.config(bg="red", fg='white')
+            self.Log_Error(ref)
+
             
             
     # DVD测试
