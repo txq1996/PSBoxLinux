@@ -3,7 +3,7 @@
 
 
 #带一个参数为静默
-bash bin/BIOS/PXK1110017.sh silent
+bash bin/BIOS/PXK1210002.sh silent
 
 if [[ $? != '0' ]] 
 then

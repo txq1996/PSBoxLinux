@@ -1,7 +1,7 @@
 #!/bin/bash
 
 
-bash bin/HISIFW/FW2320133.sh
+bash bin/HISIFW/FW2320218.sh
 
 if [[ $? != '0' ]] 
 then
