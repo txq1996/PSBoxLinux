@@ -20,8 +20,14 @@ then
 		echo "升级错误" 
 		exit 1
 	fi
-	echo "工厂模式MCU升级完成，系统即将重启"
-	#创建TAG，下次开机升级正式MCU
+	echo "工厂模式MCU升级完成"
+	echo "HwBootOrder=0123" > /boot/efi/EFI/BOOT/HwBootOrder.ini
+	if [[ $? != '0' ]] 
+	then
+		echo "启动顺序修改失败"
+		exit 1
+	fi
+	echo "启动顺序修改成功,系统即将重启"
 	sleep 10
 	reboot
 	sleep 10
