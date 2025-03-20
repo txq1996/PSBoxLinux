@@ -132,6 +132,10 @@ class MainForm():
         self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",command=self.ClearAndShutdown)
         self.BTN_ClearAndShutdown.place(x=1060, y=130, width=140, height=70)
 
+        # 讯飞SN
+        self.BTN_xfsn = tkinter.Button(self.Form, text="讯飞SN", font=DefFont, bg="whitesmoke", command=self.XFSN)
+        self.BTN_xfsn.place(x=10, y=210, width=140, height=70)
+
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())
 
@@ -366,5 +370,14 @@ class MainForm():
             self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'debug')
             self.TXT_LOG.see("end")
 
+
+    def XFSN(self):
+        code, ref = PyUtil.ExecCommand("bash sh/xfsn.sh")
+        if (code == 0):
+            self.BTN_xfsn.config(bg="green", fg='white')
+            self.Log_Info(ref)
+        else:
+            self.BTN_xfsn.config(bg="red", fg='white')
+            self.Log_Error(ref)
 
 MainForm()

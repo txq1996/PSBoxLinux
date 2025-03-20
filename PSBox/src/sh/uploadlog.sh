@@ -1,6 +1,31 @@
 #!/bin/bash
 SN=$(cat SN)
 
+
+code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
+if [[ $code  != '200' ]] 
+then
+	cat re
+	echo "MES接口调用失败"
+	exit 1
+fi
+
+XFSN=$(cat re | jq .xfLuckyNumber -r)
+if [[ ! -z $XFSN ]]; then
+	dmidecode -t1 | grep "Serial Number" | grep "$XFSN"
+    if [[ $? -eq 0 ]]
+    then
+        echo "讯飞SN校验成功 $XFSN"
+        exit 0
+    else
+        echo "讯飞SN校验失败 $XFSN"
+        exit 1
+    fi
+fi
+
+
+
+
 mkdir -p Upload
 cd Upload || exit 1
 rm -rf *
