@@ -66,6 +66,11 @@ class MainForm():
         self.TXT_SN = tkinter.Text(self.Form, font=DefFont, bg="white")
         self.TXT_SN.place(x=255, y=7, width=300, height=32)
         self.TXT_SN.bind("<Return>", TXT_SN_Enter)
+        #读取已存储的SN
+        if (os.path.exists("SN")):
+            sn=open('SN', 'r').read()
+            self.TXT_SN.delete(0,'end')
+            self.TXT_SN.insert(0,sn)
 
         # 配置核对
         self.BTN_pzhd = tkinter.Button(self.Form, text="生成首件", font=DefFont, bg="whitesmoke", command=self.CreateFirst)
@@ -133,8 +138,8 @@ class MainForm():
         self.BTN_ClearAndShutdown.place(x=1060, y=130, width=140, height=70)
 
         # 讯飞SN
-        self.BTN_xfsn = tkinter.Button(self.Form, text="讯飞SN", font=DefFont, bg="whitesmoke", command=self.XFSN)
-        self.BTN_xfsn.place(x=10, y=210, width=140, height=70)
+        #self.BTN_xfsn = tkinter.Button(self.Form, text="讯飞SN", font=DefFont, bg="whitesmoke", command=self.XFSN)
+        #self.BTN_xfsn.place(x=10, y=210, width=140, height=70)
 
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())
@@ -369,15 +374,5 @@ class MainForm():
             LogMsg = PyUtil.DatetimeNowStr() + "-[DEBUG]:" + str(logmsg)
             self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'debug')
             self.TXT_LOG.see("end")
-
-
-    def XFSN(self):
-        code, ref = PyUtil.ExecCommand("bash sh/xfsn.sh")
-        if (code == 0):
-            self.BTN_xfsn.config(bg="green", fg='white')
-            self.Log_Info(ref)
-        else:
-            self.BTN_xfsn.config(bg="red", fg='white')
-            self.Log_Error(ref)
 
 MainForm()

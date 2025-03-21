@@ -16,10 +16,13 @@ if [[ ! -z $XFSN ]]; then
     if [[ $? -eq 0 ]]
     then
         echo "讯飞SN校验成功 $XFSN"
-        exit 0
     else
-        echo "讯飞SN校验失败 $XFSN"
-        exit 1
+        echo "讯飞SN校验失败 开始写入 $XFSN"
+	    echo -e "1\n4\n$XFSN" | bin/OsTools-LA spi -s
+		zenity --info --text="讯飞SN写入完成，系统即将重启" --timeout=5 >/dev/null  2>&1
+	    echo "讯飞SN写入完成，系统即将重启"
+		reboot
+		exit 1
     fi
 fi
 
