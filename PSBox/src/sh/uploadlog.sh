@@ -54,6 +54,7 @@ BASEBOARD=$(echo "主板 型号:`dmidecode -s baseboard-product-name` 制造商:
 GPU=$(lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product) 驱动:\(.configuration.driver)"')
 NET=$(lshw -quiet -class network -json | jq -r '.[] | "网卡 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"')
 OS=$(echo "系统 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs echo -n` 计算机名:`uname -n|xargs echo -n`")
+SSN=$(dmidecode -t1 | grep "Serial Number" )
 SMART=""
 MAC=$(ifconfig | grep -o  "[a-f0-9A-F]\\([a-f0-9A-F]\\:[a-f0-9A-F]\\)\\{5\\}[a-f0-9A-F]" | sed 's/:/-/g')
 smartctl=smartctl
@@ -100,7 +101,7 @@ fi
 #密钥
 secretKey=$(cat /tmp/oscdkey)
 #硬件信息
-hardwareInformation="CPU:$CPU\n$RAM\n硬盘:$DISK\n$BASEBOARD\n$GPU\n$NET\n$MAC"
+hardwareInformation="CPU:$CPU\n$RAM\n硬盘:$DISK\n$BASEBOARD\n$GPU\n$NET\n$MAC\n$SSN"
 #软件信息
 softwareInformation=$OS
 #硬件健康状态
