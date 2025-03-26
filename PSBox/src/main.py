@@ -57,13 +57,15 @@ class MainForm():
         self.TXT_User.bind("<Return>", TXT_User_Enter)
 
         def TXT_SN_Enter(event):
-            open('SN', 'w').write(self.TXT_SN.get("1.0", tkinter.END).strip())
+            SN=self.TXT_SN.get().strip()
+            open('SN', 'w').write(SN)
+            self.Log_Info(f"SN写入成功:{SN}")
             self.CheckBiosVer()
             return 'break'
 
         # SN
         tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=4)
-        self.TXT_SN = tkinter.Text(self.Form, font=DefFont, bg="white")
+        self.TXT_SN = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_SN.place(x=255, y=7, width=300, height=32)
         self.TXT_SN.bind("<Return>", TXT_SN_Enter)
         #读取已存储的SN
@@ -328,7 +330,8 @@ class MainForm():
             
     # 检查BIOS版本
     def CheckBiosVer(self):
-        open('SN', 'w').write(self.TXT_SN.get("1.0", tkinter.END).strip())
+        SN=self.TXT_SN.get().strip()
+        open('SN', 'w').write(SN)
         code, ref = PyUtil.ExecCommand("bash sh/checkbiosver.sh")
         if (code == 0):
             self.BTN_CheckBiosVer.config(bg="green", fg='white')

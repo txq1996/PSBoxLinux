@@ -11,7 +11,7 @@ then
 fi
 
 XFSN=$(cat re | jq .xfLuckyNumber -r)
-if [[ ! -z $XFSN ]]; then
+if [[ $XFSN -ne null ]]; then
 	dmidecode -t1 | grep "Serial Number" | grep "$XFSN"
     if [[ $? -eq 0 ]]
     then
