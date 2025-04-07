@@ -2,6 +2,7 @@ import tkinter
 import PIL.Image
 import PIL.ImageTk
 import subprocess
+import os
 
 class MainForm():
     def __init__(self):
@@ -39,6 +40,9 @@ class MainForm():
         print(ref)
         exit(code)
       else:
+        if (not os.path.exists("/tmp/00000001.png")):
+            print("拍照失败")
+            exit(1)
         img = PIL.Image.open('/tmp/00000001.png')
         self.photo = PIL.ImageTk.PhotoImage(img)
         self.image_Label = tkinter.Label(self.Form,image=self.photo)  

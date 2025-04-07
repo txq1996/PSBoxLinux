@@ -1,7 +1,6 @@
 #!/bin/bash
 SN=$(cat SN)
 
-
 code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
 if [[ $code  != '200' ]] 
 then
@@ -31,14 +30,12 @@ fi
 
 
 
-mkdir -p Upload
-cd Upload || exit 1
-rm -rf *
-scrot ScreentShot.png || exit 1
-cd ..
-rm -rf Upload.zip
-zip -q Upload.zip Upload/ -r || exit 1
-code=$(curl -s -o re -w "%{http_code}" -X "POST" "http://10.1.1.200:5010/api/testlog/uploadfile?KEY=652605571&SN=$SN" -H "accept: */*" -H "Content-Type: multipart/form-data" -F "File=@Upload.zip;type=application/zip")
+mkdir -p TestLog
+
+scrot "TestLog/$(date +%Y%m%d%H%M%S).png" || exit 1
+rm -rf TestLog.zip
+zip -q TestLog.zip TestLog/ -r || exit 1
+code=$(curl -s -o re -w "%{http_code}" -X "POST" "http://10.1.1.200:5010/api/testlog/uploadfile?KEY=652605571&SN=$SN" -H "accept: */*" -H "Content-Type: multipart/form-data" -F "File=@TestLog.zip;type=application/zip")
 if [[ $code  != '200' ]] 
 then
 	cat re

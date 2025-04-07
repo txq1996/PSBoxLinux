@@ -42,7 +42,7 @@ then
     exit 0
 
 else
-    echo "[$mf] not support"
+    echo "温度读取失败 [$mf] not support"
     exit 1
 fi
 

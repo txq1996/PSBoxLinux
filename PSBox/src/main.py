@@ -8,17 +8,16 @@ import _thread
 import PyUtil
 import os
 import time
-import MES
 import subprocess
 import psutil
-
+import threading
 
 class MainForm():
     def __init__(self):
         os.system("bash sh/startupcommand.sh")
         self.PSBoxStartTime = datetime.datetime.now()
         DefaultFont = "NotoSans"
-        DefFont = (DefaultFont, 13)
+        DefFont = (DefaultFont, 12)
         self.CPUCoreTemp = 0
         self.MaxCPUCoreTemp = 0
         self.Form = tkinter.Tk()
@@ -30,7 +29,7 @@ class MainForm():
         self.Form.geometry('1208x850+50+50')  # width*height+left+top
         # self.Form.config(bg="skyblue")
         # TxtLog
-        self.TXT_LOG = tkinter.Text(self.Form)
+        self.TXT_LOG = tkinter.Text(self.Form, font=(DefaultFont, 10), bg="white")
         self.TXT_LOG.place(x=3, y=272, width=1185, height=540)
         self.TXT_LOG.tag_config('error', foreground='red')  # 设置tag即插入文字的大小,颜色等
         self.TXT_LOG.tag_config('info', foreground='black')  # 设置tag即插入文字的大小,颜色等
@@ -45,122 +44,139 @@ class MainForm():
         self.LAB_Title = tkinter.Label(self.Form, text="启动时间:", font=DefFont)
         self.LAB_Title.place(x=5, y=812, width=1200)
 
+        #测试员输入框
         def TXT_User_Enter(event):
+            open('Tester', 'w').write(self.TXT_User.get().strip())
             self.TXT_SN.focus_set()
             return 'break'
-
-
-        # 测试员
         tkinter.Label(self.Form, text="测试员:", font=DefFont).place(x=5, y=4)
-        self.TXT_User = tkinter.Text(self.Form, font=DefFont, bg="white")
+        self.TXT_User = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_User.place(x=80, y=7, width=120, height=32)
         self.TXT_User.bind("<Return>", TXT_User_Enter)
+        #读取已存储的测试员信息
+        if (os.path.exists("Tester")):
+            self.TXT_User.delete(0,'end')
+            self.TXT_User.insert(0,open('Tester', 'r').read())
 
+        #SN输入框
         def TXT_SN_Enter(event):
-            SN=self.TXT_SN.get().strip()
-            open('SN', 'w').write(SN)
-            self.Log_Info(f"SN写入成功:{SN}")
-            self.CheckBiosVer()
+            open('SN', 'w').write(self.TXT_SN.get().strip())
+            self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
             return 'break'
-
-        # SN
         tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=4)
         self.TXT_SN = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_SN.place(x=255, y=7, width=300, height=32)
         self.TXT_SN.bind("<Return>", TXT_SN_Enter)
         #读取已存储的SN
         if (os.path.exists("SN")):
-            sn=open('SN', 'r').read()
             self.TXT_SN.delete(0,'end')
-            self.TXT_SN.insert(0,sn)
+            self.TXT_SN.insert(0,open('SN', 'r').read())
 
         # 配置核对
         self.BTN_pzhd = tkinter.Button(self.Form, text="生成首件", font=DefFont, bg="whitesmoke", command=self.CreateFirst)
-        self.BTN_pzhd.place(x=10, y=50, width=140, height=70)
+        self.BTN_pzhd.place(x=10, y=50, width=140, height=60)
 
         # USB检测
-        self.BTN_USB = tkinter.Button(self.Form, text="USB检测", font=DefFont, bg="whitesmoke", command=self.USBTest)
-        self.BTN_USB.place(x=160, y=50, width=140, height=70)
+        self.BTN_USB = tkinter.Button(self.Form, text="USB检测", font=DefFont, bg="whitesmoke")
+        self.BTN_USB.config(command=lambda: self.RunTestScript("USB检测",self.BTN_USB,"sh/checkusb.sh"))
+        self.BTN_USB.place(x=160, y=50, width=140, height=60)
 
         # 网口检测
-        self.BTN_Net = tkinter.Button(self.Form, text="网络检测", font=DefFont, bg="whitesmoke", command=self.startping)
-        self.BTN_Net.place(x=310, y=50, width=140, height=70)
+        self.BTN_Net = tkinter.Button(self.Form, text="网络检测", font=DefFont, bg="whitesmoke")
+        self.BTN_Net.config(command=lambda: self.RunTestScript("网络检测",self.BTN_Net,"sh/mestest.sh"))
+        self.BTN_Net.place(x=310, y=50, width=140, height=60)
 
         # 系统激活
-        self.BTN_OSActive = tkinter.Button(self.Form, text="系统激活", font=DefFont, bg="whitesmoke", command=self.Active)
-        self.BTN_OSActive.place(x=460, y=50, width=140, height=70)
+        self.BTN_OSActive = tkinter.Button(self.Form, text="系统激活", font=DefFont, bg="whitesmoke")
+        self.BTN_OSActive.config(command=lambda: self.RunTestScript("激活检测",self.BTN_OSActive,"sh/checkactive.sh"))
+        self.BTN_OSActive.place(x=460, y=50, width=140, height=60)
 
         # 稳定性测试
         self.BTN_Stress = tkinter.Button(self.Form, text="稳定性测试", font=DefFont, bg="whitesmoke",command=self.StressTest)
-        self.BTN_Stress.place(x=610, y=50, width=140, height=70)
+        self.BTN_Stress.place(x=610, y=50, width=140, height=60)
 
         # CPU温度
         self.Btn_CPUTemp = tkinter.Button(self.Form, text="CPU温度", font=DefFont, bg="green", fg="white",command=self.BtnCPUTempPress)
-        self.Btn_CPUTemp.place(x=760, y=50, width=140, height=70)
+        self.Btn_CPUTemp.place(x=760, y=50, width=140, height=60)
 
-        
         # DVD测试
-        self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD测试", font=DefFont, bg="whitesmoke",command=self.DVDTest)
-        self.BTN_DvdTest.place(x=910, y=50, width=140, height=70)
+        self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD在位测试", font=DefFont, bg="whitesmoke")
+        self.BTN_DvdTest.config(command=lambda: self.RunTestScript("DVD在位测试",self.BTN_DvdTest,"sh/checkdvd.sh"))
+        self.BTN_DvdTest.place(x=910, y=50, width=140, height=60)
         
         # 上传测试日志
-        self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke",command=self.UpLoadTestLog)
-        self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=70)
+        self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke")
+        self.BTN_UploadTestLog.config(command=lambda: self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh"))
+        self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
         # 声音播放
         self.AudioPlay = tkinter.Button(self.Form, text="播放音频", font=DefFont, bg="whitesmoke", command=self.play)
-        self.AudioPlay.place(x=10, y=130, width=140, height=70)
+        self.AudioPlay.place(x=10, y=115, width=140, height=60)
 
         # 声音录制
         self.AudioListen = tkinter.Button(self.Form, text="声音录制", font=DefFont, bg="whitesmoke", command=self.record)
-        self.AudioListen.place(x=160, y=130, width=140, height=70)
+        self.AudioListen.place(x=160, y=115, width=140, height=60)
 
         # 播放录制音频
         self.AudioRecordPlay = tkinter.Button(self.Form, text="播放录制音频", font=DefFont, bg="whitesmoke",command=self.playrecord)
-        self.AudioRecordPlay.place(x=310, y=130, width=140, height=70)
+        self.AudioRecordPlay.place(x=310, y=115, width=140, height=60)
 
         # 播放录制音频
-        self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke",command=self.CarmeaTest)
-        self.BtnCameraTest.place(x=460, y=130, width=140, height=70)
+        self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
+        self.BtnCameraTest.config(command=lambda: self.RunTestScript("摄像头测试",self.BtnCameraTest," -c 'python3 cameratest.py'"))
+        self.BtnCameraTest.place(x=460, y=115, width=140, height=60)
 
         # Smart
-        self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke",command=self.diskSmart)
-        self.BTN_diskinifo.place(x=610, y=130, width=140, height=70)
+        self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke")
+        self.BTN_diskinifo.config(command=lambda: self.RunTestScript("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh"))
+        self.BTN_diskinifo.place(x=610, y=115, width=140, height=60)
         
         # BIOS
-        self.BTN_CheckBiosVer = tkinter.Button(self.Form, text="BIOS核对", font=DefFont, bg="whitesmoke",command=self.CheckBiosVer)
-        self.BTN_CheckBiosVer.place(x=760, y=130, width=140, height=70)
+        self.BTN_CheckBiosVer = tkinter.Button(self.Form, text="BIOS核对", font=DefFont, bg="whitesmoke")
+        self.BTN_CheckBiosVer.config(command=lambda: self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh"))
+        self.BTN_CheckBiosVer.place(x=760, y=115, width=140, height=60)
         
         # 清除测试软件
-        self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=self.Clear)
-        self.BTN_Clear.place(x=910, y=130, width=140, height=70)
+        self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
+        self.BTN_Clear.place(x=910, y=115, width=140, height=60)
 
         # 清除并关机
-        self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",command=self.ClearAndShutdown)
-        self.BTN_ClearAndShutdown.place(x=1060, y=130, width=140, height=70)
+        self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clearandshutdown.sh"))
+        self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
 
-        # 讯飞SN
-        #self.BTN_xfsn = tkinter.Button(self.Form, text="讯飞SN", font=DefFont, bg="whitesmoke", command=self.XFSN)
-        #self.BTN_xfsn.place(x=10, y=210, width=140, height=70)
+        # DVD-RW测试
+        self.BTN_DVRRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefFont, bg="whitesmoke")
+        self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest.sh"))
+        self.BTN_DVRRW.place(x=10, y=180, width=140, height=60)
 
+        # IPERF3测试
+        self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试", font=DefFont, bg="whitesmoke")
+        self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测",self.BTN_Iperf3Test,"sh/iperf3test.sh"))
+        self.BTN_Iperf3Test.place(x=160, y=180, width=140, height=60)
+
+        # 获取主机SN
+        self.BTN_GetMESSN = tkinter.Button(self.Form, text="获取主机SN", font=DefFont, bg="whitesmoke")
+        self.BTN_GetMESSN.config(command=self.GetMESSN)
+        self.BTN_GetMESSN.place(x=310, y=180, width=140, height=60)
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())
 
-        # 后台线程启动
+        # 温度监控线程启动
         _thread.start_new_thread(self.SubThread, ())
 
+        self.TXT_User.focus_set()
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")
         exit(0)
 
     def SubTestThread(self):
         # 自动开始测试
-        self.diskSmart()
+        self.RunTestScriptExt("网络检测",self.BTN_Net,"sh/mestest.sh")
+        self.RunTestScriptExt("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh")
+        self.RunTestScriptExt("激活检测",self.BTN_OSActive,"sh/checkactive.sh")
         if (os.path.exists("First.info")):
             self.BTN_pzhd.config(text="配置核对", command=self.CheckInfo)
             self.CheckInfo()
-            self.startping()
-            self.Active()
             self.StressTest()
             self.TXT_User.focus_set()
 
@@ -168,6 +184,7 @@ class MainForm():
         self.temperr = 0
         self.MaxCPUCoreTemp = 0
         self.cpuwarntemp = int(PyUtil.Config.Read("psbox", "cpuwarntemp"))
+        self.Log_Info("开始温度监控")
         while (True):
             time.sleep(1)
             try:
@@ -178,50 +195,23 @@ class MainForm():
                 TEXT = "启动时间:" + ttt + "  CPU使用率:" + str(psutil.cpu_percent()) + "%"
                 self.LAB_Title.config(text=TEXT)
                 if (self.temperr < 5):
-                    code, ref = PyUtil.ExecCommand("bash sh/getcoretemp.sh")
+                    code, ref = subprocess.getstatusoutput("bash sh/getcoretemp.sh")
                     if (code != 0):
                         self.Log_Error(ref)
                         raise Exception(ref) 
                     self.CPUCoreTemp = int(float(open("/tmp/psboxcpucoretemp", "r").readline().strip()))
                     if (self.MaxCPUCoreTemp < self.CPUCoreTemp):
                         self.MaxCPUCoreTemp = self.CPUCoreTemp
-                    self.Btn_CPUTemp.config(text="CPU温度\n" + str(self.CPUCoreTemp) + " Max:" + str(self.MaxCPUCoreTemp))
+                    self.Btn_CPUTemp.config(text="CPU温度:" + str(self.CPUCoreTemp) + "\n最高温度:" + str(self.MaxCPUCoreTemp))
                     if (self.CPUCoreTemp > self.cpuwarntemp):
                         self.Btn_CPUTemp.config(bg="red", fg='white')
                         self.Log_Error('CPU温度过高:' + str(self.CPUCoreTemp))
                     self.temperr = 0
+                if (self.temperr == 5):
+                    self.temperr+=1
+                    self.Log_Info("温度读取错误连续超过5次，关闭温度检测")
             except :
                 self.temperr=self.temperr+1
-                self.Log_Error("温度读取错误:%d/5"%self.temperr)
-
-    #摄像头测试
-
-    def CarmeaTest(self):
-        code, ref = PyUtil.ExecCommand('python3 cameratest.py')
-        if (code != 0):
-            self.BtnCameraTest.config(bg="red", fg='white')
-            self.Log_Error('摄像头测试失败。' + ref)
-        else:
-            self.BtnCameraTest.config(bg="green", fg='white')
-            self.Log_Info('摄像头测试通过')
-
-    # 清除测试软件
-    def Clear(self):
-        os.system("bash sh/clear.sh")
-
-    # 清除并关机
-    def ClearAndShutdown(self):
-        os.system("bash sh/clearandshutdown.sh")
-
-    # 网络测试
-    def startping(self):
-        try:
-            msg = MES.MesTest()
-            self.BTN_Net.config(bg="green", fg='white')
-            self.Log_Info(msg + "连接成功;服务器地址：" + MES.url)
-        except:
-            self.Log_Error("MES连接失败")
-            self.BTN_Net.config(bg="red", fg='white')
 
     # 重置温度按钮
     def BtnCPUTempPress(self):
@@ -230,42 +220,22 @@ class MainForm():
         self.temperr = 0
         self.MaxCPUCoreTemp = 0
 
-    # USB测试
-    def USBTest(self):
-        code, ref = PyUtil.ExecCommand("bash sh/checkusb.sh")
-        if (code == 0):
-            self.BTN_USB.config(bg="green", fg='white')
-            self.Log_Info(ref)
-        else:
-            self.BTN_USB.config(bg="red", fg='white')
-            self.Log_Error(ref)
 
-    # 激活信息
-    def Active(self):
-        code, ref = PyUtil.ExecCommand("bash sh/checkactive.sh")
-        if (code == 0):
-            self.BTN_OSActive.config(bg="green", fg='white')
-            self.Log_Info('系统激活校验通过\n'+ref)
-        else:
-            self.BTN_OSActive.config(bg="red", fg='white')
-            self.Log_Error('系统激活校验失败\n'+ref)
 
-    #smart测试
-    def diskSmart(self):
-        code, ref = PyUtil.ExecCommand("bash sh/checksmart.sh")
-        if (code == 0):
-            self.BTN_diskinifo.config(bg="green", fg='white')
-            self.Log_Info('Smart校验通过\n'+ref)
-        else:
-            self.BTN_diskinifo.config(bg="red", fg='white')
-            self.Log_Error('Smart校验失败\n'+ref)
+    def GetMESSN(self):
+        def async_task():
+            code =self.RunTestScriptExt("获取主机SN",self.BTN_GetMESSN,"sh/getmessn.sh");
+            if (code == 0):
+                self.TXT_SN.delete(0,'end');
+                self.TXT_SN.insert(0,open('SN', 'r').read())
+        threading.Thread(target=async_task, daemon=True).start()
 
     # 配置检测
     def CheckInfo(self):
-        code, info = PyUtil.ExecCommand("bash sh/sysinfo.sh")
+        code, info = subprocess.getstatusoutput("bash sh/sysinfo.sh")
         if (code == 0):
             open('Current.info', 'w').write(info)
-            code, ref = PyUtil.ExecCommand("diff Current.info First.info")
+            code, ref = subprocess.getstatusoutput("diff Current.info First.info")
             if (code == 0):
                 self.Log_Info("配置核对成功\n"+info)
                 self.BTN_pzhd.config(bg="green", fg='white')
@@ -277,11 +247,10 @@ class MainForm():
             self.BTN_pzhd.config(bg="red", fg='white')
         return
 
-       
 
     # 制作首件
     def CreateFirst(self):
-        code, ref = PyUtil.ExecCommand("bash sh/sysinfo.sh")
+        code, ref = subprocess.getstatusoutput("bash sh/sysinfo.sh")
         if (code == 0):
             self.Log_Info("首件信息创建完成\n" + ref);
             open('First.info', 'w').write(ref)
@@ -328,54 +297,46 @@ class MainForm():
             self.Log_Error("停止稳定性测试")
             self.BTN_Stress.config(bg="red", fg='white')
             
-    # 检查BIOS版本
-    def CheckBiosVer(self):
-        SN=self.TXT_SN.get().strip()
-        open('SN', 'w').write(SN)
-        code, ref = PyUtil.ExecCommand("bash sh/checkbiosver.sh")
-        if (code == 0):
-            self.BTN_CheckBiosVer.config(bg="green", fg='white')
-            self.Log_Info(ref)
-        else:
-            self.BTN_CheckBiosVer.config(bg="red", fg='white')
-            self.Log_Error(ref)
-    
-    # 上传测试日志
-    def UpLoadTestLog(self):
-        code, ref = PyUtil.ExecCommand("bash sh/uploadlog.sh")
-        if (code == 0):
-            self.BTN_UploadTestLog.config(bg="green", fg='white')
-            self.Log_Info(ref)
-        else:
-            self.BTN_UploadTestLog.config(bg="red", fg='white')
-            self.Log_Error(ref)
-
-            
-            
-    # DVD测试
-    def DVDTest(self):
-        code, ref = PyUtil.ExecCommand("bash sh/checkdvd.sh")
-        if (code == 0):
-            self.BTN_DvdTest.config(bg="green", fg='white')
-            self.Log_Info(ref)
-        else:
-            self.BTN_DvdTest.config(bg="red", fg='white')
-            self.Log_Error(ref)
 
     def Log_Error(self, logmsg):
         LogMsg = PyUtil.DatetimeNowStr() + "-[ERROR]:" + str(logmsg)
+        with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")
         self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'error')
         self.TXT_LOG.see("end")
 
     def Log_Info(self, logmsg):
         LogMsg = PyUtil.DatetimeNowStr() + "-[INFO]:" + str(logmsg)
+        with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")
         self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'info')
         self.TXT_LOG.see("end")
 
     def Log_Debug(self, logmsg):
         if (PyUtil.Config.Read("psbox", "debug") == '1'):
             LogMsg = PyUtil.DatetimeNowStr() + "-[DEBUG]:" + str(logmsg)
+            with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")
             self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'debug')
             self.TXT_LOG.see("end")
 
+    def RunTestScript(self,TestName,TestButton, TestScript):
+            task = threading.Thread(target=lambda: self.RunTestScriptExt(TestName,TestButton,TestScript))
+            task.start()
+
+    #手动运行测试项目
+    def RunTestScriptExt(self,TestName,TestButton, TestScript):
+        open('SN', 'w').write(self.TXT_SN.get().strip())
+        self.Log_Info(TestName+":开始")
+        TestButton.config(bg="yellow", fg='black',state=tkinter.DISABLED)
+        process = subprocess.Popen("bash "+TestScript, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=True,encoding="utf8")
+        for line in iter(process.stdout.readline, ''):
+            if(len(line.strip())>0):
+                self.Log_Info(f"{line.strip()}")
+        process.stdout.close()
+        code = process.wait()
+        if (code == 0):
+            self.Log_Info(TestName+"成功")
+            TestButton.config(bg="green", fg='white',state=tkinter.NORMAL)
+        else:
+            self.Log_Error(TestName+"失败")
+            TestButton.config(bg="red", fg='white',state=tkinter.NORMAL)
+        return code
 MainForm()

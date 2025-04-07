@@ -5,39 +5,9 @@ import time
 import configparser
 import pyaudio
 import wave
-import contextlib
-import webbrowser
-import difflib
-import subprocess
-import pwd
-
-username=pwd.getpwuid(os.getuid()).pw_name
-strings_to_remove = ['验证成功','请输入密码:','请输入密码：','请输入密码','输入密码:','输入密码：','输入密码',"[sudo] "+username+" 的密码：","[sudo] "+username+" 的密码:"]
-
-def ExecCommand(command):
-    code,ref = subprocess.getstatusoutput(command)
-    for string in strings_to_remove:
-        ref = ref.replace(string, '')
-    return code,ref.strip()
 
 
-def ExecSh(ShFile):
-    id = "/tmp/pyutil-" + str(uuid.uuid1())
-    code,ref = subprocess.getstatusoutput("bash " + ShFile + ">" + id)
-    res=open(id,'r').read()
-    os.remove(id)
-    return code,res.strip()
 
-
-def CheckDiff(text1,text2):
-    d = difflib.HtmlDiff()
-    htmlContent = d.make_file(text1,text2)
-    with open('diff.html','w') as f:
-        f.write(htmlContent)
-        #webbrowser.open('diff.html')
-        os.system("echo y|sudo su `who | awk '{print $1}'` xdg-open diff.html &")
-
-        #os.system("sudo su `users | head -n 1` xdg-open diff.html")
 
 IniConf = configparser.ConfigParser()
 IniPath=os.path.join(os.path.split(os.path.realpath(__file__))[0],"config.ini")
