@@ -21,7 +21,7 @@ do
 	if [[ $code  == '200' ]] 
 	then
 		mv res SN
-		echo "根据主板SN读取MES SN 成功"
+		echo "根据硬盘SN读取MES SN 成功"
 		cat SN
 		exit 0
 	fi
