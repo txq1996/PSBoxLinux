@@ -12,7 +12,7 @@ rm -rf $path
 unzip -q -O utf8 -o data.zip -d $path 
 
 apt update
-apt install iperf3 xorriso fio lshw zenity curl mplayer scrot jq smartmontools lm-sensors stress python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk -y
+apt install alsa-utils ffmpeg iperf3 xorriso fio lshw zenity curl mplayer scrot jq smartmontools lm-sensors stress python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk -y
 
 
 #启动脚本

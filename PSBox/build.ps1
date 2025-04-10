@@ -8,6 +8,7 @@ if (-Not (Test-Path -Path '../Release')) {
 }
 
 Remove-Item -Path 'src\TestLog' -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path 'src\__pycache__' -Recurse -Force -ErrorAction SilentlyContinue
 
 Compress-Archive  -CompressionLevel Optimal -Path src/* -DestinationPath data.zip
 Compress-Archive  -CompressionLevel Optimal -Path data.zip -DestinationPath ../Release/PSBoxLinux-$time.zip -Force

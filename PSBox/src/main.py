@@ -26,30 +26,36 @@ class MainForm():
         # MainForm
         self.Form.title("PSBox For Linux")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
-        self.Form.geometry('1208x850+50+50')  # width*height+left+top
+
+        screen_width = self.Form.winfo_screenwidth()
+        screen_height = self.Form.winfo_screenheight()
+        self.Form.geometry('1208x850') 
+        self.Form.geometry("+%d+%d" % (int((screen_width - 1208)/2), int((screen_height - 850)/2)))
+
+        #self.Form.geometry('1208x850+50+50')  # width*height+left+top
         # self.Form.config(bg="skyblue")
         # TxtLog
         self.TXT_LOG = tkinter.Text(self.Form, font=(DefaultFont, 10), bg="white")
-        self.TXT_LOG.place(x=3, y=272, width=1185, height=540)
+        self.TXT_LOG.place(x=3, y=250, width=1185, height=570)
         self.TXT_LOG.tag_config('error', foreground='red')  # 设置tag即插入文字的大小,颜色等
         self.TXT_LOG.tag_config('info', foreground='black')  # 设置tag即插入文字的大小,颜色等
         self.TXT_LOG.tag_config('debug', foreground='gray')  # 设置tag即插入文字的大小,颜色等
         self.scroll = tkinter.Scrollbar()
         # 放到窗口的右侧, 填充Y竖直方向
         self.scroll.pack(side=tkinter.RIGHT)
-        self.scroll.place(x=1190, y=272, height=540, width=15)
+        self.scroll.place(x=1190, y=250, height=570, width=15)
         self.scroll.config(command=self.TXT_LOG.yview)
         self.TXT_LOG.config(yscrollcommand=self.scroll.set)
         # 系统信息
         self.LAB_Title = tkinter.Label(self.Form, text="启动时间:", font=DefFont)
-        self.LAB_Title.place(x=5, y=812, width=1200)
+        self.LAB_Title.place(x=5, y=825, width=1200)
 
         #测试员输入框
         def TXT_User_Enter(event):
             open('Tester', 'w').write(self.TXT_User.get().strip())
             self.TXT_SN.focus_set()
             return 'break'
-        tkinter.Label(self.Form, text="测试员:", font=DefFont).place(x=5, y=4)
+        tkinter.Label(self.Form, text="测试员:", font=DefFont).place(x=15, y=12)
         self.TXT_User = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_User.place(x=80, y=7, width=120, height=32)
         self.TXT_User.bind("<Return>", TXT_User_Enter)
@@ -63,7 +69,7 @@ class MainForm():
             open('SN', 'w').write(self.TXT_SN.get().strip())
             self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
             return 'break'
-        tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=4)
+        tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=12)
         self.TXT_SN = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_SN.place(x=255, y=7, width=300, height=32)
         self.TXT_SN.bind("<Return>", TXT_SN_Enter)
@@ -109,19 +115,12 @@ class MainForm():
         self.BTN_UploadTestLog.config(command=lambda: self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh"))
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
-        # 声音播放
-        self.AudioPlay = tkinter.Button(self.Form, text="播放音频", font=DefFont, bg="whitesmoke", command=self.play)
-        self.AudioPlay.place(x=10, y=115, width=140, height=60)
+        # 声音环回测试
+        self.BtnAudioTest = tkinter.Button(self.Form, text="声音环回测试", font=DefFont, bg="whitesmoke")
+        self.BtnAudioTest.config(command=lambda: self.RunTestScript("声音环回测试",self.BtnAudioTest,"AudioTest.sh"))
+        self.BtnAudioTest.place(x=10, y=115, width=140, height=60)
 
-        # 声音录制
-        self.AudioListen = tkinter.Button(self.Form, text="声音录制", font=DefFont, bg="whitesmoke", command=self.record)
-        self.AudioListen.place(x=160, y=115, width=140, height=60)
-
-        # 播放录制音频
-        self.AudioRecordPlay = tkinter.Button(self.Form, text="播放录制音频", font=DefFont, bg="whitesmoke",command=self.playrecord)
-        self.AudioRecordPlay.place(x=310, y=115, width=140, height=60)
-
-        # 播放录制音频
+        # 摄像头测试
         self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
         self.BtnCameraTest.config(command=lambda: self.RunTestScript("摄像头测试",self.BtnCameraTest," -c 'python3 cameratest.py'"))
         self.BtnCameraTest.place(x=460, y=115, width=140, height=60)
@@ -261,29 +260,6 @@ class MainForm():
             self.BTN_pzhd.config(bg="red", fg='white')
         return
 
-
-    # 播放声音
-    def play(self):
-        PyUtil.AudioPlay('sample.wav')
-        ref = tkinter.messagebox.askquestion(title="提示", message="声音测试是否通过？")
-        if (ref == 'yes'):
-            self.AudioPlay.config(bg="green", fg='white')
-        else:
-            self.AudioPlay.config(bg="red", fg='white')
-
-    # 录音
-    def record(self):
-        PyUtil.AudioRecord('record.wav')
-        self.AudioListen.config(bg="green", fg='white')
-
-    # 播放录音
-    def playrecord(self):
-        PyUtil.AudioPlay('record.wav')
-        ref = tkinter.messagebox.askquestion(title="提示", message="录音测试是否通过？")
-        if (ref == 'yes'):
-            self.AudioRecordPlay.config(bg="green", fg='white')
-        else:
-            self.AudioRecordPlay.config(bg="red", fg='white')
 
     # 稳定性测试
     def StressTest(self):
