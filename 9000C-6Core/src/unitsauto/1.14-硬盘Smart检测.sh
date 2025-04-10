@@ -1,6 +1,6 @@
 #!/bin/bash
 #标准
-standardTime=100
+standardTime=200
 standardNumbers=100
 pass=0
 smartctl=smartctl

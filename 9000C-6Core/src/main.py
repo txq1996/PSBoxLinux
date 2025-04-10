@@ -264,6 +264,7 @@ class MainWindow():
                 #self.Log_Error("温度读取错误:%d/5"%self.temperr)
             if self.LAB_Title:
                 self.LAB_Title.config(text=TEXT)
+                open('/tmp/psboxtitle', 'w').write(TEXT)
 
 
     def Log_Error(self, logmsg):

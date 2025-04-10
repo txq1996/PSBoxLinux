@@ -12,5 +12,7 @@ else
   exit 1
 fi
 
+bin/HuaweiECtool/HuaweiECtool /buzzer /enter
+bin/HuaweiECtool/HuaweiECtool /buzzer /set:not_vocalize
 touch pass/$(basename "$0").pass
 exit 0

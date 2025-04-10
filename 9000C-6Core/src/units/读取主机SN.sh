@@ -14,5 +14,6 @@ echo "MES主机SN读取成功:$SN"
 touch pass/$(basename "$0").pass
 echo "程序即将重启"
 sleep 3
+touch pass/$(basename "$0").pass
 pkill python3
 exit 0

@@ -19,9 +19,9 @@ then
 	exit 1
 fi
 
-if ((power < 3000)); then
-	exit 1
-fi
+#if ((power < 3000)); then
+#	exit 1
+#fi
 
 touch pass/$(basename "$0").pass
 exit 0

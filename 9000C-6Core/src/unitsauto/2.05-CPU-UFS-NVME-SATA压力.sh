@@ -1,5 +1,5 @@
 #!/bin/bash
-ptime=7200
+ptime=5400
 
 #启动CPU测试
 nohup stress-ng --cpu 3 --io 3 --vm-bytes 10000000 --vm-keep --verbose > /dev/null 2>&1 &

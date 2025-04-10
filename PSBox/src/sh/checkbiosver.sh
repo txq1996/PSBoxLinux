@@ -21,7 +21,6 @@ echo "LOCAL: VER=$localBiosVersion DATE=$localBiosDate      MES: VER=$biosVersio
 
 if [[ -z "$biosVersion" ]]; then
     echo "BIOS版本为空，退出BIOS核对"
-    sleep 10
     exit 1
 fi
 
@@ -30,10 +29,6 @@ if [[ "$biosVersion" == "无BIOS要求" ]]; then
     exit 0
 fi
 
-if [[ "$biosVersion" == "DIY" ]]; then
-    echo "mtm:DIY，退出BIOS核对"
-    exit 0
-fi
 
 if [[ "$localBiosVersion" == "$biosVersion" ]]; then
     echo "BIOS版本核对成功"

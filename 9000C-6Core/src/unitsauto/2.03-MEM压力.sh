@@ -1,6 +1,6 @@
 #!/bin/bash
 pname=memtester
-ptime=300
+ptime=1800
 pkill $pname
 
 nohup bin/memtester/memtester 500M 10 > /dev/null 2>&1 &

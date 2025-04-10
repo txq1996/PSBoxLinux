@@ -228,6 +228,7 @@ class MainForm():
             if (code == 0):
                 self.TXT_SN.delete(0,'end');
                 self.TXT_SN.insert(0,open('SN', 'r').read())
+                self.RunTestScriptExt("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
         threading.Thread(target=async_task, daemon=True).start()
 
     # 配置检测
