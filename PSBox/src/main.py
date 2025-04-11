@@ -55,7 +55,7 @@ class MainForm():
             open('Tester', 'w').write(self.TXT_User.get().strip())
             self.TXT_SN.focus_set()
             return 'break'
-        tkinter.Label(self.Form, text="测试员:", font=DefFont).place(x=15, y=12)
+        tkinter.Label(self.Form, text="测试员:", font=DefFont).place(x=15, y=11)
         self.TXT_User = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_User.place(x=80, y=7, width=120, height=32)
         self.TXT_User.bind("<Return>", TXT_User_Enter)
@@ -69,7 +69,7 @@ class MainForm():
             open('SN', 'w').write(self.TXT_SN.get().strip())
             self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
             return 'break'
-        tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=12)
+        tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=11)
         self.TXT_SN = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_SN.place(x=255, y=7, width=300, height=32)
         self.TXT_SN.bind("<Return>", TXT_SN_Enter)
