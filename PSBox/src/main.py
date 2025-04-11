@@ -48,7 +48,7 @@ class MainForm():
         self.TXT_LOG.config(yscrollcommand=self.scroll.set)
         # 系统信息
         self.LAB_Title = tkinter.Label(self.Form, text="启动时间:", font=DefFont)
-        self.LAB_Title.place(x=5, y=825, width=1200)
+        self.LAB_Title.place(x=5, y=820, width=1200)
 
         #测试员输入框
         def TXT_User_Enter(event):
