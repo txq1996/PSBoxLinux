@@ -1,4 +1,6 @@
 #!/bin/bash
+export LANG=C
+export LC_ALL=C
 #CPU
 echo "CPU  核心数:`lscpu -J | jq -r '.lscpu[] | select(.field=="CPU(s):").data'` 架构:`lscpu -J | jq -r '.lscpu[] | select(.field=="Architecture:").data'` 型号:`lscpu -J | jq -r '.lscpu[] | select(.field=="Model name:").data'`"
 #主板
