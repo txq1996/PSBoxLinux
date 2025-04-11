@@ -5,7 +5,7 @@ TMPTestFile="/tmp/tmptestfile.testfile"
 TestFileName="$(date +%Y%m%d%H%M%S).testfile"
 
 
-dd if=/dev/urandom of=$TMPTestFile bs=1M count=1 > /dev/null 2>&1
+dd if=/dev/urandom of=$TMPTestFile bs=10M count=1 > /dev/null 2>&1
 if [ $? -ne 0 ]; then
     echo "测试文件生成失败"
     exit 1
@@ -19,10 +19,21 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "写入成功,开始读取测试"
-umount $DEVICE 
+umount $DEVICE
+echo "开始弹出光驱" 
+eject $DEVICE
+echo "等待光驱重新插入"
 mount_point="/mnt/sr0"
+rm -rf $mount_point
 mkdir -p $mount_point
-mount /dev/sr0 $mount_point
+while true; do
+    sleep 3 
+    mount /dev/sr0 $mount_point > /dev/null 2>&1
+    if [[ $? -eq 0 ]]
+        break
+    then
+done
+
 filepath="$mount_point/$TestFileName"
 echo "文件路径:$filepath"
 if [[ $(md5sum "$filepath" | awk '{print $1}') == $md5 ]]; then
