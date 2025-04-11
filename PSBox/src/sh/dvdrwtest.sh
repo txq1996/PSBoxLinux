@@ -27,11 +27,12 @@ mount_point="/mnt/sr0"
 rm -rf $mount_point
 mkdir -p $mount_point
 while true; do
-    sleep 3 
-    mount /dev/sr0 $mount_point > /dev/null 2>&1
-    if [[ $? -eq 0 ]]
+    sleep 5
+    mount $DEVICE $mount_point > /dev/null 2>&1
+    if [[ $? -eq 0 ]]；then
+        echo "光驱挂载成功"
         break
-    then
+    fi
 done
 
 filepath="$mount_point/$TestFileName"
