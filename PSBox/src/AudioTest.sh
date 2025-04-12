@@ -3,13 +3,13 @@ rm -rf TestLog/AudioTest.png
 rm -rf TestLog/AudioTest.wav
 rm -rf /tmp/AudioTest.wav
 rm -rf sample.png
-#»ñÈ¡ÆÕÍ¨ÕË»§
+#è·å–æ™®é€šè´¦æˆ·
 user=$(users | awk '{print $1}')
-#²¥·Å
+#æ’­æ”¾
 sudo -u $user bash -c 'aplay sample.wav &'
-#Â¼Òô
+#å½•éŸ³
 sudo -u $user bash -c 'arecord -D hw:0,0 -d 3 -f dat /tmp/AudioTest.wav'
-#Éú³É²¨ĞÎÍ¼
+#ç”Ÿæˆæ³¢å½¢å›¾
 ffmpeg -hide_banner -loglevel error -i sample.wav -filter_complex "showwavespic=s=640x120" -frames:v 1 sample.png
 ffmpeg -hide_banner -loglevel error -i /tmp/AudioTest.wav -filter_complex "showwavespic=s=640x120" -frames:v 1 TestLog/AudioTest.png
 
