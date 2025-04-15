@@ -11,7 +11,7 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 md5=$(md5sum $TMPTestFile | awk '{print $1}')
-echo "测试文件生成完成:md5:$md5;开始写入/dev/sr0"
+echo "测试文件生成完成:md5:$md5;开始写入$DEVICE"
 xorriso -dev $DEVICE -map $TMPTestFile /$TestFileName -commit
 if [ $? -ne 0 ]; then
     echo "写入失败"
@@ -29,7 +29,7 @@ mkdir -p $mount_point
 while true; do
     sleep 5
     mount $DEVICE $mount_point > /dev/null 2>&1
-    if [[ $? -eq 0 ]]；then
+    if [[ $? -eq 0 ]]; then
         echo "光驱挂载成功"
         break
     fi
@@ -44,7 +44,7 @@ else
 	echo "MD5校验失败"
 fi
 
-umount /mnt/sr0
+umount $mount_point
 rm -rf $mount_point
 
 exit $Pass

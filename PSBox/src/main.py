@@ -116,9 +116,19 @@ class MainForm():
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
         # 声音环回测试
-        self.BtnAudioTest = tkinter.Button(self.Form, text="声音环回测试", font=DefFont, bg="whitesmoke")
-        self.BtnAudioTest.config(command=lambda: self.RunTestScript("声音环回测试",self.BtnAudioTest,"AudioTest.sh"))
+        self.BtnAudioTest = tkinter.Button(self.Form, text="后置音频\n环回测试", font=DefFont, bg="whitesmoke")
+        self.BtnAudioTest.config(command=lambda: self.RunTestScript("后置音频环回测试",self.BtnAudioTest,"AudioTest.sh 后置音频环回测试"))
         self.BtnAudioTest.place(x=10, y=115, width=140, height=60)
+
+        # 声音环回测试2
+        self.BtnAudioTest2 = tkinter.Button(self.Form, text="前置音频\n环回测试", font=DefFont, bg="whitesmoke")
+        self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"AudioTest.sh 前置音频环回测试"))
+        self.BtnAudioTest2.place(x=160, y=115, width=140, height=60)
+
+        # 声音环回测试3
+        self.BtnAudioTest3 = tkinter.Button(self.Form, text="线性输出\n环回测试", font=DefFont, bg="whitesmoke")
+        self.BtnAudioTest3.config(command=lambda: self.RunTestScript("线性输出环回测试",self.BtnAudioTest3,"AudioTest.sh 线性输出环回测试"))
+        self.BtnAudioTest3.place(x=310, y=115, width=140, height=60)
 
         # 摄像头测试
         self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
@@ -157,6 +167,12 @@ class MainForm():
         self.BTN_GetMESSN = tkinter.Button(self.Form, text="获取主机SN", font=DefFont, bg="whitesmoke")
         self.BTN_GetMESSN.config(command=self.GetMESSN)
         self.BTN_GetMESSN.place(x=310, y=180, width=140, height=60)
+
+        # 串口测试
+        self.BTN_SenialTest = tkinter.Button(self.Form, text="串口测试", font=DefFont, bg="whitesmoke")
+        self.BTN_SenialTest.config(command=lambda: self.RunTestScript("串口测试",self.BTN_SenialTest,"sh/testserial.sh"))
+        self.BTN_SenialTest.place(x=460, y=180, width=140, height=60)
+
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())
 
@@ -304,16 +320,22 @@ class MainForm():
         self.Log_Info(TestName+":开始")
         TestButton.config(bg="yellow", fg='black',state=tkinter.DISABLED)
         process = subprocess.Popen("bash "+TestScript, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=True,encoding="utf8")
-        for line in iter(process.stdout.readline, ''):
-            if(len(line.strip())>0):
-                self.Log_Info(f"{line.strip()}")
-        process.stdout.close()
-        code = process.wait()
-        if (code == 0):
-            self.Log_Info(TestName+"成功")
-            TestButton.config(bg="green", fg='white',state=tkinter.NORMAL)
-        else:
-            self.Log_Error(TestName+"失败")
+        try:
+            for line in iter(process.stdout.readline, ''):
+                if(len(line.strip())>0):
+                    self.Log_Info(f"{line.strip()}")
+                    time.sleep(0.005)
+            process.stdout.close()
+            code = process.wait()
+            if (code == 0):
+                self.Log_Info(TestName+"成功")
+                TestButton.config(bg="green", fg='white',state=tkinter.NORMAL)
+            else:
+                self.Log_Error(TestName+"失败")
+                TestButton.config(bg="red", fg='white',state=tkinter.NORMAL)
+            return code
+        except Exception as e:
+            self.Log_Error(e)
             TestButton.config(bg="red", fg='white',state=tkinter.NORMAL)
-        return code
+            return -1
 MainForm()

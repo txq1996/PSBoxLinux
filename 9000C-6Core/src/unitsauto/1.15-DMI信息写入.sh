@@ -28,7 +28,7 @@ echo "开始读取MTM信息 "
 mtm=$(cat SNINFO | jq -r .mtm || exit 1)
 echo "MTM:$mtm"
 
-code=$(curl -s -o MTMINFO -w "%{http_code}" -X 'GET' "http://10.3.2.200:5010/api/mes/mtm?PN=$mtm" -H 'accept: */*')
+code=$(curl -s -o MTMINFO -w "%{http_code}" -X 'GET' "http://10.1.1.200:5010/api/mes/mtm?PN=$mtm" -H 'accept: */*')
 MTMINFO=$(cat MTMINFO)
 if [[ $code  != '200' ]] 
 then

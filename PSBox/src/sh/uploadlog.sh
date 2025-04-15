@@ -46,7 +46,7 @@ echo "测试截图上传成功"
 
 
 
-CPU=$(dmidecode -t processor | grep Version | head -n 1 | sed 's/Version//;s/://;s/：//' | xargs)
+CPU=$(dmidecode -s processor-version)
 RAM=$(dmidecode -t memory |sed 's/^[[:space:]]*//'| grep -Ev 'No Module Installed|Not Specified'| grep -E '^Locator|^Size' | awk '{if (NR%2) printf "内存 "$0 " "; else print $0;}')
 DISK=$(lsblk -ndo NAME,SIZE,PATH,MODEL)
 BASEBOARD=$(echo "主板 型号:`dmidecode -s baseboard-product-name` 制造商:`dmidecode -s baseboard-manufacturer`")
