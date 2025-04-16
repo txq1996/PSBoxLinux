@@ -160,7 +160,7 @@ class MainForm():
 
         # IPERF3测试
         self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试", font=DefFont, bg="whitesmoke")
-        self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测",self.BTN_Iperf3Test,"sh/iperf3test.sh"))
+        self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测",self.BTN_Iperf3Test,"sh/testdownload.sh"))
         self.BTN_Iperf3Test.place(x=160, y=180, width=140, height=60)
 
         # 获取主机SN
