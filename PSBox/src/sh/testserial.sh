@@ -1,29 +1,43 @@
 #!/bin/bash
-
+CHECKNUM=AUTO
+CHECKNUM=1 #校验一个，删除此行自动校验所有接口
+PASS=0
 DEVICES=$(dmesg | grep ttyS | awk '{print "/dev/"$4}')
+TOTAL=$(dmesg | grep ttyS | awk '{print "/dev/"$4}' | wc -l)
+
+if ((CHECKNUM=="AUTO")); then
+	CHECKNUM=$TOTAL
+fi
 
 if [ -z "$DEVICES" ]; then
     zenity --error --text="没有检测到串口设备！"
     exit 1
 fi
 
-PIDS=()
+
 for tty in $DEVICES; do
-    (
-        echo "$tty:开始循环发送数据"
-        while true; do
-            echo "Test Data" > "$tty" 2>/dev/null
-            sleep 0.02
-        done
-    ) &
-    PIDS+=($!)
+    #stty -F $tty 115200 cs8 -cstopb -parenb
+    TESTDATA=$(LC_ALL=C tr -dc 'A-Z0-9' < /dev/urandom | head -c 32)
+    (grep -q --line-buffered -m1 $TESTDATA < $tty) &
+    pid=$!
+    echo "$tty:发送数据$TESTDATA"  
+    sleep 0.1
+    echo $TESTDATA > $tty
+    sleep 0.1
+    if kill -0 $pid 2>/dev/null; then
+        kill $pid
+    fi
+    wait $pid
+    if [[ $? -eq 0 ]]; then
+        echo "$tty:测试通过"
+        PASS=$(($PASS + 1))   
+    else
+        echo "$tty:测试失败"   
+    fi
 done
-
-(zenity --question --text="请检查串口灯是否正常?" --width=300 --height=120 --ok-label="正常" --cancel-label="异常" ) 2>/dev/null 
-
-EXIT_STATUS=$?
-for pid in ${PIDS[@]}; do
-    kill $pid
-done
-
-exit $EXIT_STATUS
+echo "通过$PASS/总数$TOTAL"
+if(($PASS >= $CHECKNUM));then
+	exit 0
+else
+    exit 1
+fi
