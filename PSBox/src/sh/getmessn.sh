@@ -13,8 +13,7 @@ echo "读取失败"
 
 
 
-
-for serial in $(lsblk -J -b -d -o SERIAL,SIZE,NAME | jq --argjson min $((64 * 1024**3)) '.blockdevices[]|select(.size | tonumber > $min).serial' -r | uniq)
+lsblk -J -b -d -o SERIAL,SIZE,NAME | jq --argjson min $((64 * 1024**3)) '.blockdevices[]|select(.size | tonumber > $min).serial' -r | uniq |while read serial 
 do
 	echo "开始根据硬盘SN读取MES SN 硬盘SN=$serial"
 	code=$(curl -s -o res -w "%{http_code}" -X 'GET' "http://10.1.1.200:5010/api/mes/barcode?BarCode=$serial" -H 'accept: */*')
@@ -26,5 +25,5 @@ do
 		exit 0
 	fi
 	echo "读取失败"
-done
+done 
 exit 1
