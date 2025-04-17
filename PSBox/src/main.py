@@ -158,9 +158,8 @@ class MainForm():
         self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest.sh"))
         self.BTN_DVRRW.place(x=10, y=180, width=140, height=60)
 
-        # IPERF3测试
-        self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试", font=DefFont, bg="whitesmoke")
-        self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测",self.BTN_Iperf3Test,"sh/testdownload.sh"))
+        self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试1", font=DefFont, bg="whitesmoke")
+        self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测1",self.BTN_Iperf3Test,"sh/testdownload.sh"))
         self.BTN_Iperf3Test.place(x=160, y=180, width=140, height=60)
 
         # 获取主机SN
@@ -172,6 +171,11 @@ class MainForm():
         self.BTN_SenialTest = tkinter.Button(self.Form, text="串口测试", font=DefFont, bg="whitesmoke")
         self.BTN_SenialTest.config(command=lambda: self.RunTestScript("串口测试",self.BTN_SenialTest,"sh/testserial.sh"))
         self.BTN_SenialTest.place(x=460, y=180, width=140, height=60)
+
+        self.BTN_Iperf3Test2 = tkinter.Button(self.Form, text="网卡数据传输测试2", font=DefFont, bg="whitesmoke")
+        self.BTN_Iperf3Test2.config(command=lambda: self.RunTestScript("网卡数据传输检测2",self.BTN_Iperf3Test2,"sh/testdownload.sh"))
+        self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
+
 
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())
@@ -311,7 +315,7 @@ class MainForm():
             self.TXT_LOG.see("end")
 
     def RunTestScript(self,TestName,TestButton, TestScript):
-            task = threading.Thread(target=lambda: self.RunTestScriptExt(TestName,TestButton,TestScript))
+            task = threading.Thread(daemon=True,target=lambda: self.RunTestScriptExt(TestName,TestButton,TestScript))
             task.start()
 
     #手动运行测试项目

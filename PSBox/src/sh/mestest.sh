@@ -1,6 +1,6 @@
 #!/bin/bash
 
-code=$(curl -s -o /tmp/token -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/token?KEY=652605571" -H "accept: */*")
+code=$(curl --connect-timeout 5 -s -o /tmp/token -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/token?KEY=652605571" -H "accept: */*")
 if [[ $code  != '200' ]] 
 then
 	cat re

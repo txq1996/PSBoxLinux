@@ -10,7 +10,7 @@ if ((CHECKNUM=="AUTO")); then
 fi
 
 if [ -z "$DEVICES" ]; then
-    zenity --error --text="没有检测到串口设备！"
+    echo "没有检测到串口设备！"
     exit 1
 fi
 

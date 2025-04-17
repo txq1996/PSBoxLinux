@@ -11,6 +11,7 @@ then
 fi
 echo "读取失败"
 
+ExitCode=-1
 
 
 lsblk -J -b -d -o SERIAL,SIZE,NAME | jq --argjson min $((64 * 1024**3)) '.blockdevices[]|select(.size | tonumber > $min).serial' -r | uniq |while read serial 
@@ -22,8 +23,9 @@ do
 		mv res SN
 		echo "根据硬盘SN读取MES SN 成功"
 		cat SN
-		exit 0
+		ExitCode=0
+		break
 	fi
 	echo "读取失败"
-done 
-exit 1
+done
+exit $ExitCode
