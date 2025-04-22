@@ -3,7 +3,7 @@ CheckDVDNum=1
 Pass=-1
 
 
-if [ ! -f '/dev/sr0' ]; then
+if [ ! -b '/dev/sr0' ]; then
 	echo "没有检测到光驱设备，取消读取测试"
 	Pass=0
 else
