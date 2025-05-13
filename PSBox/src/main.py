@@ -172,10 +172,15 @@ class MainForm():
         self.BTN_SenialTest.config(command=lambda: self.RunTestScript("串口测试",self.BTN_SenialTest,"sh/testserial.sh"))
         self.BTN_SenialTest.place(x=460, y=180, width=140, height=60)
 
+        # 网卡数据传输测试2
         self.BTN_Iperf3Test2 = tkinter.Button(self.Form, text="网卡数据传输测试2", font=DefFont, bg="whitesmoke")
         self.BTN_Iperf3Test2.config(command=lambda: self.RunTestScript("网卡数据传输检测2",self.BTN_Iperf3Test2,"sh/testdownload.sh"))
         self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
 
+        # 写入SSN
+        self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
+        self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
+        self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
 
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())

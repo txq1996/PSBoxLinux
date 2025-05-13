@@ -5,7 +5,7 @@ code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/
 if [[ $code  != '200' ]] 
 then
 	cat re
-	echo "MES接口调用失败"
+	echo "MES SN验证失败"
 	exit 1
 fi
 
@@ -13,7 +13,7 @@ XFSN=$(cat re | jq .xfLuckyNumber -r)
 if [[ "$XFSN" == "null" ]]; then
 	echo "讯飞SN为空，跳过写入和校验"
 else
-	dmidecode -t1 | grep "Serial Number" | grep "$XFSN"
+	dmidecode -s system-serial-number | grep "$XFSN"
     if [[ $? -eq 0 ]]
     then
         echo "讯飞SN校验成功 $XFSN"
