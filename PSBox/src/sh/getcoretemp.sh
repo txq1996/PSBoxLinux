@@ -34,13 +34,17 @@ elif [[ $mf =~ 'HUAWEI' ]]
 then
     cat /proc/msp/chip_temperature | awk -F ':' '{print $2}'|xargs echo -n > /tmp/psboxcpucoretemp
     exit 0
-
 #AMD
 elif [[ $mf =~ 'ADVANCED MICRO DEVICES' ]] 
 then
     sensors | grep -E 'Tctl|Tdie|edge' | head -n 1 | awk '{print $2}' | sed 's/[,+°C]//g'| xargs echo -n > /tmp/psboxcpucoretemp
     exit 0
-
+#海光
+elif [[ $mf =~ 'HYGON' ]] 
+then
+    sensors -j | jq '. | to_entries' | jq '.[] | select(.key|test("pci"))'| grep -E 'temp0_input|temp1_input|temp2_input|temp3_input|temp4_input' | head -n 1| awk '{print $2}' | sed 's/[,+°C]//g'| xargs echo -n > /tmp/psboxcpucoretemp
+    exit 0
+#其他
 else
     echo "温度读取失败 [$mf] not support"
     exit 1
