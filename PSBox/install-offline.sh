@@ -36,6 +36,7 @@ fi
 cat > $path/run.sh << EOF
 #!/bin/sh
 cd $path
+xhost +
 echo $passwd | sudo -S python3 main.py
 EOF
 

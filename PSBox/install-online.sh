@@ -19,6 +19,7 @@ apt install alsa-utils ffmpeg xorriso fio lshw zenity curl mplayer scrot jq smar
 cat > $path/run.sh << EOF
 #!/bin/sh
 cd $path
+xhost +
 echo $passwd | sudo -S python3 main.py
 EOF
 

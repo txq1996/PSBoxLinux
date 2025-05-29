@@ -1,5 +1,6 @@
 #!/bin/sh
 cd /opt/LinuxTestTools
+xhost +
 while true
 do
     clear
