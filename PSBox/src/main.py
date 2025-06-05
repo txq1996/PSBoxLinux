@@ -11,6 +11,7 @@ import time
 import subprocess
 import psutil
 import threading
+import json
 
 class MainForm():
     def __init__(self):
@@ -66,6 +67,7 @@ class MainForm():
 
         #SN输入框
         def TXT_SN_Enter(event):
+            open('Tester', 'w').write(self.TXT_User.get().strip())
             open('SN', 'w').write(self.TXT_SN.get().strip())
             self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
             return 'break'
@@ -182,6 +184,12 @@ class MainForm():
         self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
         self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
 
+        # 清除测试状态
+        self.BtnClearTestState = tkinter.Button(self.Form, text="清除测试状态", font=DefFont, bg="whitesmoke")
+        self.BtnClearTestState.config(command=lambda: os.system("bash sh/clearteststate.sh"))
+        self.BtnClearTestState.place(x=910, y=180, width=140, height=60)
+
+
         # 后台线程启动
         _thread.start_new_thread(self.SubTestThread, ())
 
@@ -189,6 +197,10 @@ class MainForm():
         _thread.start_new_thread(self.SubThread, ())
 
         self.TXT_User.focus_set()
+
+        # 加载保存的颜色
+        self.LoadTestState() 
+
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")
         exit(0)
@@ -236,6 +248,7 @@ class MainForm():
                     self.Log_Info("温度读取错误连续超过5次，关闭温度检测")
             except :
                 self.temperr=self.temperr+1
+            self.SaveTestState()
 
     # 重置温度按钮
     def BtnCPUTempPress(self):
@@ -325,6 +338,7 @@ class MainForm():
 
     #手动运行测试项目
     def RunTestScriptExt(self,TestName,TestButton, TestScript):
+        open('Tester', 'w').write(self.TXT_User.get().strip())
         open('SN', 'w').write(self.TXT_SN.get().strip())
         self.Log_Info(TestName+":开始")
         TestButton.config(bg="yellow", fg='black',state=tkinter.DISABLED)
@@ -347,4 +361,45 @@ class MainForm():
             self.Log_Error(e)
             TestButton.config(bg="red", fg='white',state=tkinter.NORMAL)
             return -1
+
+
+    # 保存测试状态
+    def SaveTestState(self):
+        colors = {}
+        def traverse(widgets):
+            for widget in widgets:
+                if widget.winfo_class() == 'Button':
+                    name = widget.winfo_name()
+                    if name:
+                        color = widget.cget('bg')
+                        fg_color = widget.cget('fg')
+                        colors[name] = {'bg': color, 'fg': fg_color}
+                traverse(widget.winfo_children())
+        traverse(self.Form.winfo_children())
+        with open('TestState.json', 'w') as f:
+            json.dump(colors, f)
+
+    # 加载测试状态
+    def LoadTestState(self):
+        if not os.path.exists('TestState.json'):
+            return
+        with open('TestState.json', 'r') as f:
+            colors = json.load(f)
+        def traverse(widgets):
+            for widget in widgets:
+                if widget.winfo_class() == 'Button':
+                    name = widget.winfo_name()
+                    if name in colors:
+                        widget.config(
+                        bg=colors[name]['bg'],
+                        fg=colors[name]['fg']
+                        )
+                traverse(widget.winfo_children())
+        traverse(self.Form.winfo_children())
+
+    # 窗口关闭事件
+    def FormExit(self):
+        self.SaveTestState()
+        self.Form.destroy()
+
 MainForm()
