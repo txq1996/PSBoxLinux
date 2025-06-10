@@ -20,6 +20,8 @@ else
     else
         echo "讯飞SN校验失败 开始写入 $XFSN"
 	    echo -e "1\n4\n$XFSN" | bin/OsTools-LA spi -s
+		modprobe i2c-dev
+		bin/dmitool -t1 -n4 --info="$XFSN"
 		zenity --info --text="讯飞SN写入完成，系统即将重启" --timeout=5 >/dev/null  2>&1
 	    echo "讯飞SN写入完成，系统即将重启"
 		reboot
