@@ -10,6 +10,7 @@ GPU=$(lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product)
 NET=$(lshw -quiet -class network -json | jq -r '.[] | "网卡 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"')
 OS=$(echo "系统 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs echo -n` 计算机名:`uname -n|xargs echo -n`")
 SMART=""
+MAC=$(ifconfig | grep -o  "[a-f0-9A-F]\\([a-f0-9A-F]\\:[a-f0-9A-F]\\)\\{5\\}[a-f0-9A-F]" | sed 's/:/-/g')
 
 for line in `smartctl --scan | grep -Ev '/dev/sda|/dev/sdb|/dev/sdc|/dev/sdd' | awk '{printf $1 "\n"}'`
 do
@@ -18,14 +19,15 @@ do
 	SMART="$SMART\n硬盘$line 使用次数:$power_Conut次 使用时间:$power_Time时"
 done
 
+RunInfo=$(cat /tmp/psboxtitle)
 #密钥
 secretKey=""
 #硬件信息
-hardwareInformation="CPU:$CPU\n$RAM\n硬盘:$DISK\n$BASEBOARD\n$GPU\n$NET"
+hardwareInformation="CPU:$CPU\n$RAM\n硬盘:$DISK\n$BASEBOARD\n$GPU\n$NET\n$MAC"
 #软件信息
 softwareInformation=$OS
 #硬件健康状态
-hardwareHealthStatus=$SMART
+hardwareHealthStatus="$SMART\n$RunInfo"
 
 
 
