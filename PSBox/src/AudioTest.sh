@@ -12,18 +12,22 @@ user=$(users | awk '{print $1}')
 sudo -u $user bash -c 'aplay sample.wav &'
 
 #录音
+sudo -u $user bash -c 'arecord -d 3 -f dat /tmp/AudioTest.wav'
+
+#录音
 #可能需要根据不同平台录制不同设备，部分平台没有插入音频线时也能录制到声音，需要指定录制设备，
 #华为设备
-if [[ $CPUMF =~ 'HUAWEI' ]] 
-then 
-	sudo -u $user bash -c 'arecord -D hw:0,0 -d 3 -f dat /tmp/AudioTest.wav' 
-elif [[ $CPUMF =~ 'LOONGSON' ]] 
-then 
-	sudo -u $user bash -c 'arecord -D hw:0,0 -d 3 -f dat /tmp/AudioTest.wav' 
+#if [[ $CPUMF =~ 'HUAWEI' ]] 
+#then 
+#	sudo -u $user bash -c 'arecord -D hw:0,0 -d 3 -f dat /tmp/AudioTest.wav' 
+#elif [[ $CPUMF =~ 'LOONGSON' ]] 
+#then 
+#	sudo -u $user bash -c 'arecord -D hw:0,0 -d 3 -f dat /tmp/AudioTest.wav' 
 #无次问题的其他设备录制默认声卡即可
-else
-	sudo -u $user bash -c 'arecord -d 3 -f dat /tmp/AudioTest.wav'
-fi
+#else
+#	sudo -u $user bash -c 'arecord -d 3 -f dat /tmp/AudioTest.wav'
+#fi
+
 
 #生成波形图
 ffmpeg -hide_banner -loglevel error -i sample.wav -filter_complex "showwavespic=s=640x120" -frames:v 1 sample.png

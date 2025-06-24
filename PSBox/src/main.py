@@ -199,7 +199,10 @@ class MainForm():
         self.TXT_User.focus_set()
 
         # 加载保存的颜色
-        self.LoadTestState() 
+        try:
+            self.LoadTestState() 
+        except:
+            self.Log_Error("加载测试状态失败")
 
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")
