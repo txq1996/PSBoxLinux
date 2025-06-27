@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火 2025.6.12")
+        self.Form.title("PSBox For Linux 讯飞星火 2025.6.27")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -80,15 +80,22 @@ class MainForm():
             self.TXT_SN.delete(0,'end')
             self.TXT_SN.insert(0,open('SN', 'r').read())
 
+        self.CheckSuccess={};
         # 配置核对
         self.BTN_pzhd = tkinter.Button(self.Form, text="生成首件", font=DefFont, bg="whitesmoke", command=self.CreateFirst)
         self.BTN_pzhd.place(x=10, y=50, width=140, height=60)
+
+        # TYPEC检测
+        self.BTN_TYPECTEST = tkinter.Button(self.Form, text="TYPEC检测", font=DefFont, bg="whitesmoke")
+        self.BTN_TYPECTEST.config(command=lambda: self.RunTestScript("TYPEC检测",self.BTN_TYPECTEST,"sh/testwriteusb.sh"))
+        self.BTN_TYPECTEST.place(x=160, y=50, width=140, height=60)
+        self.CheckSuccess[self.BTN_TYPECTEST.cget('text')]=self.BTN_TYPECTEST
 
         # USB检测
         #self.BTN_USB = tkinter.Button(self.Form, text="USB检测", font=DefFont, bg="whitesmoke")
         #self.BTN_USB.config(command=lambda: self.RunTestScript("USB检测",self.BTN_USB,"sh/checkusb.sh"))
         #self.BTN_USB.place(x=160, y=50, width=140, height=60)
-
+        
         # 网口检测
         #self.BTN_Net = tkinter.Button(self.Form, text="网络检测", font=DefFont, bg="whitesmoke")
         #self.BTN_Net.config(command=lambda: self.RunTestScript("网络检测",self.BTN_Net,"sh/mestest.sh"))
@@ -106,6 +113,7 @@ class MainForm():
         # CPU温度
         self.Btn_CPUTemp = tkinter.Button(self.Form, text="CPU温度", font=DefFont, bg="green", fg="white",command=self.BtnCPUTempPress)
         self.Btn_CPUTemp.place(x=760, y=50, width=140, height=60)
+        self.CheckSuccess[self.Btn_CPUTemp.cget('text')]=self.Btn_CPUTemp
 
         # DVD测试
         #self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD在位测试", font=DefFont, bg="whitesmoke")
@@ -114,23 +122,26 @@ class MainForm():
         
         # 上传测试日志
         self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke")
-        self.BTN_UploadTestLog.config(command=lambda: self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh"))
+        self.BTN_UploadTestLog.config(command=self.UploadTestLog)
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
         # 声音环回测试
         self.BtnAudioTest = tkinter.Button(self.Form, text="后置音频\n环回测试", font=DefFont, bg="whitesmoke")
         self.BtnAudioTest.config(command=lambda: self.RunTestScript("后置音频环回测试",self.BtnAudioTest,"AudioTest.sh 后置音频环回测试"))
         self.BtnAudioTest.place(x=10, y=115, width=140, height=60)
+        self.CheckSuccess[self.BtnAudioTest.cget('text')]=self.BtnAudioTest
 
         # 声音环回测试2
         self.BtnAudioTest2 = tkinter.Button(self.Form, text="前置音频\n环回测试", font=DefFont, bg="whitesmoke")
         self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"AudioTest.sh 前置音频环回测试"))
         self.BtnAudioTest2.place(x=160, y=115, width=140, height=60)
+        self.CheckSuccess[self.BtnAudioTest2.cget('text')]=self.BtnAudioTest2
 
         # 声音环回测试3
         self.BtnAudioTest3 = tkinter.Button(self.Form, text="线性输出\n环回测试", font=DefFont, bg="whitesmoke")
         self.BtnAudioTest3.config(command=lambda: self.RunTestScript("线性输出环回测试",self.BtnAudioTest3,"AudioTest.sh 线性输出环回测试"))
         self.BtnAudioTest3.place(x=310, y=115, width=140, height=60)
+        self.CheckSuccess[self.BtnAudioTest3.cget('text')]=self.BtnAudioTest3
 
         # 摄像头测试
         #self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
@@ -141,11 +152,13 @@ class MainForm():
         self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke")
         self.BTN_diskinifo.config(command=lambda: self.RunTestScript("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh"))
         self.BTN_diskinifo.place(x=610, y=115, width=140, height=60)
+        self.CheckSuccess[self.BTN_diskinifo.cget('text')]=self.BTN_diskinifo
         
         # BIOS
         self.BTN_CheckBiosVer = tkinter.Button(self.Form, text="BIOS核对", font=DefFont, bg="whitesmoke")
         self.BTN_CheckBiosVer.config(command=lambda: self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh"))
         self.BTN_CheckBiosVer.place(x=760, y=115, width=140, height=60)
+        self.CheckSuccess[self.BTN_CheckBiosVer.cget('text')]=self.BTN_CheckBiosVer
         
         # 清除测试软件
         self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
@@ -159,10 +172,13 @@ class MainForm():
         self.BTN_DVRRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefFont, bg="whitesmoke")
         self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest.sh"))
         self.BTN_DVRRW.place(x=10, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_DVRRW.cget('text')]=self.BTN_DVRRW
 
+        # 网卡数据传输测试
         self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试1", font=DefFont, bg="whitesmoke")
         self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测1",self.BTN_Iperf3Test,"sh/testdownload.sh"))
         self.BTN_Iperf3Test.place(x=160, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_Iperf3Test.cget('text')]=self.BTN_Iperf3Test
 
         # 获取主机SN
         self.BTN_GetMESSN = tkinter.Button(self.Form, text="获取主机SN", font=DefFont, bg="whitesmoke")
@@ -173,11 +189,15 @@ class MainForm():
         self.BTN_SenialTest = tkinter.Button(self.Form, text="串口测试", font=DefFont, bg="whitesmoke")
         self.BTN_SenialTest.config(command=lambda: self.RunTestScript("串口测试",self.BTN_SenialTest,"sh/testserial.sh"))
         self.BTN_SenialTest.place(x=460, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_SenialTest.cget('text')]=self.BTN_SenialTest
 
         # 网卡数据传输测试2
-        self.BTN_Iperf3Test2 = tkinter.Button(self.Form, text="网卡数据传输测试2", font=DefFont, bg="whitesmoke")
-        self.BTN_Iperf3Test2.config(command=lambda: self.RunTestScript("网卡数据传输检测2",self.BTN_Iperf3Test2,"sh/testdownload.sh"))
-        self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
+        code, ref = subprocess.getstatusoutput("dmidecode -s baseboard-product-name | grep 'XC-LS3A6M'")
+        if(code == 0):
+            self.BTN_Iperf3Test2 = tkinter.Button(self.Form, text="网卡数据传输测试2", font=DefFont, bg="whitesmoke")
+            self.BTN_Iperf3Test2.config(command=lambda: self.RunTestScript("网卡数据传输检测2",self.BTN_Iperf3Test2,"sh/testdownload.sh"))
+            self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
+            self.CheckSuccess[self.BTN_Iperf3Test2.cget('text')]=self.BTN_Iperf3Test2
 
         # 写入SSN
         self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
@@ -404,5 +424,13 @@ class MainForm():
     def FormExit(self):
         self.SaveTestState()
         self.Form.destroy()
+
+    # 上传测试记录
+    def UploadTestLog(self):
+        for btn in self.CheckSuccess:
+            if(self.CheckSuccess[btn].cget('bg') != 'green'):
+                self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
+                return
+        self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
 
 MainForm()
