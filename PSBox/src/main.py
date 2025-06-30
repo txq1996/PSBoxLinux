@@ -224,14 +224,27 @@ class MainForm():
         self.MaxCPUCoreTemp = 0
         self.cpuwarntemp = int(PyUtil.Config.Read("psbox", "cpuwarntemp"))
         self.Log_Info("开始温度监控")
+        HistoryBurnInTime = 0
+        for filename in os.listdir('TestLog/BurnInLog'):
+            filepath = os.path.join('TestLog/BurnInLog', filename)
+            if os.path.isdir(filepath):
+                continue
+            HistoryBurnInTime += int(open(filepath, 'r').read())
+
         while (True):
             time.sleep(1)
             try:
                 boottime = (datetime.datetime.now() - datetime.datetime.fromtimestamp(psutil.boot_time())).seconds
-                m, s = divmod(boottime, 60)
-                h, m = divmod(m, 60)
-                ttt = str(h) + "h" + str(m) + "m" + str(s) + "s"
-                TEXT = "启动时间:" + ttt + "  CPU使用率:" + str(psutil.cpu_percent()) + "%"
+                boottime_m, bootime_s = divmod(boottime, 60)
+                boottime_h, boottime_m = divmod(boottime_m, 60)
+                boottime_text = str(boottime_h) + "h" + str(boottime_m) + "m" + str(bootime_s) + "s"
+                TEXT = "启动时间:" + boottime_text + "  CPU使用率:" + str(psutil.cpu_percent()) + "%"
+                if(HistoryBurnInTime != 0):
+                    TotalBurnInTime=boottime+HistoryBurnInTime
+                    TotalBurnInTime_m, TotalBurnInTime_s = divmod(TotalBurnInTime, 60)
+                    TotalBurnInTime_h, TotalBurnInTime_m = divmod(TotalBurnInTime_m, 60)
+                    TotalBurnInTime_text = str(TotalBurnInTime_h) + "h" + str(TotalBurnInTime_m) + "m" + str(TotalBurnInTime_s) + "s"
+                    TEXT = "启动时间:" + boottime_text +"  累计运行时间:" + TotalBurnInTime_text +"  CPU使用率:" + str(psutil.cpu_percent()) + "%"
                 self.LAB_Title.config(text=TEXT)
                 if (self.temperr < 5):
                     code, ref = subprocess.getstatusoutput("bash sh/getcoretemp.sh")

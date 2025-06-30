@@ -24,6 +24,9 @@ else
 		bin/dmitool -t1 -n4 --info="$XFSN"
 		zenity --info --text="讯飞SN写入完成，系统即将重启" --timeout=5 >/dev/null  2>&1
 	    echo "讯飞SN写入完成，系统即将重启"
+		awk -F. '{print $1}' /proc/uptime > TestLog/BurnInLog/$(date +%Y%m%d%H%M%S)
+		touch FlagRecordBurnInTime
+		sync
 		reboot
 		exit 1
     fi

@@ -24,6 +24,9 @@ else
 	then
 		sleep 5
 		echo "SSN写入完成，系统即将重启"
+		awk -F. '{print $1}' /proc/uptime > TestLog/BurnInLog/$(date +%Y%m%d%H%M%S)
+		touch FlagRecordBurnInTime
+		sync
 		reboot
 		sleep 999
 		exit 0
