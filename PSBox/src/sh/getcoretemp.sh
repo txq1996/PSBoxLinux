@@ -1,5 +1,4 @@
 #!/bin/bash
-rm -rf /tmp/psboxcpucoretemp
 if [[ -f /tmp/psbox-cpumf ]]
 then
     declare -u mf=$(cat /tmp/psbox-cpumf)
@@ -8,6 +7,7 @@ else
     echo $mf > /tmp/psbox-cpumf
 fi
 
+rm -rf /tmp/psboxcpucoretemp
 
 #Intel
 if [[ $mf =~ 'INTEL' ]] 
@@ -28,6 +28,11 @@ then
 elif [[ $mf =~ 'ZHAOXIN' ]] 
 then
     sensors -j | jq '. | to_entries' | jq '.[] | select(.key|test("isa"))'| grep -E 'temp0_input|temp1_input|temp2_input|temp3_input|temp4_input' | head -n 1| awk '{print $2}' | sed 's/[,+°C]//g'| xargs echo -n > /tmp/psboxcpucoretemp
+    exit 0
+#海思
+elif [[ $mf =~ 'HISILICON' ]] 
+then
+    sensors | grep -E 'temp1|crit'| head -n 1 | awk '{print $2}' | sed 's/[,+°C]//g'| xargs echo -n > /tmp/psboxcpucoretemp
     exit 0
 #华为
 elif [[ $mf =~ 'HUAWEI' ]] 

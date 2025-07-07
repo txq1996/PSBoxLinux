@@ -11,9 +11,9 @@ passwd='Test1234'
 rm -rf $path
 unzip -q -O utf8 -o data.zip -d $path 
 
-apt update
-apt install alsa-utils ffmpeg xorriso fio lshw zenity curl mplayer scrot jq smartmontools lm-sensors stress python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk -y
 
+yum > /dev/null 2>&1 && (yum makecache; yum install ipmitool alsa-utils lm_sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-pyopengl-tk -y)
+apt > /dev/null 2>&1 && (apt update;    apt install ipmitool alsa-utils lm-sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tk python3-pyaudio python3-pil python3-pil.imagetk scrot -y)
 
 #启动脚本
 cat > $path/run.sh << EOF
