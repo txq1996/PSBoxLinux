@@ -309,12 +309,12 @@ class MainForm():
         code, info = subprocess.getstatusoutput("bash sh/sysinfo.sh")
         if (code == 0):
             open('Current.info', 'w').write(info)
-            code, ref = subprocess.getstatusoutput("diff Current.info First.info")
+            code, ref = subprocess.getstatusoutput("diff First.info Current.info -U 0")
             if (code == 0):
                 self.Log_Info("配置核对成功\n"+info)
                 self.BTN_pzhd.config(bg="green", fg='white')
             else:
-                self.Log_Error("配置核对失败。请检查异常\n" + ref)
+                self.Log_Error("配置核对失败。请检查异常\n" + ref.replace("First.info","首件信息").replace("Current.info","当前信息"))
                 self.BTN_pzhd.config(bg="red", fg='white')
         else:
             self.Log_Error("配置核对失败。请检查异常\n" + info)
