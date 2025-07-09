@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火 2025.6.30")
+        self.Form.title("PSBox For Linux 讯飞星火 2025.7.9")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -200,9 +200,9 @@ class MainForm():
             self.CheckSuccess[self.BTN_Iperf3Test2.cget('text')]=self.BTN_Iperf3Test2
 
         # 写入SSN
-        self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
-        self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
-        self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
+        #self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
+        #self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
+        #self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
 
         # 清除测试状态
         self.BtnClearTestState = tkinter.Button(self.Form, text="清除测试状态", font=DefFont, bg="whitesmoke")
