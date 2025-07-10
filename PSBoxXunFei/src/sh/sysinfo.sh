@@ -14,12 +14,11 @@ echo "系统 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs echo -
 #dmidecode -t memory  | sed 's/^[[:space:]]*//' | grep -E '^Manufacturer:|^Size:|^Manufacturer：|^Size：' | grep -Ev 'No Module Installed|Not Specified' | sed 's/Size/容量/'|sed 's/Manufacturer/制造商/' |awk '{if (NR%2) printf "内存 "$0 " "; else print $0;}'
 lshw -quiet -class memory -json | jq -r 'map(select(.id=="memory"))[].children' | jq -r '.[]|"内存 制造商:\(.vendor) 容量:\(.size/1024/1024/1024|floor)GB"'
 #硬盘 #忽略100G以下的硬盘
-lsblk -Jbdo SIZE,PATH,MODEL,NAME,TYPE | jq -r '.blockdevices|map(select(.type=="disk" and .size > 100*1024*1024*1024))' | jq -r '.[]|"硬盘 容量:\(.size/1024/1024/1024|floor)GB 路径:\(.path)"'
+lsblk -Jbdo SIZE,PATH,MODEL,NAME,TYPE | jq -r '.blockdevices|map(select(.type=="disk" and .size > 100*1024*1024*1024))' | jq -r '.[]|"硬盘 路径:\(.path) 容量:\(.size/1024/1024/1024|floor)GB"'
 #光驱
 lsblk -Jbdo SIZE,PATH,MODEL,NAME,TYPE | jq -r '.blockdevices|map(select(.type=="rom"))' | jq -r '.[]|"光驱 型号:\(.model) 路径:\(.path)"'
 #分区
-lsblk -Jlbno NAME,TYPE,MOUNTPOINT,SIZE,PATH | jq -r '.blockdevices|map(select(.type=="part"))' | jq -r '.[]|"分区 路径:\(.path) 容量:\(.size/1024/1024/1024|floor) 挂载点:\(.mountpoint)"'
-#显卡
+lsblk -Jlno NAME,TYPE,MOUNTPOINT,SIZE,PATH | jq -r '.blockdevices|map(select(.type=="part"))' | jq -r '.[]|"分区 路径:\(.path) 容量:\(.size) 挂载点:\(.mountpoint)"'#显卡
 lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product) 驱动:\(.configuration.driver)"'
 #网卡
 lshw -quiet -class network -json | jq -r '.[] | "网卡 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"'
