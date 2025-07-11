@@ -19,7 +19,7 @@ lsblk -Jbdo SIZE,PATH,MODEL,NAME,TYPE | jq -r '.blockdevices|map(select(.type=="
 #光驱
 lsblk -Jbdo SIZE,PATH,MODEL,NAME,TYPE | jq -r '.blockdevices|map(select(.type=="rom"))' | jq -r '.[]|"光驱 型号:\(.model) 路径:\(.path)"'
 #分区
-lsblk -Jlno NAME,TYPE,MOUNTPOINT,SIZE,PATH | jq -r '.blockdevices|map(select(.type=="part"))' | jq -r '.[]|"分区 路径:\(.path) 容量:\(.size) 挂载点:\(.mountpoint)"'
+lsblk -Jlno NAME,TYPE,MOUNTPOINT,SIZE,PATH | jq -r '.blockdevices|map(select(.type=="part" or .type=="lvm"))' | jq -r '.[]|"分区 路径:\(.path) 容量:\(.size) 挂载点:\(.mountpoint)"'
 #显卡
 lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product) 驱动:\(.configuration.driver)"'
 #网卡
