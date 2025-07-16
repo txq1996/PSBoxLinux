@@ -1,14 +1,15 @@
 #!/bin/sh
+bash -c 'pulseaudio --start'
+sleep 3
 rm -rf TestLog/AudioTest.png
 rm -rf TestLog/AudioTest.wav
 rm -rf /tmp/AudioTest.wav
 rm -rf sample.png
-#获取普通账户
-user=$(users | awk '{print $1}')
+
 #播放
-sudo -u $user bash -c 'aplay sample.wav &'
+aplay sample.wav &
 #录音
-sudo -u $user bash -c 'arecord -d 3 -f dat /tmp/AudioTest.wav'
+arecord -d 3 -f dat /tmp/AudioTest.wav
 
 
 #生成波形图

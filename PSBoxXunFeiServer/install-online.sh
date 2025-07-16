@@ -6,7 +6,7 @@ fi
 desktop='/usr/share/applications/LinuxTestTools.desktop'
 path='/opt/LinuxTestTools'
 startup='/etc/xdg/autostart/LinuxTestTools.desktop'
-passwd='Test1234'
+passwd='aipc@123'
 
 rm -rf $path
 unzip -q -O utf8 -o data.zip -d $path 
@@ -20,8 +20,8 @@ cat > $path/run.sh << EOF
 #!/bin/sh
 cd $path
 xhost +
-python3 main.py
-#echo $passwd | sudo -S python3 main.py
+#python3 main.py
+echo $passwd | sudo -S python3 main.py
 EOF
 
 #桌面快捷方式

@@ -13,7 +13,7 @@ fi
 dmidecode -s system-serial-number | grep "$SN"
 if [[ $? -eq 0 ]]
 	then
-	echo "SN校验失败 $SN"
+	echo "SN校验成功 $SN"
 else
 	SS=$SN
 	echo "开始写入SS:$SS"

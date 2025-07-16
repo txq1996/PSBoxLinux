@@ -22,7 +22,7 @@ do
 	echo "开始测试 $netcard $ip"
 	file=tmp-$(LC_ALL=C tr -dc 'A-Z0-9' < /dev/urandom | head -c 8)
 	start_time=$(date +%s)
-	curl --interface $ip --connect-timeout 5 -# -o $file  http://10.1.1.200:8080/chfs/shared/SHARE/Release/Linux/TestFile/2GB?download=1 
+	curl --max-time 35 --interface $ip --connect-timeout 3 -# -o $file  http://10.1.1.200:8080/chfs/shared/SHARE/Release/Linux/TestFile/2GB?download=1 
 	if [[ $? -eq 0 ]]
 	then
 		end_time=$(date +%s)
