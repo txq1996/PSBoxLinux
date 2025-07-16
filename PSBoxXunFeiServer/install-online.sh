@@ -20,7 +20,8 @@ cat > $path/run.sh << EOF
 #!/bin/sh
 cd $path
 xhost +
-echo $passwd | sudo -S python3 main.py
+python3 main.py
+#echo $passwd | sudo -S python3 main.py
 EOF
 
 #桌面快捷方式

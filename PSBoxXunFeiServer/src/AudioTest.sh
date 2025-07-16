@@ -3,9 +3,6 @@ rm -rf TestLog/AudioTest.png
 rm -rf TestLog/AudioTest.wav
 rm -rf /tmp/AudioTest.wav
 rm -rf sample.png
-#获取CPU厂商
-declare -u CPUMF=$(dmidecode -s processor-manufacturer)
-declare	-u CPU=$(dmidecode -s processor-version)
 #获取普通账户
 user=$(users | awk '{print $1}')
 #播放

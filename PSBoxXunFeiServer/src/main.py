@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火工作站 2025.7.11")
+        self.Form.title("PSBox For Linux 讯飞星火工作站 2025.7.14")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -102,9 +102,9 @@ class MainForm():
         #self.BTN_Net.place(x=310, y=50, width=140, height=60)
 
         # 系统激活
-        self.BTN_OSActive = tkinter.Button(self.Form, text="系统激活", font=DefFont, bg="whitesmoke")
-        self.BTN_OSActive.config(command=lambda: self.RunTestScript("激活检测",self.BTN_OSActive,"sh/checkactive.sh"))
-        self.BTN_OSActive.place(x=460, y=50, width=140, height=60)
+        #self.BTN_OSActive = tkinter.Button(self.Form, text="系统激活", font=DefFont, bg="whitesmoke")
+        #self.BTN_OSActive.config(command=lambda: self.RunTestScript("激活检测",self.BTN_OSActive,"sh/checkactive.sh"))
+        #self.BTN_OSActive.place(x=460, y=50, width=140, height=60)
 
         # 稳定性测试
         self.BTN_Stress = tkinter.Button(self.Form, text="稳定性测试", font=DefFont, bg="whitesmoke",command=self.StressTest)
@@ -115,21 +115,22 @@ class MainForm():
         self.Btn_CPUTemp.place(x=760, y=50, width=140, height=60)
         self.CheckSuccess[self.Btn_CPUTemp.cget('text')]=self.Btn_CPUTemp
 
-        # DVD测试
-        #self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD在位测试", font=DefFont, bg="whitesmoke")
-        #self.BTN_DvdTest.config(command=lambda: self.RunTestScript("DVD在位测试",self.BTN_DvdTest,"sh/checkdvd.sh"))
-        #self.BTN_DvdTest.place(x=910, y=50, width=140, height=60)
+        # 风扇服务
+        self.BTN_CheckFan = tkinter.Button(self.Form, text="风扇服务检查", font=DefFont, bg="whitesmoke")
+        self.BTN_CheckFan.config(command=lambda: self.RunTestScript("风扇服务检查",self.BTN_CheckFan,"sh/checkfan.sh"))
+        self.BTN_CheckFan.place(x=910, y=50, width=140, height=60)
+        self.CheckSuccess[self.BTN_CheckFan.cget('text')]=self.BTN_CheckFan
         
         # 上传测试日志
         self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke")
         self.BTN_UploadTestLog.config(command=self.UploadTestLog)
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
-        # 声音环回测试
-        #self.BtnAudioTest = tkinter.Button(self.Form, text="后置音频\n环回测试", font=DefFont, bg="whitesmoke")
-        #self.BtnAudioTest.config(command=lambda: self.RunTestScript("后置音频环回测试",self.BtnAudioTest,"AudioTest.sh 后置音频环回测试"))
-        #self.BtnAudioTest.place(x=10, y=115, width=140, height=60)
-        #self.CheckSuccess[self.BtnAudioTest.cget('text')]=self.BtnAudioTest
+        # NPU固件检查
+        self.BTN_CHECK_NPU = tkinter.Button(self.Form, text="NPU固件检查", font=DefFont, bg="whitesmoke")
+        self.BTN_CHECK_NPU.config(command=lambda: self.RunTestScript("NPU固件检查",self.BTN_CHECK_NPU,"sh/checknpu.sh"))
+        self.BTN_CHECK_NPU.place(x=10, y=115, width=140, height=60)
+        self.CheckSuccess[self.BTN_CHECK_NPU.cget('text')]=self.BTN_CHECK_NPU
 
         # 声音环回测试2
         self.BtnAudioTest2 = tkinter.Button(self.Form, text="前置音频\n环回测试", font=DefFont, bg="whitesmoke")
@@ -137,11 +138,11 @@ class MainForm():
         self.BtnAudioTest2.place(x=160, y=115, width=140, height=60)
         self.CheckSuccess[self.BtnAudioTest2.cget('text')]=self.BtnAudioTest2
 
-        # 声音环回测试3
-        #self.BtnAudioTest3 = tkinter.Button(self.Form, text="线性输出\n环回测试", font=DefFont, bg="whitesmoke")
-        #self.BtnAudioTest3.config(command=lambda: self.RunTestScript("线性输出环回测试",self.BtnAudioTest3,"AudioTest.sh 线性输出环回测试"))
-        #self.BtnAudioTest3.place(x=310, y=115, width=140, height=60)
-        #self.CheckSuccess[self.BtnAudioTest3.cget('text')]=self.BtnAudioTest3
+        # 重启测试
+        self.BTN_REBOOT_TEST = tkinter.Button(self.Form, text="重启测试", font=DefFont, bg="whitesmoke")
+        self.BTN_REBOOT_TEST.config(command=lambda: self.RunTestScript("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh force"))
+        self.BTN_REBOOT_TEST.place(x=310, y=115, width=140, height=60)
+        self.CheckSuccess[self.BTN_REBOOT_TEST.cget('text')]=self.BTN_REBOOT_TEST
 
         # 摄像头测试
         #self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
@@ -168,11 +169,11 @@ class MainForm():
         self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clearandshutdown.sh"))
         self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
 
-        # DVD-RW测试
-        #self.BTN_DVRRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefFont, bg="whitesmoke")
-        #self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest.sh"))
-        #self.BTN_DVRRW.place(x=10, y=180, width=140, height=60)
-        #self.CheckSuccess[self.BTN_DVRRW.cget('text')]=self.BTN_DVRRW
+        #NPU FW安装
+        self.BTN_NPU_FW = tkinter.Button(self.Form, text="NPUFW安装", font=DefFont, bg="whitesmoke")
+        self.BTN_NPU_FW.config(command=lambda: self.RunTestScript("NPUFW安装",self.BTN_NPU_FW,"sh/npufw.sh"))
+        self.BTN_NPU_FW.place(x=10, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_NPU_FW.cget('text')]=self.BTN_NPU_FW
 
         # 网卡数据传输测试
         self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试", font=DefFont, bg="whitesmoke")
@@ -224,9 +225,12 @@ class MainForm():
 
     def SubTestThread(self):
         # 自动开始测试
+        self.AutoRunTestScriptWithFlag("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh")
         #self.RunTestScriptExt("网络检测",self.BTN_Net,"sh/mestest.sh")
         self.RunTestScriptExt("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh")
-        self.RunTestScriptExt("激活检测",self.BTN_OSActive,"sh/checkactive.sh")
+        #self.RunTestScriptExt("激活检测",self.BTN_OSActive,"sh/checkactive.sh")
+        self.RunTestScriptExt("NPU固件检查",self.BTN_CHECK_NPU,"sh/checknpu.sh")
+        self.RunTestScriptExt("风扇服务检查",self.BTN_CheckFan,"sh/checkfan.sh")
         if (os.path.exists("First.info")):
             self.BTN_pzhd.config(text="配置核对", command=self.CheckInfo)
             self.CheckInfo()
@@ -363,11 +367,19 @@ class MainForm():
             self.TXT_LOG.see("end")
 
     def RunTestScript(self,TestName,TestButton, TestScript):
-            task = threading.Thread(daemon=True,target=lambda: self.RunTestScriptExt(TestName,TestButton,TestScript))
-            task.start()
+        task = threading.Thread(daemon=True,target=lambda: self.RunTestScriptExt(TestName,TestButton,TestScript))
+        task.start()
+
+    def AutoRunTestScriptWithFlag(self,TestName,TestButton, TestScript):
+        if os.path.exists(TestScript+'.autorun'):
+            self.RunTestScriptExt(TestName,TestButton,TestScript)
+
 
     #手动运行测试项目
     def RunTestScriptExt(self,TestName,TestButton, TestScript):
+        if os.path.exists(TestScript+'.pass'):
+            self.UnitsAuto[TestName].config(bg="green", fg='white')
+            return
         open('Tester', 'w').write(self.TXT_User.get().strip())
         open('SN', 'w').write(self.TXT_SN.get().strip())
         self.Log_Info(TestName+":开始")
