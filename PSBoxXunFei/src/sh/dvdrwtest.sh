@@ -12,6 +12,7 @@ if [ $? -ne 0 ]; then
 fi
 md5=$(md5sum $TMPTestFile | awk '{print $1}')
 echo "测试文件生成完成:md5:$md5;开始写入$DEVICE"
+umount $DEVICE > /dev/null 2>&1
 xorriso -dev $DEVICE -map $TMPTestFile /$TestFileName -commit
 if [ $? -ne 0 ]; then
     echo "写入失败"
@@ -44,7 +45,5 @@ else
 	echo "MD5校验失败"
 fi
 
-umount $mount_point
-rm -rf $mount_point
-
+umount $mount_point && rm -rf $mount_point
 exit $Pass

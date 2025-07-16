@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火 2025.7.9")
+        self.Form.title("PSBox For Linux 讯飞星火 2025.7.16")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -170,7 +170,7 @@ class MainForm():
 
         # DVD-RW测试
         self.BTN_DVRRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefFont, bg="whitesmoke")
-        self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest.sh"))
+        self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest2.sh"))
         self.BTN_DVRRW.place(x=10, y=180, width=140, height=60)
         self.CheckSuccess[self.BTN_DVRRW.cget('text')]=self.BTN_DVRRW
 
