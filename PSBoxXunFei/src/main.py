@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火 2025.7.16")
+        self.Form.title("PSBox For Linux 讯飞星火 2025.7.17")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -90,6 +90,12 @@ class MainForm():
         self.BTN_TYPECTEST.config(command=lambda: self.RunTestScript("TYPEC检测",self.BTN_TYPECTEST,"sh/testwriteusb.sh"))
         self.BTN_TYPECTEST.place(x=160, y=50, width=140, height=60)
         self.CheckSuccess[self.BTN_TYPECTEST.cget('text')]=self.BTN_TYPECTEST
+
+        # 硬盘压力
+        self.BTN_DISK_FIO = tkinter.Button(self.Form, text="硬盘压力", font=DefFont, bg="whitesmoke")
+        self.BTN_DISK_FIO.config(command=lambda: self.RunTestScript("硬盘压力",self.BTN_DISK_FIO,"sh/fiotest.sh"))
+        self.BTN_DISK_FIO.place(x=310, y=50, width=140, height=60)
+        self.CheckSuccess[self.BTN_DISK_FIO.cget('text')]=self.BTN_DISK_FIO
 
         # USB检测
         #self.BTN_USB = tkinter.Button(self.Form, text="USB检测", font=DefFont, bg="whitesmoke")
