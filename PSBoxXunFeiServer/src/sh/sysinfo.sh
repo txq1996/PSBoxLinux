@@ -23,14 +23,6 @@ lsblk -Jlno NAME,TYPE,MOUNTPOINT,SIZE,PATH | jq -r '.blockdevices|map(select(.ty
 #显卡
 lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product) 驱动:\(.configuration.driver)"'
 #网卡
-lshw -quiet -class network -json | jq -r '.[] | "网卡 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"'
-
-#软件
-echo -n "软件:"
-for app in `find /usr/share/applications/ -type f -name "*.desktop"`
-do
-        echo -n ''
-        echo -n "`cat $app |grep '^Name='| sed 's/Name=//' | head -n 1`"
-        echo -n '、'
-done
+lshw -quiet -class network -json | jq -r 'sort_by(.logicname)[] | "网卡 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"'
 echo 
+

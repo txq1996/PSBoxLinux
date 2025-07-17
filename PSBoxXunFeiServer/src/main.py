@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火工作站 2025.7.14")
+        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.7.16")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -307,7 +307,7 @@ class MainForm():
         code, info = subprocess.getstatusoutput("bash sh/sysinfo.sh")
         if (code == 0):
             open('Current.info', 'w').write(info)
-            code, ref = subprocess.getstatusoutput("diff First.info Current.info -U 0")
+            code, ref = subprocess.getstatusoutput("diff --strip-trailing-cr First.info Current.info -U 0 ")
             if (code == 0):
                 self.Log_Info("配置核对成功\n"+info)
                 self.BTN_pzhd.config(bg="green", fg='white')
