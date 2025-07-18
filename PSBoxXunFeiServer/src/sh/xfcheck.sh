@@ -23,8 +23,8 @@ for ITEM in "${LIST[@]}"; do
 		exit -1
     fi
 	start_time=$(date +%s)
-	echo "等待$MODELNAME模型加载...$timoout秒后超时,等待100秒"
 	timoout=180
+	echo "等待$MODELNAME模型加载...$timoout秒后超时,等待100秒"
 	sleep 100
 	while true; do
 		rm -rf re

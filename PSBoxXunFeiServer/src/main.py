@@ -96,10 +96,12 @@ class MainForm():
         self.BTN_USB.config(command=lambda: self.RunTestScript("USB检测",self.BTN_USB,"sh/checkusb.sh"))
         self.BTN_USB.place(x=310, y=50, width=140, height=60)
         self.CheckSuccess[self.BTN_USB.cget('text')]=self.BTN_USB
-        # 网口检测
-        #self.BTN_Net = tkinter.Button(self.Form, text="网络检测", font=DefFont, bg="whitesmoke")
-        #self.BTN_Net.config(command=lambda: self.RunTestScript("网络检测",self.BTN_Net,"sh/mestest.sh"))
-        #self.BTN_Net.place(x=310, y=50, width=140, height=60)
+
+        # 硬盘压力
+        self.BTN_DISK_FIO = tkinter.Button(self.Form, text="硬盘压力", font=DefFont, bg="whitesmoke")
+        self.BTN_DISK_FIO.config(command=lambda: self.RunTestScript("硬盘压力",self.BTN_DISK_FIO,"sh/fiotest.sh"))
+        self.BTN_DISK_FIO.place(x=460, y=50, width=140, height=60)
+        self.CheckSuccess[self.BTN_DISK_FIO.cget('text')]=self.BTN_DISK_FIO
 
         # 系统激活
         #self.BTN_OSActive = tkinter.Button(self.Form, text="系统激活", font=DefFont, bg="whitesmoke")

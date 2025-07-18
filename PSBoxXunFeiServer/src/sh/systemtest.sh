@@ -10,7 +10,7 @@ echo -e $result | grep '67108800'
 if [[ $? -eq 0 ]]; then
 	echo "$testname成功"
 else
-	echo "$testname失败"
+	echo -e $result 
 	exit -1
 fi
 
@@ -25,6 +25,21 @@ else
 	echo -e $result 
 	exit -1
 fi
+
+
+
+testname=分辨率检测
+result=$(xrandr | grep '*')
+
+echo "开始:$testname"
+echo -e $result | grep '1920x1080' 
+if [[ $? -eq 0 ]]; then
+	echo "$testname成功"
+else
+	echo -e $result 
+	exit -1
+fi
+
 
 
 
