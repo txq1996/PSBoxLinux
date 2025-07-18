@@ -9,6 +9,7 @@ if [ $? -ne 0 ]; then
 	exit 1
 fi
 
+
 cat /tmp/npuresult
 num=$(cat /tmp/npuresult | grep 310P3 | wc -l)
 if [ $num -ne 4 ]; then
@@ -17,4 +18,35 @@ if [ $num -ne 4 ]; then
 fi
 
 echo "校验成功 数量:$num"
+
+
+
+
+
+
+
+testname=昇腾算力卡驱动版本信息检查
+result=$(npu-smi info -t board -i 0 | grep Version)
+
+echo "开始:$testname"
+echo -e $result | grep '25.0.rc1.1' 
+if [[ $? -eq 0 ]]; then
+	echo "$testname成功"
+else
+	echo "$testname失败"
+	exit -1
+fi
+testname=昇腾算力卡驱动版本信息检查
+echo -e $result  | grep '7.7.0.1.231' 
+if [[ $? -eq 0 ]]; then
+	echo "$testname成功"
+else
+	echo "$testname失败"
+	exit -1
+fi
+
+
+
+
+
 exit $Pass

@@ -20,5 +20,3 @@ BIOS 供应商:KunlunTech 版本:KL4.41.003_ipason.250716.R 日期:07/16/2025
 网卡 型号:HNS GE/10GE/25GE Network Controller enp125s0f5  驱动:hns3
 网卡 型号:HNS GE/10GE/25GE RDMA Network Controller enp125s0f6  驱动:hns3
 网卡 型号:HNS GE/10GE/25GE Network Controller null  驱动:hns3
-网卡 型号:null endvnic  驱动:pcivnic_driver
-网卡 型号:null docker0  驱动:bridge

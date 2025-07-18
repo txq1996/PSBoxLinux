@@ -16,3 +16,13 @@ rm -rf tmp-*
 killall -q stress > /dev/null 2>&1
 killall -q glxgears > /dev/null 2>&1
 killall -q fio > /dev/null 2>&1
+
+while true; do
+    if systemctl is-active --quiet docker.service; then
+        sleep 3
+        docker stop $(docker ps -aq)
+        break
+    else
+        sleep 3
+    fi
+done

@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.7.16")
+        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.7.18")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -126,9 +126,9 @@ class MainForm():
         self.BTN_UploadTestLog.config(command=self.UploadTestLog)
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
-        # NPU固件检查
-        self.BTN_CHECK_NPU = tkinter.Button(self.Form, text="NPU固件检查", font=DefFont, bg="whitesmoke")
-        self.BTN_CHECK_NPU.config(command=lambda: self.RunTestScript("NPU固件检查",self.BTN_CHECK_NPU,"sh/checknpu.sh"))
+        # 昇腾HDK套件检测
+        self.BTN_CHECK_NPU = tkinter.Button(self.Form, text="昇腾HDK套件检测", font=DefFont, bg="whitesmoke")
+        self.BTN_CHECK_NPU.config(command=lambda: self.RunTestScript("昇腾HDK套件检测",self.BTN_CHECK_NPU,"sh/checknpu.sh"))
         self.BTN_CHECK_NPU.place(x=10, y=115, width=140, height=60)
         self.CheckSuccess[self.BTN_CHECK_NPU.cget('text')]=self.BTN_CHECK_NPU
 
@@ -144,10 +144,11 @@ class MainForm():
         self.BTN_REBOOT_TEST.place(x=310, y=115, width=140, height=60)
         self.CheckSuccess[self.BTN_REBOOT_TEST.cget('text')]=self.BTN_REBOOT_TEST
 
-        # 摄像头测试
-        #self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
-        #self.BtnCameraTest.config(command=lambda: self.RunTestScript("摄像头测试",self.BtnCameraTest," -c 'python3 cameratest.py'"))
-        #self.BtnCameraTest.place(x=460, y=115, width=140, height=60)
+        # 大模型服务检测
+        self.BTN_XFCHECK = tkinter.Button(self.Form, text="大模型服务检测", font=DefFont, bg="whitesmoke")
+        self.BTN_XFCHECK.config(command=lambda: self.RunTestScript("大模型服务检测",self.BTN_XFCHECK,"sh/xfcheck.sh"))
+        self.BTN_XFCHECK.place(x=460, y=115, width=140, height=60)
+        self.CheckSuccess[self.BTN_XFCHECK.cget('text')]=self.BTN_XFCHECK
 
         # Smart
         self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke")
@@ -186,18 +187,20 @@ class MainForm():
         self.BTN_GetMESSN.config(command=self.GetMESSN)
         self.BTN_GetMESSN.place(x=310, y=180, width=140, height=60)
 
-        # 串口测试
-        #self.BTN_SenialTest = tkinter.Button(self.Form, text="串口测试", font=DefFont, bg="whitesmoke")
-        #self.BTN_SenialTest.config(command=lambda: self.RunTestScript("串口测试",self.BTN_SenialTest,"sh/testserial.sh"))
-        #self.BTN_SenialTest.place(x=460, y=180, width=140, height=60)
-        #self.CheckSuccess[self.BTN_SenialTest.cget('text')]=self.BTN_SenialTest
+        # 系统环境检测
+        self.BTB_SYS_TEST = tkinter.Button(self.Form, text="系统环境检测", font=DefFont, bg="whitesmoke")
+        self.BTB_SYS_TEST.config(command=lambda: self.RunTestScript("系统环境检测",self.BTB_SYS_TEST,"sh/systemtest.sh"))
+        self.BTB_SYS_TEST.place(x=460, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTB_SYS_TEST.cget('text')]=self.BTB_SYS_TEST
 
 
 
         # 写入SSN
-        #self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
-        #self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
-        #self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
+        self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
+        self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
+        self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_WriteSSN.cget('text')]=self.BTN_WriteSSN
+
 
         # 清除测试状态
         self.BtnClearTestState = tkinter.Button(self.Form, text="清除测试状态", font=DefFont, bg="whitesmoke")
@@ -446,10 +449,14 @@ class MainForm():
 
     # 上传测试记录
     def UploadTestLog(self):
-        for btn in self.CheckSuccess:
-            if(self.CheckSuccess[btn].cget('bg') != 'green'):
-                self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
-                return
-        self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
+        def async_task():
+            self.BTN_UploadTestLog.config(bg="yellow", fg='black',state=tkinter.DISABLED)
+            for btn in self.CheckSuccess:
+                if(self.CheckSuccess[btn].cget('bg') != 'green'):
+                    self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
+                    return
+            self.RunTestScriptExt("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
+        threading.Thread(target=async_task, daemon=True).start()
+
 
 MainForm()
