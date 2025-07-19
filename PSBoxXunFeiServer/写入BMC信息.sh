@@ -20,3 +20,7 @@ ipmitool raw 0x30 0x90 0x06 0x02 0xAA
 sleep 5
 
 ipmitool fru print
+
+echo { "UserName": "Admin", "Password": "Mind@147258", "Type": "Local", "Domain": "LocaliBMC" } > temp.json
+
+curl -k -X POST "https://10.100.140.223/UI/Rest/Login" --data "@temp.json" --header "Content-Type: application/json"
