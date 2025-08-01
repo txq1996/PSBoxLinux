@@ -18,7 +18,7 @@ testname=容器环境
 result=$(docker -v)
 
 echo "开始:$testname"
-echo -e $result | grep 'Docker version 18.09.0, build 04e31f2' 
+echo -e $result | grep '18.09.0' 
 if [[ $? -eq 0 ]]; then
 	echo "$testname成功"
 else

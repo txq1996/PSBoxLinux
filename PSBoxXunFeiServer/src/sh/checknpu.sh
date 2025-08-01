@@ -36,7 +36,7 @@ else
 	echo "$testname失败"
 	exit -1
 fi
-testname=昇腾算力卡驱动版本信息检查
+testname=昇腾算力卡固件版本信息检查
 echo -e $result  | grep '7.7.0.1.231' 
 if [[ $? -eq 0 ]]; then
 	echo "$testname成功"
