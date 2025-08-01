@@ -1,12 +1,12 @@
 CPU  核心数:32 架构:aarch64 型号:Kunpeng-920
 主板 型号:BC82AMSC 制造商:IFLYTEK INTELLIGENT
-BIOS 供应商:KunlunTech 版本:KL4.41.003_ipason.250716.R 日期:07/16/2025
+BIOS 供应商:KunlunTech 版本:KL4.41.003_iFLYTEK.250721.R 日期:07/21/2025
 系统 版本:UOS Server 20 1070e n l 内核:4.19.90-2403.3.0.0270.87.uel20.aarch64 计算机名:localhost.localdomain
 内存 容量: 32 GB 内存 速度: 3200 MT/s 制造商: Hynix
 内存 容量: 32 GB 内存 速度: 3200 MT/s 制造商: Hynix
 内存 容量: 32 GB 内存 速度: 3200 MT/s 制造商: Hynix
 内存 容量: 32 GB 内存 速度: 3200 MT/s 制造商: Hynix
-硬盘 路径:/dev/nvme0n1 容量:1863GB
+硬盘 路径:/dev/nvme0n1 容量:1907GB
 分区 路径:/dev/nvme0n1p1 容量:600M 挂载点:/boot/efi
 分区 路径:/dev/nvme0n1p2 容量:1G 挂载点:/boot
 分区 路径:/dev/nvme0n1p3 容量:64G 挂载点:[SWAP]
