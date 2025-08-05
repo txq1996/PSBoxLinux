@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.7.18")
+        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.8.5")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
