@@ -22,9 +22,6 @@ echo "校验成功 数量:$num"
 
 
 
-
-
-
 testname=昇腾算力卡驱动版本信息检查
 result=$(npu-smi info -t board -i 0 | grep Version)
 
@@ -46,7 +43,14 @@ else
 fi
 
 
-
-
+testname=昇腾算力卡MCU版本信息检查
+echo "开始:$testname"
+npu-smi upgrade -b mcu -i 0;npu-smi upgrade -b mcu -i 64
+if [ $(npu-smi upgrade -b mcu -i 0;npu-smi upgrade -b mcu -i 64 | grep '24.6.3' | wc -l) -eq 2 ]; then
+	echo "$testname成功"
+else
+	echo "$testname失败"
+	exit -1
+fi
 
 exit $Pass

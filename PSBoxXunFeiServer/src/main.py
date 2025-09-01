@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.8.5")
+        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.9.1")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -173,8 +173,8 @@ class MainForm():
         self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
 
         #NPU FW安装
-        self.BTN_NPU_FW = tkinter.Button(self.Form, text="NPUFW安装", font=DefFont, bg="whitesmoke")
-        self.BTN_NPU_FW.config(command=lambda: self.RunTestScript("NPUFW安装",self.BTN_NPU_FW,"sh/npufw.sh"))
+        self.BTN_NPU_FW = tkinter.Button(self.Form, text="NPU升级", font=DefFont, bg="whitesmoke")
+        self.BTN_NPU_FW.config(command=lambda: self.RunTestScript("NPU升级",self.BTN_NPU_FW,"sh/npufw.sh"))
         self.BTN_NPU_FW.place(x=10, y=180, width=140, height=60)
         self.CheckSuccess[self.BTN_NPU_FW.cget('text')]=self.BTN_NPU_FW
 
