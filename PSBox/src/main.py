@@ -80,6 +80,8 @@ class MainForm():
             self.TXT_SN.delete(0,'end')
             self.TXT_SN.insert(0,open('SN', 'r').read())
 
+        self.CheckSuccess={};
+
         # 配置核对
         self.BTN_pzhd = tkinter.Button(self.Form, text="生成首件", font=DefFont, bg="whitesmoke", command=self.CreateFirst)
         self.BTN_pzhd.place(x=10, y=50, width=140, height=60)
@@ -114,7 +116,7 @@ class MainForm():
         
         # 上传测试日志
         self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke")
-        self.BTN_UploadTestLog.config(command=lambda: self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh"))
+        self.BTN_UploadTestLog.config(command=self.UploadTestLog)
         self.BTN_UploadTestLog.place(x=1060, y=50, width=140, height=60)
 
         # 声音环回测试
@@ -146,6 +148,7 @@ class MainForm():
         self.BTN_CheckBiosVer = tkinter.Button(self.Form, text="BIOS核对", font=DefFont, bg="whitesmoke")
         self.BTN_CheckBiosVer.config(command=lambda: self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh"))
         self.BTN_CheckBiosVer.place(x=760, y=115, width=140, height=60)
+        self.CheckSuccess[self.BTN_CheckBiosVer.cget('text')]=self.BTN_CheckBiosVer
         
         # 清除测试软件
         self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
@@ -180,9 +183,9 @@ class MainForm():
         self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
 
         # 写入SSN
-        self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
-        self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
-        self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
+        #self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
+        #self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
+        #self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
 
         # 清除测试状态
         self.BtnClearTestState = tkinter.Button(self.Form, text="清除测试状态", font=DefFont, bg="whitesmoke")
@@ -417,5 +420,13 @@ class MainForm():
     def FormExit(self):
         self.SaveTestState()
         self.Form.destroy()
+
+    # 上传测试记录
+    def UploadTestLog(self):
+        for btn in self.CheckSuccess:
+            if(self.CheckSuccess[btn].cget('bg') != 'green'):
+                self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
+                return
+        self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
 
 MainForm()
