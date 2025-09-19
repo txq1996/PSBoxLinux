@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.9.1")
+        self.Form.title("PSBox For Linux 讯飞炽宇工作站 2025.9.19")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -245,6 +245,7 @@ class MainForm():
     def SubThread(self):
         self.temperr = 0
         self.MaxCPUCoreTemp = 0
+        self.MaxNPUCoreTemp = 0
         self.cpuwarntemp = int(PyUtil.Config.Read("psbox", "cpuwarntemp"))
         self.Log_Info("开始温度监控")
         HistoryBurnInTime = 0
@@ -253,9 +254,10 @@ class MainForm():
             if os.path.isdir(filepath):
                 continue
             HistoryBurnInTime += int(open(filepath, 'r').read())
-
+        start_time = time.perf_counter()
+        end_time = time.perf_counter()
         while (True):
-            time.sleep(1)
+            start_time = time.perf_counter()
             try:
                 boottime = (datetime.datetime.now() - datetime.datetime.fromtimestamp(psutil.boot_time())).seconds
                 boottime_m, bootime_s = divmod(boottime, 60)
@@ -270,24 +272,40 @@ class MainForm():
                     TEXT = "启动时间:" + boottime_text +"  累计运行时间:" + TotalBurnInTime_text +"  CPU使用率:" + str(psutil.cpu_percent()) + "%"
                 self.LAB_Title.config(text=TEXT)
                 if (self.temperr < 5):
-                    code, ref = subprocess.getstatusoutput("bash sh/getcoretemp.sh")
+                    code, ref = subprocess.getstatusoutput("ManFanCtrl -t cpu | sed 's/[CTEMP:]//g'")
                     if (code != 0):
                         self.Log_Error(ref)
                         raise Exception(ref) 
-                    self.CPUCoreTemp = int(float(open("/tmp/psboxcpucoretemp", "r").readline().strip()))
+                    self.CPUCoreTemp = float(ref)
+                    code, ref = subprocess.getstatusoutput("ManFanCtrl -t 300IDuo | sed 's/[CTEMP:]//g'")
+                    if (code != 0):
+                        self.Log_Error(ref)
+                        raise Exception(ref) 
+                    self.NPUCoreTemp = int(float(ref))
                     if (self.MaxCPUCoreTemp < self.CPUCoreTemp):
                         self.MaxCPUCoreTemp = self.CPUCoreTemp
-                    self.Btn_CPUTemp.config(text="CPU温度:" + str(self.CPUCoreTemp) + "\n最高温度:" + str(self.MaxCPUCoreTemp))
+                    if (self.MaxNPUCoreTemp < self.NPUCoreTemp):
+                        self.MaxNPUCoreTemp = self.NPUCoreTemp
+                    self.Btn_CPUTemp.config(text="CPU:" + str(self.CPUCoreTemp) + "最高:" + str(self.MaxCPUCoreTemp)+"\nNPU:" + str(self.NPUCoreTemp) + "最高:" + str(self.MaxNPUCoreTemp))
                     if (self.CPUCoreTemp > self.cpuwarntemp):
                         self.Btn_CPUTemp.config(bg="red", fg='white')
                         self.Log_Error('CPU温度过高:' + str(self.CPUCoreTemp))
+                    if (self.MaxNPUCoreTemp > self.cpuwarntemp):
+                        self.Btn_CPUTemp.config(bg="red", fg='white')
+                        self.Log_Error('NPU温度过高:' + str(self.MaxNPUCoreTemp))
                     self.temperr = 0
+                    with open('TestLog/Temperature.log', 'a') as file: file.write(PyUtil.DatetimeNowStr()+"\t"+str(self.CPUCoreTemp)+"\t"+str(self.NPUCoreTemp)+"\n")
                 if (self.temperr == 5):
                     self.temperr+=1
                     self.Log_Info("温度读取错误连续超过5次，关闭温度检测")
-            except :
+            except Exception as e:
+                print(f"发生异常: {e}")
                 self.temperr=self.temperr+1
             self.SaveTestState()
+            end_time = time.perf_counter()
+            delta = end_time - start_time
+            if delta < 1.0:
+                time.sleep(1.0 - delta)
 
     # 重置温度按钮
     def BtnCPUTempPress(self):

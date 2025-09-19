@@ -6,10 +6,12 @@ rm -rf TestLog/AudioTest.wav
 rm -rf /tmp/AudioTest.wav
 rm -rf sample.png
 
-#播放
-aplay sample.wav &
 #录音
-arecord -d 3 -f dat /tmp/AudioTest.wav
+bash -c "arecord -d 4 -f dat /tmp/AudioTest.wav" &
+
+#播放
+aplay sample.wav
+
 
 
 #生成波形图
