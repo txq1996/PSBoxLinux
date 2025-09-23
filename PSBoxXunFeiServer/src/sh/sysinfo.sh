@@ -7,7 +7,7 @@ echo "CPU  核心数:`lscpu -J | jq -r '.lscpu[] | select(.field=="CPU(s):").dat
 #主板
 echo "主板 型号:`dmidecode -s baseboard-product-name` 制造商:`dmidecode -s baseboard-manufacturer`"
 #BIOS
-echo "BIOS 供应商:`dmidecode -s  bios-vendor` 版本:`dmidecode -s bios-version` 日期:`dmidecode -s bios-release-date`"
+#echo "BIOS 供应商:`dmidecode -s  bios-vendor` 版本:`dmidecode -s bios-version` 日期:`dmidecode -s bios-release-date`"
 #系统
 echo "系统 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs echo -n` 计算机名:`uname -n|xargs echo -n`"
 #内存

@@ -36,7 +36,7 @@ testname=容器环境
 result=$(docker -v)
 
 echo "开始:$testname"
-echo -e $result | grep '18.09.0' 
+echo -e $result | grep '25.0.4' 
 if [[ $? -eq 0 ]]; then
 	echo "$testname成功"
 else

@@ -2,7 +2,7 @@
 Pass=0
 
 
-LIST=("qwen3-30b-a3=qwen3-30b-a3b=1025" "qwen3-32b=qwen3-32b=1025" "deepseek-r1-0528-qwen3-8b=deepseek-r1-0528-qwen3-8b=1025" "deepseek-r1-distill-qwen-14b=deepseek-r1-distill-qwen-14b=2025")
+LIST=("qwen3-30b-a3b=qwen3-30b-a3b=1025" "qwen3-32b=qwen3-32b=1025" "deepseek-r1-0528-qwen3-8b=deepseek-r1-0528-qwen3-8b=1025" "deepseek-r1-distill-qwen-14b=deepseek-r1-distill-qwen-14b=2025")
 QUESTION="你好，你是谁？"
 # 遍历数组元素
 for ITEM in "${LIST[@]}"; do
