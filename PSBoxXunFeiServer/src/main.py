@@ -195,7 +195,11 @@ class MainForm():
         self.BTB_SYS_TEST.place(x=460, y=180, width=140, height=60)
         self.CheckSuccess[self.BTB_SYS_TEST.cget('text')]=self.BTB_SYS_TEST
 
-
+        # 光口测试
+        self.BTN_PING_TEST = tkinter.Button(self.Form, text="光口测试", font=DefFont, bg="whitesmoke")
+        self.BTN_PING_TEST.config(command=lambda: self.RunTestScript("光口测试",self.BTN_PING_TEST,"sh/testping.sh"))
+        self.BTN_PING_TEST.place(x=610, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_PING_TEST.cget('text')]=self.BTN_PING_TEST
 
         # 写入SSN
         self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
