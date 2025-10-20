@@ -67,10 +67,9 @@ class MainForm():
 
         #SN输入框
         def TXT_SN_Enter(event):
-            open('Tester', 'w').write(self.TXT_User.get().strip())
-            open('SN', 'w').write(self.TXT_SN.get().strip())
-            self.RunTestScript("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
+            self.BTN_XXDU.invoke()
             return 'break'
+
         tkinter.Label(self.Form, text="SN:", font=DefFont).place(x=215, y=11)
         self.TXT_SN = tkinter.Entry(self.Form, font=DefFont, bg="white")
         self.TXT_SN.place(x=255, y=7, width=300, height=32)
@@ -82,8 +81,11 @@ class MainForm():
 
         self.CheckSuccess={};
 
+        self.BTN_XXDU = tkinter.Button(self.Form, text="信息读取", font=DefFont, bg="whitesmoke", command=self.GetInfo)
+        self.BTN_XXDU.place(x=600, y=6, width=140, height=33)
+
         # 配置核对
-        self.BTN_pzhd = tkinter.Button(self.Form, text="生成首件", font=DefFont, bg="whitesmoke", command=self.CreateFirst)
+        self.BTN_pzhd = tkinter.Button(self.Form, text="配置核对", font=DefFont, bg="whitesmoke", command=lambda: self.RunTestScript("配置核对",self.BTN_pzhd,"sh/checkinfo.sh"))
         self.BTN_pzhd.place(x=10, y=50, width=140, height=60)
 
         # USB检测
@@ -192,14 +194,8 @@ class MainForm():
         self.BtnClearTestState.config(command=lambda: os.system("bash sh/clearteststate.sh"))
         self.BtnClearTestState.place(x=910, y=180, width=140, height=60)
 
-
-        # 后台线程启动
-        _thread.start_new_thread(self.SubTestThread, ())
-
         # 温度监控线程启动
         _thread.start_new_thread(self.SubThread, ())
-
-        self.TXT_User.focus_set()
 
         # 加载保存的颜色
         try:
@@ -207,20 +203,17 @@ class MainForm():
         except:
             self.Log_Error("加载测试状态失败")
 
+        self.BTN_Net.invoke()
+        self.BTN_diskinifo.invoke()
+        self.BTN_OSActive.invoke()
+        self.TXT_User.focus_set()
+        self.BTN_Stress.invoke()
+
+        self.TXT_User.focus_set()
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")
         exit(0)
 
-    def SubTestThread(self):
-        # 自动开始测试
-        self.RunTestScriptExt("网络检测",self.BTN_Net,"sh/mestest.sh")
-        self.RunTestScriptExt("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh")
-        self.RunTestScriptExt("激活检测",self.BTN_OSActive,"sh/checkactive.sh")
-        if (os.path.exists("First.info")):
-            self.BTN_pzhd.config(text="配置核对", command=self.CheckInfo)
-            self.CheckInfo()
-            self.StressTest()
-            self.TXT_User.focus_set()
 
     def SubThread(self):
         self.temperr = 0
@@ -284,38 +277,9 @@ class MainForm():
             if (code == 0):
                 self.TXT_SN.delete(0,'end');
                 self.TXT_SN.insert(0,open('SN', 'r').read())
-                self.RunTestScriptExt("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh")
+                self.BTN_XXDU.invoke()
         threading.Thread(target=async_task, daemon=True).start()
 
-    # 配置检测
-    def CheckInfo(self):
-        code, info = subprocess.getstatusoutput("bash sh/sysinfo.sh")
-        if (code == 0):
-            open('Current.info', 'w').write(info)
-            code, ref = subprocess.getstatusoutput("diff Current.info First.info")
-            if (code == 0):
-                self.Log_Info("配置核对成功\n"+info)
-                self.BTN_pzhd.config(bg="green", fg='white')
-            else:
-                self.Log_Error("配置核对失败。请检查异常\n" + ref)
-                self.BTN_pzhd.config(bg="red", fg='white')
-        else:
-            self.Log_Error("配置核对失败。请检查异常\n" + info)
-            self.BTN_pzhd.config(bg="red", fg='white')
-        return
-
-
-    # 制作首件
-    def CreateFirst(self):
-        code, ref = subprocess.getstatusoutput("bash sh/sysinfo.sh")
-        if (code == 0):
-            self.Log_Info("首件信息创建完成\n" + ref);
-            open('First.info', 'w').write(ref)
-            self.BTN_pzhd.config(bg="green", fg='white')
-        else:
-            self.Log_Error("首件信息创建失败。请检查异常\n" + ref)
-            self.BTN_pzhd.config(bg="red", fg='white')
-        return
 
 
     # 稳定性测试
@@ -324,7 +288,7 @@ class MainForm():
             os.system("sh sh/startstress.sh")
             self.BTN_Stress.config(text="稳定性测试\n运行中...")
             self.Log_Info("开始稳定性测试")
-            self.BTN_Stress.config(bg="green", fg='white')
+            self.BTN_Stress.config(bg="green", fg='white',state=tkinter.NORMAL)
         else:
             os.system("sh sh/stopstress.sh")
             self.BTN_Stress.config(text="稳定性测试")
@@ -428,5 +392,17 @@ class MainForm():
                 self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
                 return
         self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
+
+    # 获取信息
+    def GetInfo(self):
+        open('Tester', 'w').write(self.TXT_User.get().strip())
+        open('SN', 'w').write(self.TXT_SN.get().strip())
+        code, ref = subprocess.getstatusoutput("bash sh/getinfo.sh")
+        if (code == 0):
+            self.Log_Info("信息读取成功")
+            self.BTN_CheckBiosVer.invoke()
+            self.BTN_pzhd.invoke()
+        else:
+            self.Log_Error("信息读取失败\n" + ref)
 
 MainForm()
