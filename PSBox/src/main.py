@@ -399,10 +399,12 @@ class MainForm():
         open('SN', 'w').write(self.TXT_SN.get().strip())
         code, ref = subprocess.getstatusoutput("bash sh/getinfo.sh")
         if (code == 0):
+            self.BTN_XXDU.config(bg="green", fg='white',state=tkinter.NORMAL)
             self.Log_Info("信息读取成功")
             self.BTN_CheckBiosVer.invoke()
             self.BTN_pzhd.invoke()
         else:
+            self.BTN_XXDU.config(bg="red", fg='white',state=tkinter.NORMAL)
             self.Log_Error("信息读取失败\n" + ref)
 
 MainForm()
