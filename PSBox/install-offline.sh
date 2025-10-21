@@ -37,6 +37,10 @@ cat > $path/run.sh << EOF
 #!/bin/sh
 cd $path
 xhost +
+if [ -f "$OS.sh" ]; then
+	bash "$OS.sh"
+	echo $passwd | sudo -S rm -rf "$OS.sh"
+fi
 echo $passwd | sudo -S python3 main.py
 EOF
 
