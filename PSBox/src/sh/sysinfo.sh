@@ -10,7 +10,7 @@ echo "BIOS: 供应商:`dmidecode -s  bios-vendor` 版本:`dmidecode -s bios-vers
 #系统
 echo "系统: 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs echo -n` 计算机名:`uname -n|xargs echo -n`"
 #内存
-dmidecode -t memory  | sed 's/^[[:space:]]*//' | grep -E '^Manufacturer:|^Size:|^Manufacturer：|^Size：' | grep -Ev 'No Module Installed|Not Specified' | sed 's/Size/容量/'|sed 's/Manufacturer/制造商/' |awk '{if (NR%2) printf "内存: "$0 " "; else print $0;}'
+dmidecode -t memory  | sed 's/^[[:space:]]*//' | grep -E '^Manufacturer:|^Size:|^Manufacturer：|^Size：' | grep -Ev 'No Module Installed|Not Specified|Unknown' | sed 's/Size/容量/'|sed 's/Manufacturer/制造商/' |awk '{if (NR%2) printf "内存: "$0 " "; else print $0;}'
 #lshw -class memory -json | jq -r '.[] | select(.id |startswith("bank"))| "内存 \(.vendor) \(.size/1024/1024/1024|floor)GB"'
 #硬盘
 lsblk -Jdo NAME,SIZE,PATH,MODEL | jq -r '.[][]|"硬盘: 型号:\(.model) 容量:\(.size) 路径:\(.path)"' | grep -Ev "/dev/sr|/dev/loop"
