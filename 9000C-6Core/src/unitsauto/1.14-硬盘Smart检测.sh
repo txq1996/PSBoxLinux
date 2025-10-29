@@ -6,7 +6,7 @@ pass=0
 smartctl=smartctl
 
 
-for line in `$smartctl --scan | grep -Ev '/dev/sda|/dev/sdb|/dev/sdc|/dev/sdd' | awk '{printf $1 "\n"}'`
+for line in `$smartctl --scan | grep -Ev '/dev/sda|/dev/sdb|/dev/sdc|/dev/sdd|/dev/sde|/dev/sdf' | awk '{printf $1 "\n"}'`
 do
 	#判断使用次数是否超标
 	power_Conut=`$smartctl -a $line -j | jq .power_cycle_count`
