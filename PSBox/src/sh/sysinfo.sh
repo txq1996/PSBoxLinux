@@ -19,6 +19,7 @@ lsblk -Jdo NAME,SIZE,PATH,MODEL | jq -r '.[][]|"硬盘: 型号:\(.model) 路径:
 #PCI
 lshw -quiet -class display -json | jq -r '.[] | "显卡: 型号:\(.product) 驱动:\(.configuration.driver)"'
 lshw -quiet -class network -json | jq -r '.[] | "网卡: 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"'
+exit 0
 #软件
 echo -n "软件: "
 for app in `find /usr/share/applications/ -type f -name "*.desktop"`
