@@ -36,7 +36,7 @@ for disk in "${valid_disks[@]}"; do
     mountpath=${disk_map["$disk"]}
     
     
-    for ((i=1; i<=5; i++)); do
+    for ((i=1; i<=15; i++)); do
         echo "硬盘[$disk] 挂载点[$mountpath] 正在进行: 第${i}次循环老化"
         echo "硬盘[$disk] 挂载点[$mountpath] 正在进行: 第${i}次循环老化" >> TestLog/FioTest.log
 
