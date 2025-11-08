@@ -7,7 +7,7 @@ echo "开始升级UFS"
 cd bin/hwemerffu
 ./hwemerffu
 res=$(./hwemerffu)
-if [[ $res =~ 'is upper then fwBin' ]] 
+if [[ $res =~ 'is upper then fwBin' ]] || [[ $res =~ 'no need to update' ]]
 then
 	echo $res
 else

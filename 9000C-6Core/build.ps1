@@ -9,8 +9,8 @@ if (-Not (Test-Path -Path '../Release')) {
 }
 
 Compress-Archive  -CompressionLevel Optimal -Path src/* -DestinationPath data.zip
-Compress-Archive  -CompressionLevel Optimal -Path install.sh -DestinationPath ../Release/HWTool6core-$time.zip -Force
-Compress-Archive  -CompressionLevel Optimal  -Path data.zip -DestinationPath ../Release/HWTool6core-$time.zip -Update
+Compress-Archive  -CompressionLevel Optimal -Path install.sh -DestinationPath ../Release/9000X-$time.zip -Force
+Compress-Archive  -CompressionLevel Optimal  -Path data.zip -DestinationPath ../Release/9000X-$time.zip -Update
 
 IF( Test-Path('data.zip')){
     Remove-Item -Path ('data.zip') -Recurse -Force

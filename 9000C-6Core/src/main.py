@@ -166,8 +166,9 @@ class MainWindow():
     #添加自动测试按钮
     def AddAutoTestButton(self,TestName,TestScript):
         def command_proxy(*args, **kwargs):
-            task = threading.Thread(target=lambda: self.AutoRunTestScript(TestName, TestScript))
-            #task.start()
+            if (self.Debug == '1'):
+                task = threading.Thread(target=lambda: self.AutoRunTestScript(TestName, TestScript))
+                task.start()
         ROW = len(self.UnitsAuto)//8
         COL = len(self.UnitsAuto)%8
         self.UnitsAuto[TestName] = tkinter.Button(self.AutoButtons, text=TestName, font=DefFont,width=15, height=1, bg="white", fg="black",command=command_proxy)

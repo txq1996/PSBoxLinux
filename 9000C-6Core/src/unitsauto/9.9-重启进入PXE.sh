@@ -4,8 +4,8 @@
 rm -rf flag/AutoRun
 
 #后续操作不可逆
-#echo "后续操作不可逆，退出测试"
-#exit 1
+echo "后续操作不可逆，退出测试"
+exit 1
 
 mount -o rw,remount /boot/efi && echo "挂载boot/efi可读写"
 

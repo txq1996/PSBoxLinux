@@ -14,7 +14,6 @@ echo "工厂模式[$res]"
 if [[ $res != 'open' ]] 
 then
 	#工厂模式关闭,刷MCU固件，打开工厂模式
-	bash bin/MCU/ECLESS_MCU_V9111_0170_Update.sh 1
 	bash bin/MCU/ECLESS_MCU_V9131_0180_Update.sh 1
 	if [[ $? != '0' ]] 
 	then
@@ -32,7 +31,6 @@ fi
 res=$(bin/HuaweiECtool/HuaweiECtool /ecver /ver | awk -F ':' '{print $2}')
 if echo $res | grep -q "9."; then
 	echo  "开始升级商用MCU"
-	bash bin/MCU/PanguX_ECLESS_MCU_software_0501014481_V1011_0170_Update.sh 1
 	bash bin/MCU/ECLESS_MCU_V1211_0180_Update.sh 1
 	if [[ $? != '0' ]] 
 	then

@@ -19,7 +19,7 @@ fi
 
 SNINFO=$(cat SNINFO)
 MTM=$(cat SNINFO | jq -r .mtm)
-code=$(curl -s -o update.zip -w "%{http_code}" -X 'GET' "http://10.1.1.200:8080/chfs/shared/SHARE/Release/Linux/9000C/mtm/$MTM.zip?download=1" -H 'accept: */*')
+code=$(curl -s -o update.zip -w "%{http_code}" -X 'GET' "http://10.1.1.200:8080/chfs/shared/SHARE/Release/Linux/MTM/$MTM.zip?download=1" -H 'accept: */*')
 if [[ $code  != '200' ]] 
 then
 	echo "机型信息获取失败"
