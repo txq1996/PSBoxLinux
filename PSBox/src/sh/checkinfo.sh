@@ -6,14 +6,25 @@ if [ ! -f "First.info" ]; then
 fi
 
 
-diff --strip-trailing-cr First.info Current.info -U 0 -B  > info.diff
-pass=$?
+PASS=0
 
-if [[ $pass  != '0' ]] 
-then
-	cat info.diff | sed 's/First.info/首件信息/; s/Current.info/当前信息2/'
-	exit $pass
-fi
 
-cat Current.info
-exit 0
+
+CheckList=("CPU" "主板" "内存" "硬盘" "显卡" "网卡" "BIOS" )
+for Check in "${CheckList[@]}"
+do
+	First=$(cat First.info | grep "$Check")
+	Current=$(cat Current.info | grep "$Check")
+	echo "首件:$First"
+	echo "当前:$Current"
+	if [ "$First" = "$Current" ]; then
+		echo "$Check核对PASS"
+	else
+		echo "$Check核对FAIL"
+		PASS=1
+	fi
+done
+
+
+
+exit $PASS

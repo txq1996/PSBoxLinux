@@ -184,10 +184,11 @@ class MainForm():
         self.BTN_Iperf3Test2.config(command=lambda: self.RunTestScript("网卡数据传输检测2",self.BTN_Iperf3Test2,"sh/testdownload.sh"))
         self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
 
-        # 写入SSN
-        #self.BTN_WriteSSN = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
-        #self.BTN_WriteSSN.config(command=lambda: self.RunTestScript("写入SSN",self.BTN_WriteSSN,"sh/writessn.sh"))
-        #self.BTN_WriteSSN.place(x=760, y=180, width=140, height=60)
+        # 配置核对2
+        self.BTN_CHECKINFO2 = tkinter.Button(self.Form, text="配置核对2", font=DefFont, bg="whitesmoke")
+        self.BTN_CHECKINFO2.config(command=lambda: self.RunTestScript("配置核对2",self.BTN_CHECKINFO2,"sh/checkinfo2.sh"))
+        self.BTN_CHECKINFO2.place(x=760, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_CHECKINFO2.cget('text')]=self.BTN_CHECKINFO2
 
         # 清除测试状态
         self.BtnClearTestState = tkinter.Button(self.Form, text="清除测试状态", font=DefFont, bg="whitesmoke")
@@ -208,7 +209,9 @@ class MainForm():
         self.BTN_OSActive.invoke()
         self.TXT_User.focus_set()
         self.BTN_Stress.invoke()
-
+        if (os.path.exists("SN")):
+            self.BTN_pzhd.invoke()
+            self.BTN_CHECKINFO2.invoke()
         self.TXT_User.focus_set()
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")
