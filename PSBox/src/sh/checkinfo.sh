@@ -3,6 +3,7 @@ bash sh/sysinfo.sh > Current.info
 
 if [ ! -f "First.info" ]; then
 	echo "未找到首件信息"
+	exit 1
 fi
 
 

@@ -7,4 +7,4 @@ if [ $? -ne 0 ]; then
 fi
 
 rm -rf TestState.json
-(killall -9 python3;python3 main.py) &
+(pkill -9 -f "python3 main.py";python3 main.py) &

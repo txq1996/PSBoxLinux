@@ -5,18 +5,19 @@ localBiosVersion=$(dmidecode -s bios-version)
 localBiosDate=$(dmidecode -s bios-release-date)
 localBiosDate=$(date -d "$localBiosDate" +"%Y/%m/%d")
 
-
-code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
+rm -rf SNINFO
+code=$(curl -s -o SNINFO -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
 if [[ $code  != '200' ]] 
 then
-	cat re
+	cat SNINFO
+    rm -rf SNINFO
 	echo "MES接口调用失败"
 	exit 1
 fi
 
 
-biosVersion=$(cat re | jq -r .biosVersion)
-biosDate=$(cat re | jq -r .biosTime)
+biosVersion=$(cat SNINFO | jq -r .biosVersion)
+biosDate=$(cat SNINFO | jq -r .biosTime)
 echo "LOCAL: VER=$localBiosVersion DATE=$localBiosDate      MES: VER=$biosVersion DATE=$biosDate"
 
 if [[ -z "$biosVersion" ]]; then

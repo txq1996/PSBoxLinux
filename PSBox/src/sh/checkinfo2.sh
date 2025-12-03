@@ -1,5 +1,11 @@
 
 #!/bin/bash
+
+if [ ! -f "First.info" ]; then
+	echo "未找到首件信息"
+	exit 1
+fi
+
 if [ ! -f "Current.info" ]; then
 	bash sh/sysinfo.sh > Current.info
 

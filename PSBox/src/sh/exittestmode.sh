@@ -1,4 +1,10 @@
 #!/bin/bash
+
+if [ ! -f "PASS" ]; then
+	echo "未测试完成，无法退出"
+	exit 1
+fi
+
 SN=$(cat SN)
 
 code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")

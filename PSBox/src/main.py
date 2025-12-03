@@ -12,6 +12,7 @@ import subprocess
 import psutil
 import threading
 import json
+import re
 
 class MainForm():
     def __init__(self):
@@ -152,13 +153,19 @@ class MainForm():
         self.BTN_CheckBiosVer.place(x=760, y=115, width=140, height=60)
         self.CheckSuccess[self.BTN_CheckBiosVer.cget('text')]=self.BTN_CheckBiosVer
         
-        # 清除测试软件
-        self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
-        self.BTN_Clear.place(x=910, y=115, width=140, height=60)
+        if (os.path.exists("TESTOS")):
+            # 测试模式下
+            self.BTN_ExitTestMode = tkinter.Button(self.Form, text="退出测试模式", font=DefFont, bg="whitesmoke",command=lambda: self.RunTestScript("退出测试模式",self.BTN_ExitTestMode,"sh/exittestmode.sh"))
+            self.BTN_ExitTestMode.place(x=1060, y=180, width=140, height=60)
+        else:
+            # 清除测试软件
+            self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
+            self.BTN_Clear.place(x=910, y=115, width=140, height=60)
 
-        # 清除并关机
-        self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clearandshutdown.sh"))
-        self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
+            # 清除并关机
+            self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefFont, bg="whitesmoke",command=lambda:os.system("bash sh/clearandshutdown.sh"))
+            self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
+            
 
         # DVD-RW测试
         self.BTN_DVRRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefFont, bg="whitesmoke")
@@ -222,7 +229,7 @@ class MainForm():
         self.temperr = 0
         self.MaxCPUCoreTemp = 0
         self.cpuwarntemp = int(PyUtil.Config.Read("psbox", "cpuwarntemp"))
-        self.Log_Info("开始温度监控")
+        self.Log_Auto("开始温度监控")
         HistoryBurnInTime = 0
         for filename in os.listdir('TestLog/BurnInLog'):
             filepath = os.path.join('TestLog/BurnInLog', filename)
@@ -260,7 +267,7 @@ class MainForm():
                     self.temperr = 0
                 if (self.temperr == 5):
                     self.temperr+=1
-                    self.Log_Info("温度读取错误连续超过5次，关闭温度检测")
+                    self.Log_Auto("温度读取错误连续超过5次，关闭温度检测")
             except :
                 self.temperr=self.temperr+1
             self.SaveTestState()
@@ -290,7 +297,7 @@ class MainForm():
         if (self.BTN_Stress.cget("text") == "稳定性测试"):
             os.system("sh sh/startstress.sh")
             self.BTN_Stress.config(text="稳定性测试\n运行中...")
-            self.Log_Info("开始稳定性测试")
+            self.Log_Auto("开始稳定性测试")
             self.BTN_Stress.config(bg="green", fg='white',state=tkinter.NORMAL)
         else:
             os.system("sh sh/stopstress.sh")
@@ -298,6 +305,20 @@ class MainForm():
             self.Log_Error("停止稳定性测试")
             self.BTN_Stress.config(bg="red", fg='white')
             
+    error_pattern = re.compile(r'err|fail|fatal|错误|失败', re.IGNORECASE)
+    info_pattern = re.compile(r'info|信息', re.IGNORECASE)
+    debug_pattern = re.compile(r'debug|调试', re.IGNORECASE)
+
+    def Log_Auto(self, logmsg):    
+        logmsg_str = str(logmsg)
+        if self.error_pattern.search(logmsg_str):
+            self.Log_Error(logmsg)
+        elif self.info_pattern.search(logmsg_str):
+            self.Log_Info(logmsg)
+        elif self.debug_pattern.search(logmsg_str):
+            self.Log_Debug(logmsg)
+        else:
+            self.Log_Info(logmsg)
 
     def Log_Error(self, logmsg):
         LogMsg = PyUtil.DatetimeNowStr() + "-[ERROR]:" + str(logmsg)
@@ -326,18 +347,18 @@ class MainForm():
     def RunTestScriptExt(self,TestName,TestButton, TestScript):
         open('Tester', 'w').write(self.TXT_User.get().strip())
         open('SN', 'w').write(self.TXT_SN.get().strip())
-        self.Log_Info(TestName+":开始")
+        self.Log_Auto(TestName+":开始")
         TestButton.config(bg="yellow", fg='black',state=tkinter.DISABLED)
         process = subprocess.Popen("bash "+TestScript, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=True,encoding="utf8")
         try:
             for line in iter(process.stdout.readline, ''):
                 if(len(line.strip())>0):
-                    self.Log_Info(f"{line.strip()}")
+                    self.Log_Auto(f"{line.strip()}")
                     time.sleep(0.005)
             process.stdout.close()
             code = process.wait()
             if (code == 0):
-                self.Log_Info(TestName+"成功")
+                self.Log_Auto(TestName+"成功")
                 TestButton.config(bg="green", fg='white',state=tkinter.NORMAL)
             else:
                 self.Log_Error(TestName+"失败")
@@ -403,7 +424,7 @@ class MainForm():
         code, ref = subprocess.getstatusoutput("bash sh/getinfo.sh")
         if (code == 0):
             self.BTN_XXDU.config(bg="green", fg='white',state=tkinter.NORMAL)
-            self.Log_Info("信息读取成功")
+            self.Log_Auto("信息读取成功")
             self.BTN_CheckBiosVer.invoke()
             self.BTN_pzhd.invoke()
         else:

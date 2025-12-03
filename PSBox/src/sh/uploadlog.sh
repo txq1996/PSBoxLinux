@@ -1,4 +1,5 @@
 #!/bin/bash
+rm -rf PASS
 SN=$(cat SN)
 
 code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
@@ -124,4 +125,5 @@ then
 	exit 1
 fi
 echo "MES测试日志上传成功"
+touch PASS
 exit 0

@@ -11,6 +11,7 @@ passwd='Test1234'
 rm -rf $path
 unzip -q -O utf8 -o data.zip -d $path 
 
+pkill -9 -f "python3 main.py"
 
 declare -u OS=$(cat /etc/issue | xargs)
 declare -u ARCH=$(uname -m| xargs)
@@ -35,6 +36,7 @@ fi
 #启动脚本
 cat > $path/run.sh << EOF
 #!/bin/sh
+echo $passwd | sudo -S pkill -9 -f "python3 main.py"
 cd $path
 xhost +
 if [ -f "$OS.sh" ]; then
