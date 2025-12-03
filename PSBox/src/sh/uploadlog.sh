@@ -53,7 +53,7 @@ echo "测试截图上传成功"
 
 
 CPU=$(dmidecode -s processor-version)
-RAM=$(dmidecode -t memory |sed 's/^[[:space:]]*//'| grep -Ev 'No Module Installed|Not Specified'| grep -E '^Locator|^Size' | awk '{if (NR%2) printf "内存 "$0 " "; else print $0;}')
+RAM=$(dmidecode -t memory  | sed 's/^[[:space:]]*//' | grep -E '^Manufacturer:|^Size:|^Manufacturer：|^Size：' | grep -Ev 'No Module Installed|Not Specified|Unknown' | sed 's/Size/容量/'|sed 's/Manufacturer/制造商/' |awk '{if (NR%2) printf "内存: "$0 " "; else print $0;}')
 DISK=$(lsblk -ndo NAME,SIZE,PATH,MODEL)
 BASEBOARD=$(echo "主板 型号:`dmidecode -s baseboard-product-name` 制造商:`dmidecode -s baseboard-manufacturer`")
 GPU=$(lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product) 驱动:\(.configuration.driver)"')
@@ -62,14 +62,11 @@ OS=$(echo "系统 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs e
 SSN=$(dmidecode -t1 | grep "Serial Number" )
 SMART=""
 MAC=$(ifconfig | grep -o  "[a-f0-9A-F]\\([a-f0-9A-F]\\:[a-f0-9A-F]\\)\\{5\\}[a-f0-9A-F]" | sed 's/:/-/g')
-smartctl=smartctl
-if [[ $mf =~ 'LOONGSON' ]]&&[[ $os =~ 'LOONGNIX' ]];then
-    smartctl=bin/loongnix/smartctl
-fi
-for line in $($smartctl --scan | awk '{printf $1 "\n"}')
+
+for line in $(smartctl --scan | awk '{printf $1 "\n"}')
 do
-	power_Conut=$($smartctl -a $line -j | jq .power_cycle_count)
-	power_Time=$($smartctl -a $line -j | jq .power_on_time.hours)
+	power_Conut=$(smartctl -a $line -j | jq .power_cycle_count)
+	power_Time=$(smartctl -a $line -j | jq .power_on_time.hours)
 	SMART="$SMART\n硬盘$line 使用次数:$power_Conut次 使用时间:$power_Time时"
 done
 
