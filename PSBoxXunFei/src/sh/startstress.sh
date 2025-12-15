@@ -9,9 +9,11 @@ CPU=$(cat /proc/cpuinfo|grep 'processor'|wc -l|xargs echo -n)
 #TEST RAM (SUM-5)GB
 RAM=$(cat /proc/meminfo | grep MemTotal | awk '{print int(($2/1024/1024)-5)}')
 #TEST CPU RAM
-stress -c $CPU --vm $RAM --vm-bytes 1G >> TestLog/stress.log &
-
+stress -c $CPU > TestLog/stress.log &
+echo "$!" > /run/stress.pid
+memtester "${RAM}G"  > TestLog/memtester.log &
+echo "$!" > /run/memtester.pid
 #glxgears
 #TEST GPU 
-glxgears >> TestLog/glxgears.log &
-
+glxgears > TestLog/glxgears.log &
+echo "$!" > /run/glxgears.pid

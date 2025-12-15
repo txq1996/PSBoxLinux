@@ -25,7 +25,7 @@ class MainForm():
         self.Form.resizable(False, False)
         # self.Form.wm_attributes('-topmost',1)
         # MainForm
-        self.Form.title("PSBox For Linux 讯飞星火 2025.7.17")
+        self.Form.title("PSBox For Linux 讯飞星火 2025.12.15")
         self.Form.iconphoto(False, tkinter.PhotoImage(file="logo.png"))
 
         screen_width = self.Form.winfo_screenwidth()
@@ -221,6 +221,7 @@ class MainForm():
 
         # 温度监控线程启动
         _thread.start_new_thread(self.SubThread, ())
+        _thread.start_new_thread(self.StressCheck, ())
 
         self.TXT_User.focus_set()
 
@@ -353,8 +354,23 @@ class MainForm():
             self.BTN_Stress.config(text="稳定性测试")
             self.Log_Error("停止稳定性测试")
             self.BTN_Stress.config(bg="red", fg='white')
-            
 
+    def StressCheck(self):
+        while (True):
+            time.sleep(2)
+            if (self.BTN_Stress.cget("text")=="稳定性测试\n运行中..."):
+                code, ref = subprocess.getstatusoutput("bash sh/checkstress.sh")
+                if (code == 0):
+                    self.BTN_UploadTestLog.config(state=tkinter.NORMAL)
+                else:
+                    self.BTN_Stress.config(text="稳定性测试")
+                    self.Log_Error("稳定性测试异常停止\n"+ref)
+                    self.BTN_Stress.config(bg="red", fg='white')
+                    self.BTN_UploadTestLog.config(state=tkinter.DISABLED)
+
+                
+
+            
     def Log_Error(self, logmsg):
         LogMsg = PyUtil.DatetimeNowStr() + "-[ERROR]:" + str(logmsg)
         with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")

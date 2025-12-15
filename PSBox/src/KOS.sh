@@ -13,3 +13,4 @@ gsettings set org.gnome.desktop.screensaver lock-enabled false
 gsettings set org.gnome.desktop.session idle-delay 0
 gsettings set org.ukui.screensaver idle-delay -1
 gsettings set org.ukui.screensaver idle-lock -1
+pkill -9 -f ukui-new-function-introduction

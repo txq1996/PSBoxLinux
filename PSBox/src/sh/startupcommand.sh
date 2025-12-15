@@ -1,18 +1,19 @@
 #!/bin/bash
 mkdir -p TestLog
 mkdir -p TestLog/BurnInLog
-#´æÔÚFLAG²â´´½¨ÄÚ´æFLAG£¬É¾³ýFLAG
+#å­˜åœ¨FLAGæµ‹åˆ›å»ºå†…å­˜FLAGï¼Œåˆ é™¤FLAG
 if [ -e FlagRecordBurnInTime ]; then
     touch /var/run/FlagRecordBurnInTime
     rm -rf FlagRecordBurnInTime
 fi
 
-#²»´æÔÚÄÚ´æFLAG²âÇå¿ÕÀúÊ·ÀÏ»¯Êý¾Ý
+#ä¸å­˜åœ¨å†…å­˜FLAGæµ‹æ¸…ç©ºåŽ†å²è€åŒ–æ•°æ®
 if [ ! -e /var/run/FlagRecordBurnInTime ]; then
     rm -rf TestLog/BurnInLog/*
 fi
 
 rm -rf tmp-*
-killall -q stress > /dev/null 2>&1
-killall -q glxgears > /dev/null 2>&1
-killall -q fio > /dev/null 2>&1
+pkill -9 stress > /dev/null 2>&1
+pkill -9 glxgears > /dev/null 2>&1
+pkill -9 memtester > /dev/null 2>&1
+pkill -9 fio > /dev/null 2>&1
