@@ -218,7 +218,6 @@ class MainForm():
         except:
             self.Log_Error("加载测试状态失败")
 
-        self.AutoRunTestScriptWithFlag("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh")
         self.BTN_Net.invoke()
         self.BTN_diskinifo.invoke()
         self.BTN_OSActive.invoke()
@@ -234,6 +233,8 @@ class MainForm():
 
 
     def SubThread(self):
+        # 需要重启测试项目自动运行，必须放在子线程，否则会阻塞主线程，无法显示窗口
+        self.AutoRunTestScriptWithFlag("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh")
         self.temperr = 0
         self.MaxCPUCoreTemp = 0
         self.cpuwarntemp = int(PyUtil.Config.Read("psbox", "cpuwarntemp"))
