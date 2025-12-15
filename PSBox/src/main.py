@@ -202,6 +202,12 @@ class MainForm():
         self.BtnClearTestState.config(command=lambda: os.system("bash sh/clearteststate.sh"))
         self.BtnClearTestState.place(x=910, y=180, width=140, height=60)
 
+        # 重启测试
+        self.BTN_REBOOT_TEST = tkinter.Button(self.Form, text="重启测试", font=DefFont, bg="whitesmoke")
+        self.BTN_REBOOT_TEST.config(command=lambda: self.RunTestScript("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh force"))
+        self.BTN_REBOOT_TEST.place(x=1060, y=180, width=140, height=60)
+        
+
         # 温度监控线程启动
         _thread.start_new_thread(self.SubThread, ())
         # 稳定性测试监控线程启动
@@ -212,6 +218,7 @@ class MainForm():
         except:
             self.Log_Error("加载测试状态失败")
 
+        self.AutoRunTestScriptWithFlag("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh")
         self.BTN_Net.invoke()
         self.BTN_diskinifo.invoke()
         self.BTN_OSActive.invoke()
@@ -446,5 +453,10 @@ class MainForm():
         else:
             self.BTN_XXDU.config(bg="red", fg='white',state=tkinter.NORMAL)
             self.Log_Error("信息读取失败\n" + ref)
-
+            
+    # 带标志自动运行测试项目
+    def AutoRunTestScriptWithFlag(self,TestName,TestButton, TestScript):
+        if os.path.exists(TestScript+'.autorun'):
+            self.RunTestScriptExt(TestName,TestButton,TestScript)    
+            
 MainForm()

@@ -1,7 +1,7 @@
 #!/bin/bash
 #标准
-standardTime=200
-standardNumbers=100
+standardTime=100
+standardNumbers=300
 pass=0
 
 
@@ -21,7 +21,7 @@ do
 			info="$info 非法关机:$unsafe_shutdown次"
 		fi
 		echo $info
-		if((power_Conut >= standardNumbers))||((power_Time >= standardTime));then
+		if((power_Conut > standardNumbers))||((power_Time > standardTime));then
 			pass=1
 		fi
 	fi

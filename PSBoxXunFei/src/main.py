@@ -121,10 +121,13 @@ class MainForm():
         self.Btn_CPUTemp.place(x=760, y=50, width=140, height=60)
         self.CheckSuccess[self.Btn_CPUTemp.cget('text')]=self.Btn_CPUTemp
 
-        # DVD测试
-        #self.BTN_DvdTest = tkinter.Button(self.Form, text="DVD在位测试", font=DefFont, bg="whitesmoke")
-        #self.BTN_DvdTest.config(command=lambda: self.RunTestScript("DVD在位测试",self.BTN_DvdTest,"sh/checkdvd.sh"))
-        #self.BTN_DvdTest.place(x=910, y=50, width=140, height=60)
+
+        # 重启测试
+        self.BTN_REBOOT_TEST = tkinter.Button(self.Form, text="重启测试", font=DefFont, bg="whitesmoke")
+        self.BTN_REBOOT_TEST.config(command=lambda: self.RunTestScript("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh force"))
+        self.BTN_REBOOT_TEST.place(x=910, y=50, width=140, height=60)
+        self.CheckSuccess[self.BTN_REBOOT_TEST.cget('text')]=self.BTN_REBOOT_TEST
+        
         
         # 上传测试日志
         self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke")
@@ -238,6 +241,7 @@ class MainForm():
     def SubTestThread(self):
         # 自动开始测试
         #self.RunTestScriptExt("网络检测",self.BTN_Net,"sh/mestest.sh")
+        self.AutoRunTestScriptWithFlag("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh")
         self.RunTestScriptExt("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh")
         self.RunTestScriptExt("激活检测",self.BTN_OSActive,"sh/checkactive.sh")
         if (os.path.exists("First.info")):
@@ -467,5 +471,10 @@ class MainForm():
                 self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
                 return
         self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
-
+    
+    # 带标志自动运行测试项目
+    def AutoRunTestScriptWithFlag(self,TestName,TestButton, TestScript):
+        if os.path.exists(TestScript+'.autorun'):
+            self.RunTestScriptExt(TestName,TestButton,TestScript)    
+            
 MainForm()
