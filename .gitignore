@@ -351,4 +351,4 @@ MigrationBackup/
 FodyWeavers.xsd
 /PSBoxXunFeiServer/src/Ascend-hdk-310p-npu-driver_25.0.rc1.1_linux-aarch64.run
 /PSBoxXunFeiServer/src/Ascend-hdk-310p-mcu_24.6.3.hpm
-/PSBox/src/deb
+/*/src/deb/*
