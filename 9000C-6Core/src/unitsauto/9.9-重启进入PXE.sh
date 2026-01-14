@@ -3,9 +3,26 @@
 
 rm -rf flag/AutoRun
 
-#后续操作不可逆
-echo "后续操作不可逆，退出测试"
-exit 1
+
+SN=$(cat SN)
+
+code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
+if [[ $code  != '200' ]] 
+then
+	cat re
+	echo "MES SN验证失败"
+	exit 1
+fi
+
+
+code=$(curl -s -o re -w "%{http_code}" -X 'POST' "http://10.3.2.200:5010/api/grub/grubmode?SN=$SN&IsTestMode=false"  -H 'accept: */*'   -d '')
+if [[ $code  != '200' ]] 
+then
+	cat re
+	echo "测试模式退出失败"
+	exit 1
+fi
+
 
 mount -o rw,remount /boot/efi && echo "挂载boot/efi可读写"
 

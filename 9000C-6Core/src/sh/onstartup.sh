@@ -5,8 +5,10 @@ mkdir -p pass
 mkdir -p info
 mkdir -p flag
 mkdir -p default
-pkill stress > /dev/null
-pkill memtester > /dev/null
-pkill Run > /dev/null
-pkill zenity > /dev/null
-pkill bash > /dev/null
+pkill -9 stress > /dev/null
+pkill -9 memtester > /dev/null
+pkill -9 Run > /dev/null
+pkill -9 zenity > /dev/null
+pkill -9 bash > /dev/null
+pkill -9 -f ukui-new-function-introduction > /dev/null
+
