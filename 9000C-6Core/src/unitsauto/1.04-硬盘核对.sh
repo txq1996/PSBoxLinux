@@ -20,7 +20,7 @@ fi
 
 
 
-if [[ $res != $bom ]] 
+if diff <(echo $res) <(echo $bom) > /dev/null; 
 then
 	echo "BOM :$bom"
 	exit 1

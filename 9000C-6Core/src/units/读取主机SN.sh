@@ -1,5 +1,5 @@
 #!/bin/bash
-BSN=$(dmidecode -t1 | grep 'Serial Number' | awk -F ':' '{print $2}' | xargs)
+BSN=$(dmidecode -t2 | grep 'Serial Number' | awk -F ':' '{print $2}' | xargs)
 echo "主板SN:$BSN;开始读取MES主机SN"
 code=$(curl -s -o SN -w "%{http_code}" -X 'GET' "http://10.1.1.200:5010/api/mes/barcode?BarCode=$BSN" -H 'accept: */*')
 if [[ $code  != '200' ]] 
