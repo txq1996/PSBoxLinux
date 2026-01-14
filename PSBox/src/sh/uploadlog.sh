@@ -111,7 +111,18 @@ hardwareHealthStatus=$SMART
 
 
 
-TestLog="{ \"secretKey\": \"$secretKey\", \"hardwareInformation\": \"$hardwareInformation\",\"softwareInformation\": \"$softwareInformation\", \"hardwareHealthStatus\":\"$hardwareHealthStatus\"}"
+TestLog=$(jq -n \
+  --arg secretKey "$secretKey" \
+  --arg hardwareInformation "$hardwareInformation" \
+  --arg softwareInformation "$softwareInformation" \
+  --arg hardwareHealthStatus "$hardwareHealthStatus" \
+  '{
+    secretKey: $secretKey,
+    hardwareInformation: $hardwareInformation,
+    softwareInformation: $softwareInformation,
+    hardwareHealthStatus: $hardwareHealthStatus
+  }')
+
 echo $TestLog > /tmp/testlog.json
 
 code=$(curl -s -o re -w "%{http_code}" -X 'POST' "http://10.1.1.200:5010/api/testlog/uploadlog?KEY=652605571&SN=$SN"  -H 'accept: */*'  -H 'Content-Type: application/json'  -d '@/tmp/testlog.json')

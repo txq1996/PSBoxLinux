@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 if [ ! -f "First.info" ]; then
@@ -8,7 +7,6 @@ fi
 
 if [ ! -f "Current.info" ]; then
 	bash sh/sysinfo.sh > Current.info
-
 fi
 
 
@@ -17,11 +15,13 @@ PASS=0
 CheckList=("系统")
 for Check in "${CheckList[@]}"
 do
-	First=$(cat First.info | grep "$Check")
-	Current=$(cat Current.info | grep "$Check")
-	echo "首件:$First"
-	echo "当前:$Current"
-	if [ "$First" = "$Current" ]; then
+	cat First.info | grep "$Check" > /tmp/FirstCheck.info
+	cat Current.info | grep "$Check" > /tmp/CurrentCheck.info
+	echo -n "首件:"
+	cat /tmp/FirstCheck.info
+	echo -n "当前:"
+	cat /tmp/CurrentCheck.info
+	if diff --strip-trailing-cr /tmp/FirstCheck.info /tmp/CurrentCheck.info > /dev/null 2>&1; then
 		echo "$Check核对PASS"
 	else
 		echo "$Check核对FAIL"

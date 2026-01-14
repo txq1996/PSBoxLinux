@@ -450,7 +450,8 @@ class MainForm():
             self.BTN_XXDU.config(bg="green", fg='white',state=tkinter.NORMAL)
             self.Log_Auto("信息读取成功")
             self.BTN_CheckBiosVer.invoke()
-            self.BTN_pzhd.invoke()
+            self.RunTestScriptExt("配置核对",self.BTN_pzhd,"sh/checkinfo.sh")
+            self.RunTestScriptExt("配置核对2",self.BTN_CHECKINFO2,"sh/checkinfo2.sh")
         else:
             self.BTN_XXDU.config(bg="red", fg='white',state=tkinter.NORMAL)
             self.Log_Error("信息读取失败\n" + ref)
