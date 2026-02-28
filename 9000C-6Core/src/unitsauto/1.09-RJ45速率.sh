@@ -1,5 +1,5 @@
 #eth0=$(cat /proc/net/dev | awk '{i++; if(i>2){print $1}}' | sed 's/^[\t]*//g' | sed 's/[:]*$//g' | grep -Ev 'lo|bond|vti0|sit0|ip6tnl0')
-eth0=$(cat /proc/net/dev | awk '{i++; if(i>2){print $1}}' | sed 's/^[\t]*//g' | sed 's/[:]*$//g' | grep 'enxcc')
+eth0=$(ip -o link show | awk -F': ' '{print $2}' | grep 'en' | head -n 1)
 
 res=$(ethtool $eth0 | grep Speed| awk  '{print $2}')
 
