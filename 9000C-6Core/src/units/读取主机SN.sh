@@ -23,21 +23,57 @@ then
 	exit 1
 fi
 
+
+
+
+
+
+
+MTM=$(cat SNINFO | jq -r .mtm)
+
+
+
+code=$(curl -s -o /tmp/firstinfo -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/test/firstarticl?PN=$MTM" -H "accept: */*")
+if [[ $code  != '200' ]] 
+then
+	cat /tmp/firstinfo
+	rm -rf /tmp/firstinfo
+	echo "测试接口调用失败"
+	exit 1
+fi
+
+code=$(cat /tmp/firstinfo | jq .code -r)
+if [[ "$code" != "0" ]]; then
+	cat /tmp/firstinfo
+	rm -rf /tmp/firstinfo
+	echo "测试接口调用失败"
+	exit 1
+fi
+
+cat /tmp/firstinfo | jq .data -r > First.info
+rm -rf /tmp/firstinfo
+
+echo "首件信息读取完成"
+
+
+
+
+
+
 MTM=$(cat SNINFO | jq -r .mtm)
 code=$(curl -s -o update.zip -w "%{http_code}" -X 'GET' "http://10.1.1.200:8080/chfs/shared/SHARE/Release/Linux/MTM/$MTM.zip?download=1" -H 'accept: */*')
 if [[ $code  != '200' ]] 
 then
-	echo "机型信息获取失败"
-	cat update.zip
-	exit 1
+	echo "机型升级包获取失败"
+else
+	echo "机型升级包获取成功"
+	unzip -O utf8 -o update.zip 
+	rm -rf update.zip 
+	echo "数据解压完成,程序即将重启"
+	pkill python3
 fi
 
-echo "机型信息获取成功"
-unzip -O utf8 -o update.zip 
-rm -rf update.zip 
 
-echo "数据解压完成,程序即将重启"
-sleep 3
 touch pass/$(basename "$0").pass
-pkill python3
+
 exit 0

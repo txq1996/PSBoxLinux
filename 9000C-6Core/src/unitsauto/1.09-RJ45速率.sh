@@ -1,24 +1,15 @@
-#eth0=$(cat /proc/net/dev | awk '{i++; if(i>2){print $1}}' | sed 's/^[\t]*//g' | sed 's/[:]*$//g' | grep -Ev 'lo|bond|vti0|sit0|ip6tnl0')
 eth0=$(ip -o link show | awk -F': ' '{print $2}' | grep 'en' | head -n 1)
 
 res=$(ethtool $eth0 | grep Speed| awk  '{print $2}')
 
 
-echo "本机:$res"
-echo $res > info/eth
-bom=''
-if [ -f 'default/eth' ]; then
-	bom=$(cat default/eth)
-else
-	echo  "BOM信息读取失败"
-	exit 1	
-fi
 
-
-
-if [[ $res != $bom ]] 
+if [[ $res =~ '1000Mb/s' ]]
 then
-	echo "BOM :$bom"
+	echo "网卡速率检测通过$res"
+
+else
+	echo "网卡速率检测失败$res"
 	exit 1
 fi
 
