@@ -60,7 +60,7 @@ check_network() {
 if [ -d "$path/deb/$OS-$ARCH/" ]; then
     echo "使用离线deb安装..."
 
-    dpkg -i $path/deb/$OS-$ARCH/*
+    apt install -y $path/deb/$OS-$ARCH/*.deb --no-upgrade
 
     if [ $? -ne 0 ]; then
         echo "⚠️ deb 安装出现错误（可能依赖缺失）"
