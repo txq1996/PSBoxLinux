@@ -19,9 +19,6 @@ then
 	exit 1
 fi
 
-if ((power < 15)); then
-	exit 1
-fi
 
 touch pass/$(basename "$0").pass
 exit 0

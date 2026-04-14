@@ -9,7 +9,7 @@ fi
 
 
 
-CheckList=("CPU" "主板" "内存" "硬盘" "显卡")
+CheckList=("CPU" "主板" "内存" "硬盘" "显卡" "光驱" "网卡")
 for Check in "${CheckList[@]}"
 do
 	cat First.info | grep "$Check" > /tmp/FirstCheck.info
