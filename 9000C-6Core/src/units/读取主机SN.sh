@@ -75,5 +75,8 @@ fi
 
 
 touch pass/$(basename "$0").pass
+echo "软件即将重启"
+sleep 1
+pkill -9 -f "python3 main.py"
 
 exit 0

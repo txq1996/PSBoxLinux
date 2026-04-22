@@ -1,4 +1,4 @@
-eth0=$(ip -o link show | awk -F': ' '{print $2}' | grep 'en' | head -n 1)
+eth0=$(ip -br link show | awk '$2=="UP" && $1!="lo" && $1!~/@/ {print $1}' | grep -v docker |head -n 1)
 
 res=$(ethtool $eth0 | grep Speed| awk  '{print $2}')
 

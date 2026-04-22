@@ -60,18 +60,9 @@ check_network() {
 if [ -d "$path/deb/$OS-$ARCH/" ]; then
     echo "使用离线deb安装..."
 
-    apt install -y $path/deb/$OS-$ARCH/*.deb --no-upgrade
+    #apt install -y $path/deb/$OS-$ARCH/*.deb --no-upgrade
+    dpkg -i $path/deb/$OS-$ARCH/*.deb
 
-    if [ $? -ne 0 ]; then
-        echo "⚠️ deb 安装出现错误（可能依赖缺失）"
-        read -p "是否继续安装？(Y/N): " choice
-
-        if [[ "$choice" == "Y" || "$choice" == "y" ]]; then
-            apt -f install -y
-        else
-            exit 1
-        fi
-    fi
 
 else
     echo "未找到离线包，准备在线安装..."
@@ -87,27 +78,24 @@ else
         fi
     fi
 
-    # ===============================
-    # 在线安装
-    # ===============================
-    echo "执行 apt 更新..."
-    apt update
-    if [ $? -ne 0 ]; then
-        echo "⚠️ apt update 失败"
-    fi
 
-    echo "安装依赖..."
-    apt install -y ntpdate memtester mesa-utils ipmitool alsa-utils lm-sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tk python3-pyaudio python3-pil python3-pil.imagetk scrot
+    if command -v apt &> /dev/null; then
+        echo "检测到 apt，执行更新并安装..."
+        apt update
+        # 直接运行 apt 安装命令
+        apt install -y ntpdate memtester mesa-utils ipmitool alsa-utils lm-sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tk python3-pyaudio python3-pil python3-pil.imagetk scrot
+
+    elif command -v dnf &> /dev/null; then
+        echo "检测到 dnf ,执行更新并安装..."
+        dnf makecache
+        dnf install -y ntpdate memtester glx-utils ipmitool alsa-utils lm_sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tkinter python3-pyaudio python3-pillow python3-pillow-tk scrot
+    else
+        echo "❌ 错误: 系统既没有 apt 也没有 dnf"
+        exit 1
+    fi
 
     if [ $? -ne 0 ]; then
         echo "⚠️ 在线安装失败"
-
-        read -p "是否尝试修复依赖并继续？(Y/N): " choice
-        if [[ "$choice" == "Y" || "$choice" == "y" ]]; then
-            apt -f install -y
-        else
-            exit 1
-        fi
     else
         echo "✅ 在线安装成功"
     fi
