@@ -1,21 +1,8 @@
 #!/bin/bash
 res=$(bin/HuaweiECtool/HuaweiECtool /ecver /ver | awk -F ':' '{print $2}')
-default=default/mcuver
-info=info/mcuver
-bom=???
-
+bom=1.211
 
 echo "本机:$res"
-echo -n "$res" > $info
-
-if [ -f "$default" ]; then
-	bom=$(cat "$default")
-else
-	echo  "BOM信息读取失败"
-	exit 1	
-fi
-
-
 
 if [[ $res != $bom ]] 
 then

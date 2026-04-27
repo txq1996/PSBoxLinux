@@ -3,7 +3,7 @@
 
 
 #带一个参数为静默
-dpkg -i bin/hw-py-updateapp_1.1.52_arm64.deb
+dpkg -i bin/hw-py-updateapp_1.1.38_arm64.deb
 
 if [[ $? != '0' ]] 
 then

@@ -1,20 +1,8 @@
 #!/bin/bash
 res=$(dmidecode -s bios-version)
-default=default/biosver
-info=info/biosver
-bom=???
-
+bom=1.00.13
 
 echo "本机:$res"
-echo -n "$res" > $info
-
-if [ -f "$default" ]; then
-	bom=$(cat "$default")
-else
-	echo  "BOM信息读取失败"
-	exit 1	
-fi
-
 
 
 if [[ $res != $bom ]] 
@@ -24,5 +12,6 @@ then
 	exit 1
 fi
 
+[ ! -d "/run/pass" ] && mkdir -p /run/pass
 touch /run/pass/$(basename "$0").pass
 exit 0

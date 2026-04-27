@@ -5,7 +5,7 @@ total=5
 
 
 
-swap_total=$(free -m | grep Swap | awk '{print $2}')
+swap_total=$(LC_ALL=C free -m | grep Swap | awk '{print $2}')
 #大于8000M SWAP则不配置
 if [ "$swap_total" -gt 8000 ]; then
     echo "SWAP 大于 8000M，当前值为: ${swap_total}M"
