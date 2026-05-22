@@ -17,6 +17,6 @@ fi
 
 rm -rf /var/cache/apt/archives/*.deb
 apt update
-apt install memtester mesa-utils alsa-utils ffmpeg xorriso fio lshw zenity curl mplayer scrot jq smartmontools lm-sensors stress python3-psutil python3-tk python3-requests python3-pyaudio python3-pil python3-pil.imagetk -y --download-only   
+apt install ntpdate memtester mesa-utils ipmitool alsa-utils lm-sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tk python3-pyaudio python3-pil python3-pil.imagetk scrot -y --download-only   
 tar -C /var/cache/apt/archives -cvf "/$OS-$ARCH.tar"  /var/cache/apt/archives/*.deb
 

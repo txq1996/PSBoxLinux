@@ -12,7 +12,7 @@ fi
 
 
 #判断是否已经写入SN，已经写入则不在写入
-BSN=$(dmidecode -t11 | grep 'String 2' | awk -F ':' '{print $2}' | xargs)
+BSN=$(dmidecode -s baseboard-serial-number | xargs)
 if [[ $BSN == $SN ]] 
 then
 	echo "DMI信息校验成功"
@@ -51,7 +51,7 @@ cd bin/DMI
 cat > "DMI.ini" << EOF
 Type1_ProductName=$productModel
 Type1_Manufacturer=IPASON
-Type11_String2=$SN
+Type2_SerialNumber=$SN
 EOF
 
 ./DMI.out 
