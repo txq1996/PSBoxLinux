@@ -18,5 +18,5 @@ lsblk -Jdo NAME,SIZE,PATH,MODEL | jq -r '.[][]|"光驱: 型号:\(.model) 路径:
 
 #PCI
 lshw -quiet -class display -json | jq -r '.[] | "显卡: 型号:\(.product) 驱动:\(.configuration.driver)"'
-lshw -quiet -class network -json | jq -r '.[] | "网卡: \(.configuration.driver)"'
+lshw -quiet -class network -json | jq -r '.[] | "网卡: \(.configuration.driver)"' | grep -Ev "bonding"
 exit 0
