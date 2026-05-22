@@ -12,8 +12,8 @@ fi
 
 
 #判断是否已经写入SN，已经写入则不在写入
-BSN=$(dmidecode -s baseboard-serial-number | xargs)
-if [[ $BSN == $SN ]] 
+SSN=$(dmidecode -s system-serial-number | xargs)
+if [[ $SSN == $SN ]] 
 then
 	echo "DMI信息校验成功"
 	touch pass/$(basename "$0").pass
@@ -51,7 +51,7 @@ cd bin/DMI
 cat > "DMI.ini" << EOF
 Type1_ProductName=$productModel
 Type1_Manufacturer=IPASON
-Type2_SerialNumber=$SN
+Type1_SerialNumber=$SN
 EOF
 
 ./DMI.out 
