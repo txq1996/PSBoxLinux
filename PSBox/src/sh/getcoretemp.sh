@@ -29,7 +29,8 @@ then
 # 龙芯
 elif [[ $mf =~ 'LOONGSON' ]]
 then
-    sensors -j | jq '. | to_entries' | jq '.[] | select(.key|test("cpu"))' | grep -E 'temp0_input|temp1_input|temp2_input|temp3_input|temp4_input' | head -n 1 | awk '{print $2}' | sed 's/[,+°C]//g' | xargs echo -n > /tmp/psboxcpucoretemp
+    awk '{printf "%d\n", $1/1000}' /sys/class/thermal/thermal_zone0/temp  | xargs echo -n > /tmp/psboxcpucoretemp
+    #sensors -j | jq '. | to_entries' | jq '.[] | select(.key|test("cpu"))' | grep -E 'temp0_input|temp1_input|temp2_input|temp3_input|temp4_input' | head -n 1 | awk '{print $2}' | sed 's/[,+°C]//g' | xargs echo -n > /tmp/psboxcpucoretemp
     exit 0
 
 # 海思 或 华为 (使用文件2的ECtool方式)

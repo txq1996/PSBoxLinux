@@ -142,6 +142,11 @@ class MainForm():
         self.BtnCameraTest.config(command=lambda: self.RunTestScript("摄像头测试",self.BtnCameraTest," -c 'python3 cameratest.py'"))
         self.BtnCameraTest.place(x=460, y=115, width=140, height=60)
 
+        #写入SSN
+        #self.BtnSSNWrite = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
+        #self.BtnSSNWrite.config(command=lambda: self.RunTestScript("写入SSN",self.BtnSSNWrite,"sh/writessn.sh"))
+        #self.BtnSSNWrite.place(x=460, y=115, width=140, height=60)
+
         # Smart
         self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke")
         self.BTN_diskinifo.config(command=lambda: self.RunTestScript("Smart测试",self.BTN_diskinifo,"sh/checksmart.sh"))
