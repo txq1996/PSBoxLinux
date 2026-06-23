@@ -138,9 +138,14 @@ class MainForm():
         self.BtnAudioTest3.place(x=310, y=115, width=140, height=60)
 
         # 摄像头测试
-        self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
-        self.BtnCameraTest.config(command=lambda: self.RunTestScript("摄像头测试",self.BtnCameraTest," -c 'python3 cameratest.py'"))
-        self.BtnCameraTest.place(x=460, y=115, width=140, height=60)
+        #self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
+        #self.BtnCameraTest.config(command=lambda: self.RunTestScript("摄像头测试",self.BtnCameraTest," -c 'python3 cameratest.py'"))
+        #self.BtnCameraTest.place(x=460, y=115, width=140, height=60)
+
+        # 硬盘分区
+        self.BtnDiskInit = tkinter.Button(self.Form, text="硬盘分区", font=DefFont, bg="whitesmoke")
+        self.BtnDiskInit.config(command=lambda: self.RunTestScript("硬盘分区",self.BtnDiskInit,"sh/initdisk.sh"))
+        self.BtnDiskInit.place(x=460, y=115, width=140, height=60)
 
         #写入SSN
         #self.BtnSSNWrite = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
