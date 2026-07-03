@@ -31,7 +31,7 @@ fi
 res=$(bin/HuaweiECtool/HuaweiECtool /ecver /ver | awk -F ':' '{print $2}')
 if echo $res | grep -q "9."; then
 	echo  "开始升级商用MCU"
-	bash bin/MCU/ECLESS_MCU_V1211_0180_Update.sh 1
+	bash bin/MCU/ECLESS_MCU_V1221_0180_Update.sh 1
 	if [[ $? != '0' ]] 
 	then
 		echo "升级错误"
