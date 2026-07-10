@@ -11,6 +11,7 @@ rm -f /tmp/psboxcpucoretemp
 if [ -f "/sys/class/thermal/thermal_zone0/temp" ]; then
     temp=$(cat /sys/class/thermal/thermal_zone0/temp)
     echo $((temp / 1000)) > /tmp/psboxcpucoretemp
+    exit 0
 fi
 
 

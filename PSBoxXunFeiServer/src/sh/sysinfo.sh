@@ -21,8 +21,11 @@ lsblk -Jbdo SIZE,PATH,MODEL,NAME,TYPE | jq -r '.blockdevices|map(select(.type=="
 #分区
 lsblk -Jlno NAME,TYPE,MOUNTPOINT,SIZE,PATH | jq -r '.blockdevices|map(select(.type=="part" or .type=="lvm"))' | jq -r '.[]|"分区 路径:\(.path) 容量:\(.size) 挂载点:\(.mountpoint)"'
 #显卡
-lshw -quiet -class display -json | jq -r '.[] | "显卡 型号:\(.product) 驱动:\(.configuration.driver)"'
+lspci | grep -Ei "vga|3d|display" | cut -d':' -f3- | sed 's/^ /显卡: /'
 #网卡
-lshw -quiet -class network -json | jq -r 'sort_by(.logicname)[] | "网卡 型号:\(.product) \(.logicalname)  驱动:\(.configuration.driver)"' | grep -Ev 'docker|endvnic'
-echo 
+for i in /sys/class/net/*; do
+    name=$(basename "$i")
+    echo "$name" | grep -Eq "^(lo|docker|br-)" && continue
+    echo "网卡:$name"
+done
 
