@@ -111,18 +111,18 @@ echo $passwd | sudo -S pkill -9 -f "python3 main.py"
 cd $path
 xhost +
 
-if [ -f "$OS.sh" ]; then
-    bash "$OS.sh"
-    echo $passwd | sudo -S rm -rf "$OS.sh"
+if [ -f "sh/$OS.sh" ]; then
+    bash "sh/$OS.sh"
+    echo $passwd | sudo -S rm -rf "sh/$OS.sh"
 fi
 
 while true
 do
     clear
-    echo $passwd | sudo -S python3 main.py
     if [ ! -f "main.py" ]; then
         break
     fi
+    echo $passwd | sudo -S python3 main.py
     sleep 1
 done
 EOF

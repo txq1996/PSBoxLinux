@@ -5,7 +5,6 @@ import tkinter
 import tkinter.messagebox
 import tkinter.font
 import _thread
-import PyUtil
 import os
 import time
 import subprocess
@@ -13,6 +12,302 @@ import psutil
 import threading
 import json
 import re
+import sys
+import configparser
+
+
+
+def ShowCameraTest(image_file="/tmp/00000001.png"):
+
+    result = {"code": 1}
+
+    def on_retry():
+        Capture()
+
+    def on_pass():
+        result["code"] = 0
+        window.destroy()
+
+    def on_fail():
+        result["code"] = 1
+        window.destroy()
+
+    def callback():
+        return
+
+
+    window = tkinter.Tk()
+
+    window.title("PSBox For Linux 摄像头测试")
+    window.resizable(False, False)
+    window.geometry("1208x850+50+50")
+
+    # 禁止关闭
+    window.protocol("WM_DELETE_WINDOW", callback)
+
+
+    # 保存PhotoImage引用，防止被回收
+    image_ref = {"photo": None}
+
+
+    image_label = tkinter.Label(window)
+    image_label.place(x=0, y=0)
+
+
+    def Capture():
+
+        code, ref = subprocess.getstatusoutput(
+            "cd /tmp/ && mplayer -vo png -frames 1 tv://"
+        )
+
+        if code != 0:
+            print(ref)
+            return
+
+
+        if not os.path.exists(image_file):
+            print("拍照失败")
+            return
+
+
+        try:
+            photo = tkinter.PhotoImage(file=image_file)
+
+            image_ref["photo"] = photo
+
+            image_label.configure(
+                image=photo
+            )
+
+        except Exception as e:
+            print("图片加载失败:", e)
+
+
+
+    tkinter.Button(
+        window,
+        text="重试",
+        bg="whitesmoke",
+        command=on_retry
+    ).place(
+        x=400,
+        y=800,
+        width=100,
+        height=40
+    )
+
+
+    tkinter.Button(
+        window,
+        text="通过",
+        bg="whitesmoke",
+        command=on_pass
+    ).place(
+        x=550,
+        y=800,
+        width=100,
+        height=40
+    )
+
+
+    tkinter.Button(
+        window,
+        text="失败",
+        bg="whitesmoke",
+        command=on_fail
+    ).place(
+        x=700,
+        y=800,
+        width=100,
+        height=40
+    )
+
+    Capture()
+    window.mainloop()
+    return result["code"]
+
+
+
+def ShowAudioTest(sample_image="sample.png",result_image="TestLog/AudioTest.png"):
+
+    result = {"code": -1}
+
+    def on_pass():
+        result["code"] = 0
+        window.destroy()
+
+    def on_fail():
+        result["code"] = -1
+        window.destroy()
+
+
+    DefaultFont = "NotoSans"
+    DefFont = (DefaultFont, 15)
+
+    window = tkinter.Tk()
+    window.wm_attributes('-topmost', 1)
+    window.geometry("700x414")
+    window.overrideredirect(True)
+
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+
+    window.geometry("+%d+%d" %
+                    (int((screen_width - 640) / 2),
+                     int((screen_height - 414) / 2)))
+
+
+    # 保存图片引用，防止被GC回收
+    images = []
+
+
+    upper_frame = tkinter.Frame(window)
+    upper_frame.pack(
+        side=tkinter.TOP,
+        fill=tkinter.BOTH,
+        expand=True
+    )
+
+    lower_frame = tkinter.Frame(window)
+    lower_frame.pack(
+        side=tkinter.BOTTOM,
+        fill=tkinter.BOTH,
+        expand=True
+    )
+
+
+    frame1 = tkinter.Frame(upper_frame)
+    frame1.pack(
+        side=tkinter.TOP,
+        padx=5,
+        pady=5
+    )
+
+    tkinter.Label(
+        frame1,
+        text="音频样本",
+        font=DefFont
+    ).pack()
+
+
+    # 直接使用tkinter读取PNG
+    photo1 = tkinter.PhotoImage(file=sample_image)
+    images.append(photo1)
+
+    tkinter.Label(
+        frame1,
+        image=photo1
+    ).pack()
+
+
+
+    frame2 = tkinter.Frame(upper_frame)
+    frame2.pack(
+        side=tkinter.TOP,
+        padx=5,
+        pady=5
+    )
+
+    tkinter.Label(
+        frame2,
+        text="测试结果",
+        font=DefFont
+    ).pack()
+
+
+    photo2 = tkinter.PhotoImage(file=result_image)
+    images.append(photo2)
+
+    tkinter.Label(
+        frame2,
+        image=photo2
+    ).pack()
+
+
+
+    tkinter.Button(
+        lower_frame,
+        text="测试通过",
+        width=15,
+        height=3,
+        font=DefFont,
+        bg="whitesmoke",
+        command=on_pass
+    ).pack(
+        side=tkinter.LEFT,
+        expand=True
+    )
+
+
+    tkinter.Button(
+        lower_frame,
+        text="测试失败",
+        width=15,
+        height=3,
+        font=DefFont,
+        bg="whitesmoke",
+        command=on_fail
+    ).pack(
+        side=tkinter.RIGHT,
+        expand=True
+    )
+
+
+    window.mainloop()
+
+    return result["code"]
+
+
+
+print(sys.argv)
+
+if len(sys.argv) > 1:
+    name = sys.argv[1]
+
+    if name == "AudioTest":
+        result_image = "TestLog/AudioTest" + sys.argv[2] + ".png"
+        result = ShowAudioTest(sample_image="sample.png",result_image=result_image)
+        sys.exit(result)
+
+    if name == "CameraTest":
+        result = ShowCameraTest()
+        sys.exit(result)
+
+IniConf = configparser.ConfigParser()
+
+
+if getattr(sys, 'frozen', False):
+    BasePath = os.path.dirname(sys.executable)
+else:
+    BasePath = os.path.dirname(os.path.realpath(__file__))
+
+IniPath = os.path.join(BasePath, "config.ini")
+
+
+class Config():
+    def __init__(self):
+        IniConf.read(IniPath)
+
+    def Write(section,option,value):
+        try:
+            IniConf.read(IniPath)
+            IniConf.add_section(section)
+        except configparser.DuplicateSectionError:
+            IniConf[section][option]=value
+            IniConf.write(open(IniPath,"w"))
+    def Read(section,option):
+        try:
+            IniConf.read(IniPath)
+            return IniConf.get(section,option)
+        except:
+            return None
+    
+
+
+
+def DatetimeNowStr(format='%Y-%m-%d %H:%M:%S'):
+    return str(time.strftime(format,time.localtime(time.time())))
+
 
 class MainForm():
     def __init__(self):
@@ -124,17 +419,17 @@ class MainForm():
 
         # 声音环回测试
         self.BtnAudioTest = tkinter.Button(self.Form, text="后置音频\n环回测试", font=DefFont, bg="whitesmoke")
-        self.BtnAudioTest.config(command=lambda: self.RunTestScript("后置音频环回测试",self.BtnAudioTest,"AudioTest.sh 后置音频环回测试"))
+        self.BtnAudioTest.config(command=lambda: self.RunTestScript("后置音频环回测试",self.BtnAudioTest,"sh/AudioTest.sh 后置音频环回测试"))
         self.BtnAudioTest.place(x=10, y=115, width=140, height=60)
 
         # 声音环回测试2
         self.BtnAudioTest2 = tkinter.Button(self.Form, text="前置音频\n环回测试", font=DefFont, bg="whitesmoke")
-        self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"AudioTest.sh 前置音频环回测试"))
+        self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"sh/AudioTest.sh 前置音频环回测试"))
         self.BtnAudioTest2.place(x=160, y=115, width=140, height=60)
 
         # 声音环回测试3
         self.BtnAudioTest3 = tkinter.Button(self.Form, text="线性输出\n环回测试", font=DefFont, bg="whitesmoke")
-        self.BtnAudioTest3.config(command=lambda: self.RunTestScript("线性输出环回测试",self.BtnAudioTest3,"AudioTest.sh 线性输出环回测试"))
+        self.BtnAudioTest3.config(command=lambda: self.RunTestScript("线性输出环回测试",self.BtnAudioTest3,"sh/AudioTest.sh 线性输出环回测试"))
         self.BtnAudioTest3.place(x=310, y=115, width=140, height=60)
 
         # 摄像头测试
@@ -247,7 +542,7 @@ class MainForm():
         self.AutoRunTestScriptWithFlag("重启测试",self.BTN_REBOOT_TEST,"sh/testreboot.sh")
         self.temperr = 0
         self.MaxCPUCoreTemp = 0
-        self.cpuwarntemp = int(PyUtil.Config.Read("psbox", "cpuwarntemp"))
+        self.cpuwarntemp = int(Config.Read("psbox", "cpuwarntemp"))
         self.Log_Auto("开始温度监控")
         HistoryBurnInTime = 0
         for filename in os.listdir('TestLog/BurnInLog'):
@@ -355,20 +650,20 @@ class MainForm():
             self.Log_Info(logmsg)
 
     def Log_Error(self, logmsg):
-        LogMsg = PyUtil.DatetimeNowStr() + "-[ERROR]:" + str(logmsg)
+        LogMsg = DatetimeNowStr() + "-[ERROR]:" + str(logmsg)
         with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")
         self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'error')
         self.TXT_LOG.see("end")
 
     def Log_Info(self, logmsg):
-        LogMsg = PyUtil.DatetimeNowStr() + "-[INFO]:" + str(logmsg)
+        LogMsg = DatetimeNowStr() + "-[INFO]:" + str(logmsg)
         with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")
         self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'info')
         self.TXT_LOG.see("end")
 
     def Log_Debug(self, logmsg):
-        if (PyUtil.Config.Read("psbox", "debug") == '1'):
-            LogMsg = PyUtil.DatetimeNowStr() + "-[DEBUG]:" + str(logmsg)
+        if (Config.Read("psbox", "debug") == '1'):
+            LogMsg = DatetimeNowStr() + "-[DEBUG]:" + str(logmsg)
             with open('TestLog/Logs.log', 'a') as file: file.write(LogMsg+"\n")
             self.TXT_LOG.insert(tkinter.END, LogMsg + "\n", 'debug')
             self.TXT_LOG.see("end")
