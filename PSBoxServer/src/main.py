@@ -423,7 +423,7 @@ class MainForm():
 
         # 声音环回测试2
         self.BtnAudioTest2 = tkinter.Button(self.Form, text="前置音频\n环回测试", font=DefFont, bg="whitesmoke")
-        self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"AudioTest.sh 前置音频环回测试"))
+        self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"sh/AudioTest.sh 前置音频环回测试"))
         self.BtnAudioTest2.place(x=160, y=115, width=140, height=60)
 
         # 重启测试

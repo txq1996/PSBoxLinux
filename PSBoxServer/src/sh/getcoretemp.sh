@@ -1,15 +1,26 @@
 #!/bin/bash
 # 根据CPU制造商获取CPU温度，写入到/tmp/psboxcpucoretemp
 
+
+
+
 # 1. 优先清理旧的温度缓存
 rm -f /tmp/psboxcpucoretemp
+
+
+if [ -f "/sys/class/thermal/thermal_zone0/temp" ]; then
+    temp=$(cat /sys/class/thermal/thermal_zone0/temp)
+    echo $((temp / 1000)) > /tmp/psboxcpucoretemp
+    exit 0
+fi
+
 
 # 2. 获取CPU制造商信息
 if [[ -f /tmp/psbox-cpumf ]]
 then
     declare -u mf=$(cat /tmp/psbox-cpumf)
 else
-    declare -u mf=$(dmidecode -s processor-manufacturer)
+    declare -u mf=$(dmidecode -s processor-manufacturer | uniq | head -n 1)
     echo "$mf" > /tmp/psbox-cpumf
 fi
 

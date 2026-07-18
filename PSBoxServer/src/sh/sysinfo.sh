@@ -8,7 +8,7 @@ echo "主板: 型号:`dmidecode -s baseboard-product-name` 制造商:`dmidecode 
 #BIOS
 echo "BIOS: 供应商:`dmidecode -s  bios-vendor` 版本:`dmidecode -s bios-version` 日期:`dmidecode -s bios-release-date`"
 #系统
-echo "系统: 版本:`cat /etc/issue|xargs echo -n` 内核:`uname -r|xargs echo -n` 计算机名:`uname -n|xargs echo -n`"
+echo "系统: 版本:`cat /etc/os-release | grep PRETTY_NAME= | awk -F= '{print $2}' | tr -d '"'` 内核:`uname -r|xargs echo -n`"
 #内存
 dmidecode -t memory  | sed 's/^[[:space:]]*//' | grep -E '^Manufacturer:|^Size:|^Manufacturer：|^Size：' | grep -Ev 'No Module Installed|Not Specified|Unknown' | sed 's/Size/容量/'|sed 's/Manufacturer/制造商/' |awk '{if (NR%2) printf "内存: "$0 " "; else print $0;}'
 
@@ -22,7 +22,7 @@ lsblk -Jdo NAME,SIZE,PATH,MODEL | jq -r '.[][]|"硬盘: 型号:\(.model) 路径:
 #网卡
 for i in /sys/class/net/*; do
     name=$(basename "$i")
-    echo "$name" | grep -Eq "^(lo|docker|br-)" && continue
+    echo "$name" | grep -Eq "^(lo|docker|br-|veth)" && continue
     echo "网卡: $name"
 done
 

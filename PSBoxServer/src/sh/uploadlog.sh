@@ -38,7 +38,6 @@ fi
 
 mkdir -p TestLog
 
-scrot "TestLog/$(date +%Y%m%d%H%M%S).png" || exit 1
 rm -rf TestLog.zip
 zip -q TestLog.zip TestLog/ -r || exit 1
 code=$(curl -s -o re -w "%{http_code}" -X "POST" "http://10.1.1.200:5010/api/testlog/uploadfile?KEY=652605571&SN=$SN" -H "accept: */*" -H "Content-Type: multipart/form-data" -F "File=@TestLog.zip;type=application/zip")

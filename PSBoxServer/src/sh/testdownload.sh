@@ -4,7 +4,7 @@ PassNum=0
 Pass=-1
 
 echo "测试网卡数量:$CheckNum 开始读取网卡信息..."
-netcards=$(lshw -quiet -class network -json | jq -r '.[] | "\(.logicalname)=\(.configuration.ip)"' | grep -E "^eth|^enp" | grep -Ev 'null|enp125s0f2|enp125s0f6' )
+netcards=$(ip -4 addr show | awk '/^[0-9]+:/ {iface=$2; gsub(":","",iface)} /inet / {print iface}'  | grep -Ev 'veth|lo|null|enp125s0f2|enp125s0f6' )
 FindNum=$(echo "$netcards" | wc -l)
 echo "$netcards"
 
