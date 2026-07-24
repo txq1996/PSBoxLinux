@@ -427,10 +427,10 @@ class MainForm():
         self.BtnAudioTest2.config(command=lambda: self.RunTestScript("前置音频环回测试",self.BtnAudioTest2,"sh/AudioTest.sh 前置音频环回测试"))
         self.BtnAudioTest2.place(x=160, y=115, width=140, height=60)
 
-        # 声音环回测试3
-        self.BtnAudioTest3 = tkinter.Button(self.Form, text="线性输出\n环回测试", font=DefFont, bg="whitesmoke")
-        self.BtnAudioTest3.config(command=lambda: self.RunTestScript("线性输出环回测试",self.BtnAudioTest3,"sh/AudioTest.sh 线性输出环回测试"))
-        self.BtnAudioTest3.place(x=310, y=115, width=140, height=60)
+        #写入SSN
+        self.BtnSSNWrite = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
+        self.BtnSSNWrite.config(command=lambda: self.RunTestScript("写入SSN",self.BtnSSNWrite,"sh/writessn.sh"))
+        self.BtnSSNWrite.place(x=310, y=115, width=140, height=60)
 
         # 摄像头测试
         #self.BtnCameraTest = tkinter.Button(self.Form, text="摄像头测试", font=DefFont, bg="whitesmoke")
@@ -441,11 +441,6 @@ class MainForm():
         self.BtnDiskInit = tkinter.Button(self.Form, text="硬盘分区", font=DefFont, bg="whitesmoke")
         self.BtnDiskInit.config(command=lambda: self.RunTestScript("硬盘分区",self.BtnDiskInit,"sh/initdisk.sh"))
         self.BtnDiskInit.place(x=460, y=115, width=140, height=60)
-
-        #写入SSN
-        #self.BtnSSNWrite = tkinter.Button(self.Form, text="写入SSN", font=DefFont, bg="whitesmoke")
-        #self.BtnSSNWrite.config(command=lambda: self.RunTestScript("写入SSN",self.BtnSSNWrite,"sh/writessn.sh"))
-        #self.BtnSSNWrite.place(x=460, y=115, width=140, height=60)
 
         # Smart
         self.BTN_diskinifo = tkinter.Button(self.Form, text="Smart测试", font=DefFont, bg="whitesmoke")

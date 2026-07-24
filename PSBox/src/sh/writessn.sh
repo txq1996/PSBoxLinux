@@ -1,5 +1,6 @@
 #!/bin/bash
 SN=$(cat SN)
+ARCH=$(uname -m)
 
 code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
 if [[ $code  != '200' ]] 
@@ -14,26 +15,38 @@ dmidecode -s system-serial-number | grep "$SN"
 if [[ $? -eq 0 ]]
 then
 	echo "SSN校验成功 $SN"
+	exit 0
 else
 	echo "SSN校验失败 开始写入 $SN"
-	#echo -e "1\n4\n$SN" | bin/OsTools-LA spi -s
-	modprobe i2c-dev
-	res=$(bin/dmitool -t1 -n4 --info="$SN")
-	echo "[$res]"
-	if [[ $res =~ 'success' ]]
+	case "$ARCH" in
+		x86_64)
+			echo "amd64"
+			bin/ByoDmi-amd64 -type 1 0 7 "$SN"
+			;;
+		aarch64)
+			echo "arm64"
+			bin/ByoDmi-arm64 -type 1 0 7 "$SN"
+			;;
+		loongarch64)
+			echo "loongarch64"
+			modprobe i2c-dev
+			bin/dmitool -t1 -n4 --info="$SN"
+			;;
+		*)
+        echo "unknown: $ARCH"
+		exit 1
+        ;;
+	esac
+
+	dmidecode -s system-serial-number | grep "$SN"
+	if [[ $? -eq 0 ]]
 	then
-		sleep 5
-		echo "SSN写入完成，系统即将重启"
-		awk -F. '{print $1}' /proc/uptime > TestLog/BurnInLog/$(date +%Y%m%d%H%M%S)
-		touch FlagRecordBurnInTime
-		sync
-		reboot
-		sleep 999
+		echo "SSN校验成功 $SN"
 		exit 0
 	fi
-	echo "SSN写入失败"
+
+	echo "SSN写入完成，但是校验失败，可能需要重启生效"
 	exit 1
+
 fi
 
-
-exit 0
