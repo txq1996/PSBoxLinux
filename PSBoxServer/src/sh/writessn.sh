@@ -11,12 +11,12 @@ then
 fi
 
 NeddWrite=0
-SS=$(cat re | jq .xfLuckyNumber -r)
+SS=$SN
 #SM="IFLYTEK INTELLIGENT"
 #TODO  SP="国内版HuaKun DT618C B1；海外版HuaKun AT600W (DT)"
 
 SP="HuaKun DT618C B1"
-
+npu-smi info | grep A2G4 && SP="HuaKun AT600W (DT)"
 TSS=$(dmidecode -s system-serial-number)
 TSP=$(dmidecode -s system-product-name)
 #TSM=$(dmidecode -s system-manufacturer)

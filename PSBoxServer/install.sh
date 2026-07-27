@@ -8,7 +8,7 @@ fi
 desktop="/usr/share/applications/LinuxTestTools.desktop"
 path="/opt/LinuxTestTools"
 startup="/etc/xdg/autostart/LinuxTestTools.desktop"
-passwd='Test1234'
+passwd='Hkzy@8000'
 
 echo "==== 开始安装 ===="
 

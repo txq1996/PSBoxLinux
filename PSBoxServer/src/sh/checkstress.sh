@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PID_FILES=("/run/stress.pid" "/run/memtester.pid" "/run/glxgears.pid")
+PID_FILES=("/run/stress.pid" "/run/memtester.pid" "/run/glxgears.pid" "/run/npu.pid")
 
 # 检查进程是否在运行
 check_pid() {

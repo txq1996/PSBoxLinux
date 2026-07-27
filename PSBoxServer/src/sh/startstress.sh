@@ -2,6 +2,10 @@
 killall -q stress > /dev/null 2>&1
 killall -q glxgears > /dev/null 2>&1
 killall -q fio > /dev/null 2>&1
+killall -q ascend-dmi > /dev/null 2>&1
+killall -q alan-dmi > /dev/null 2>&1
+
+
 
 #stress 
 #TEST CPU thread
@@ -9,7 +13,7 @@ CPU=$(cat /proc/cpuinfo|grep 'processor'|wc -l|xargs echo -n)
 #TEST RAM (SUM-5)GB
 RAM=$(cat /proc/meminfo | grep MemTotal | awk '{print int(($2/1024/1024)-5)}')
 #TEST CPU RAM
-stress-ng -c $CPU > TestLog/stress.log &
+stress-ng -c $CPU 2>&1> TestLog/stress.log &
 echo "$!" > /run/stress.pid
 memtester "${RAM}G"  > TestLog/memtester.log &
 echo "$!" > /run/memtester.pid
@@ -17,3 +21,16 @@ echo "$!" > /run/memtester.pid
 #TEST GPU 
 glxgears > TestLog/glxgears.log &
 echo "$!" > /run/glxgears.pid
+
+if command -v ascend-dmi >/dev/null 2>&1;
+then
+	ascend-dmi -p -q </dev/null >/dev/null 2>&1 &
+	echo "$!" > /run/npu.pid
+fi
+
+if command -v alan-dmi >/dev/null 2>&1;
+then
+	alan-dmi -p -q </dev/null >/dev/null 2>&1 &
+	echo "$!" > /run/npu.pid
+fi
+
