@@ -47,9 +47,10 @@ else
 		echo "SSN校验成功 $SN"
 		exit 0
 	fi
-
-	echo "SSN写入完成，但是校验失败，可能需要重启生效"
-	exit 1
-
+	echo "SSN写入完成，但是校验失败，可能需要重启生效，系统即将重启"
+	sleep 5
+	reboot
+	sleep 999
+	exit 
 fi
 
