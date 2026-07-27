@@ -22,6 +22,9 @@ else
 		x86_64)
 			echo "amd64"
 			bin/ByoDmi-amd64 -type 1 0 7 "$SN"
+			pushd "bin/kldmi/" > /dev/null
+			./kldmi --sn=$SN
+			popd > /dev/null
 			;;
 		aarch64)
 			echo "arm64"

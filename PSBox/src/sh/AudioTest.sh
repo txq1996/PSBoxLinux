@@ -44,7 +44,7 @@ if [ -f "TestLog/AudioTest.png" ]; then
 else
     exit 1
 fi
-python3 AudioTest.py
+python3 main.py AudioTest $1
 EXIT_STATUS=$?
 
 if [ ! -z "$1" ]; then
