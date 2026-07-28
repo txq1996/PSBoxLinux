@@ -22,13 +22,21 @@ else
 		x86_64)
 			echo "amd64"
 			bin/ByoDmi-amd64 -type 1 0 7 "$SN"
+			#KL
 			pushd "bin/kldmi/" > /dev/null
 			./kldmi --sn=$SN
 			popd > /dev/null
 			;;
 		aarch64)
 			echo "arm64"
+			#BYO 
 			bin/ByoDmi-arm64 -type 1 0 7 "$SN"
+			#D3000
+			if dmidecode -s processor-version 2>/dev/null | grep -q D3000; then
+				pushd "bin/kldmi-arm64/" > /dev/null
+				./kldmi --plat="FT-D3000" --sn=$SN
+				popd > /dev/null
+			fi
 			;;
 		loongarch64)
 			echo "loongarch64"

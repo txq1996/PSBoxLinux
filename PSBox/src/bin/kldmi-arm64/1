@@ -1,0 +1,29 @@
+#!/bin/bash
+
+read -p "输入整机SN：" a
+echo $a
+echo "烧录整机SN："
+#./kldmi --plat="FT-D3000"
+./kldmi --plat="FT-D3000" --sn="$a"
+read
+#read -p "请输入主板SN：" var_bdsn
+#./kldmi --bdsn=$var_bdsn
+echo "烧录整机设计号"
+./kldmi  --plat="FT-D3000"  --sku=LDT3M1
+echo "烧录整机型号"
+./kldmi   --plat="FT-D3000" --prodname="ZTE ACFZ317"
+#echo "烧录主板版本"
+ #./kldmi --bdver=V1.02
+#echo "烧录机箱型号"
+#./kldmi  --chaver=ForTest
+#echo "烧录整机制造商"
+#BEIJING INSTITUTE OF COMPUTER TECHNOLOGY AND APPLICATION
+#read -p "整机制造商：" v
+./kldmi  --plat="FT-D3000" --mfr=ZTE
+#echo "烧录主板制造商"
+##主板制造商
+#./kldmi  --bdmfr=ZTE
+UUID烧录
+./kldmi --uuid=auto --plat=FT-D3000
+sleep 3 &&  reboot
+

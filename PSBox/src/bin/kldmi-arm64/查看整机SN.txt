@@ -1,0 +1,9 @@
+sudo su
+ZX123123
+chmod 777 *
+./1
+
+重启后查看
+dmidecode -t 1
+dmidecode -t 2
+dmidecode -t 3
