@@ -5,6 +5,8 @@ killall -q fio > /dev/null 2>&1
 killall -q ascend-dmi > /dev/null 2>&1
 killall -q alan-dmi > /dev/null 2>&1
 
+source /usr/local/npu/toolbox/set_env.sh
+source /usr/local/npu/ascend-toolkit/set_env.sh
 
 
 #stress 

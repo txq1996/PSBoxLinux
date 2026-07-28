@@ -2,7 +2,7 @@
 Pass=0
 
 
-if systemctl is-active --quiet autofanctrl.service; then
+if systemctl is-active --quiet autofanctrl*; then
     echo "autofanctrl 服务正在运行"
 else
     echo "autofanctrl 未在运行"
