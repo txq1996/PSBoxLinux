@@ -7,7 +7,8 @@ killall -q alan-dmi > /dev/null 2>&1
 
 source /usr/local/npu/toolbox/set_env.sh
 source /usr/local/npu/ascend-toolkit/set_env.sh
-
+source /usr/local/Ascend/ascend-toolkit/set_env.sh 
+source /usr/local/Ascend/toolbox/set_env.sh
 
 #stress 
 #TEST CPU thread

@@ -606,12 +606,12 @@ class MainForm():
     # 稳定性测试
     def StressTest(self):
         if (self.BTN_Stress.cget("text") == "稳定性测试"):
-            os.system("sh sh/startstress.sh")
+            os.system("bash sh/startstress.sh")
             self.BTN_Stress.config(text="稳定性测试\n运行中...")
             self.Log_Auto("开始稳定性测试")
             self.BTN_Stress.config(bg="green", fg='white',state=tkinter.NORMAL)
         else:
-            os.system("sh sh/stopstress.sh")
+            os.system("bash sh/stopstress.sh")
             self.BTN_Stress.config(text="稳定性测试")
             self.Log_Error("停止稳定性测试")
             self.BTN_Stress.config(bg="red", fg='white')
