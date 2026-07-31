@@ -3,10 +3,8 @@ total=5
 count=0
 
 while :; do
-
-	SECONDS_LEFT=10
-	echo "$SECONDS_LEFT秒后开始[$((count + 1))/$total]次S3测试"
-	sleep $SECONDS_LEFT
+	echo "5秒后开始[$((count + 1))/$total]次S3测试"
+	sleep 5
 
 	res=$(bin/HuaweiECtool/HuaweiECtool /coldboot /enter)
 	echo "进入cold boot 模式[$res]"
@@ -40,18 +38,22 @@ while :; do
 	fi
 
 	sleep 3
-
+	echo "开始S3"
 	systemctl suspend
-
+	echo "等待25秒..."
+	sleep 25
 	count=$((count + 1))
+	echo "第$count次S3测试完成"
 	if ((count >= total)); then
 		break
 	fi
+
+
 done
 
 
 res=$(bin/HuaweiECtool/HuaweiECtool /coldboot /exit)
-echo "退出cold boot 模式[$res]"
+echo "测试结束,退出cold boot 模式[$res]"
 if [[ $res != 'pass' ]] 
 then
 	exit 1

@@ -78,9 +78,8 @@ count=0
 
 while :; do
 	# 倒计时总秒数
-	SECONDS_LEFT=10
-	echo "$SECONDS_LEFT秒后开始[$((count + 1))/$total]次S4测试"
-	sleep $SECONDS_LEFT
+	echo "5秒后开始[$((count + 1))/$total]次S4测试"
+	sleep 5
 
 	res=$(bin/HuaweiECtool/HuaweiECtool /coldboot /enter)
 	echo "进入cold boot 模式[$res]"
@@ -114,23 +113,27 @@ while :; do
 	fi
 
 	sleep 3
-
+	echo "开始S4"
 	systemctl hibernate
 	if [[ $? != '0' ]] 
 	then
 		echo "休眠失败，测试终止。"
 		exit 1
 	fi
+	echo "等待55秒..."
+	sleep 55
 	count=$((count + 1))
+	echo "第$count次S4测试完成"
 	if ((count >= total)); then
 		break
 	fi
+
 
 done
 
 
 res=$(bin/HuaweiECtool/HuaweiECtool /coldboot /exit)
-echo "退出cold boot 模式[$res]"
+echo "测试结束,退出cold boot 模式[$res]"
 if [[ $res != 'pass' ]] 
 then
 	exit 1
