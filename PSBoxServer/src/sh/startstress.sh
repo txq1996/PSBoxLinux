@@ -27,13 +27,13 @@ echo "$!" > /run/glxgears.pid
 
 if command -v ascend-dmi >/dev/null 2>&1;
 then
-	ascend-dmi -p -q </dev/null >/dev/null 2>&1 &
+	ascend-dmi -p --dur 604800 -q </dev/null >/dev/null 2>&1 &
 	echo "$!" > /run/npu.pid
 fi
 
 if command -v alan-dmi >/dev/null 2>&1;
 then
-	alan-dmi -p -q </dev/null >/dev/null 2>&1 &
+	alan-dmi -p --dur 604800 -q </dev/null >/dev/null 2>&1 &
 	echo "$!" > /run/npu.pid
 fi
 
