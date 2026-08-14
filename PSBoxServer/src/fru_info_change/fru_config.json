@@ -1,0 +1,68 @@
+{
+    "ipmi": {
+        "host": "fe80::9e7d:a3ff:fe28:6ffa%veth",
+        "username": "Administrator",
+        "password": "Aaeon@1234",
+        "use_lanplus": false,
+        "cipher": 17
+    },
+    "frus": {
+        "BMCCard": {
+            "name": "BMCCard",
+            "fru_id": 80
+        },
+        "CpuBoard1": {
+            "name": "CpuBoard1",
+            "fru_id": 2
+        }
+    },
+    "areas": {
+        "1": {
+            "name": "FRU_AREA_CHASSISINFO",
+            "value": 1,
+            "fields": {
+                "0": "FRU_CHASSIS_TYPE",
+                "1": "FRU_CHASSIS_PART_NUMBER",
+                "2": "FRU_CHASSIS_SERIAL_NUMBER",
+                "3": "FRU_CHASSIS_EXTRA"
+            }
+        },
+        "2": {
+            "name": "FRU_AREA_BOARDINFO",
+            "value": 2,
+            "fields": {
+                "0": "FRU_BOARD_MFGDATE",
+                "1": "FRU_BOARD_MANUFACTURER",
+                "2": "FRU_BOARD_PRODUCTNAME",
+                "3": "FRU_BOARD_SERIALNUMBER",
+                "4": "FRU_BOARD_PARTNUMBER",
+                "5": "FRU_BOARD_FRUFILEID",
+                "6": "FRU_BOARD_EXTRA"
+            }
+        },
+        "3": {
+            "name": "FRU_AREA_PRODUCTINFO",
+            "value": 3,
+            "fields": {
+                "0": "FRU_PRODUCT_MANUFACTURER",
+                "1": "FRU_PRODUCT_NAME",
+                "2": "FRU_PRODUCT_PARTNUMBER",
+                "3": "FRU_PRODUCT_VERSION",
+                "4": "FRU_PRODUCT_SERIALNUMBER",
+                "5": "FRU_PRODUCT_SASSETTAG",
+                "6": "FRU_PRODUCT_FRUFILEID",
+                "7": "FRU_PRODUCT_EXTRA"
+            }
+        },
+        "6": {
+            "name": "FRU_AREA_SYSTEMINFO",
+            "value": 6,
+            "fields": {
+                "0": "FRU_SYSTEM_MANUFACTURE",
+                "1": "FRU_SYSTEM_PRODUCTNAME",
+                "2": "FRU_SYSTEM_VERSION",
+                "3": "FRU_SYSTEM_SERIALNUMBER"
+            }
+        }
+    }
+}

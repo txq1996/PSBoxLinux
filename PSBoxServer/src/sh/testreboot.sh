@@ -1,5 +1,5 @@
 #!/bin/bash
-total=10
+total=3
 
 
 

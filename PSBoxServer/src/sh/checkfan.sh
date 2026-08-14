@@ -1,6 +1,7 @@
 #!/bin/bash
 Pass=0
 
+ManFanCtrl -a
 
 if systemctl is-active --quiet autofanctrl*; then
     echo "autofanctrl 服务正在运行"

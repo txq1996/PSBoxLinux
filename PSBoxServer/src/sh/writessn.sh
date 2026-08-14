@@ -1,5 +1,6 @@
 #!/bin/bash
 SN=$(cat SN)
+path=$(pwd)
 
 rm -rf re
 code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
@@ -12,61 +13,134 @@ fi
 
 NeddWrite=0
 SS=$SN
-#SM="IFLYTEK INTELLIGENT"
+
 #TODO  SP="国内版HuaKun DT618C B1；海外版HuaKun AT600W (DT)"
 
 SP="HuaKun DT618C B1"
 npu-smi info | grep A2G4 && SP="HuaKun AT600W (DT)"
-TSS=$(dmidecode -s system-serial-number)
-TSP=$(dmidecode -s system-product-name)
-#TSM=$(dmidecode -s system-manufacturer)
 
-echo "system-serial-number: $TSS"
-echo "system-product-name : $TSP"
-#echo "system-manufacturer : $TSM"
+#进入DMI文件目录，开始写入DMI信息
+cd fru_info_change
 
-if [[ "$TSS" != "$SS" ]] 
-then
-	NeddWrite=1
-fi
-#if [[ "$TSM" != "$SM" ]] 
-#then
-#	NeddWrite=1
-#fi
-if [[ "$TSP" != "$SP" ]] 
-then
-	NeddWrite=1
-fi
+expect <<EOF
+set timeout 30
 
+spawn ./fru_tool
 
-if [[ $NeddWrite -eq 0 ]];then
-	echo "校验成功"
-else
-	echo "校验失败，开始写入"
-	echo "开始写入SS:$SS"
-	ipmitool raw 0x30 0x90 0x05 0x02 0x03 0x04 0x00 0x0a
-	ipmitool raw 0x30 0x90 0x04 0x02 0x03 0x04 0x00 $(printf "0x%02x\n" "${#SS}") $(echo -n "$SS" | od -A n -t x1 -v | sed -e 's/^ *//' -e '/^$/d' -e 's/ / 0x/g' -e 's/^/0x/')
-	ipmitool raw 0x30 0x90 0x06 0x02 0xAA
-	
-	#echo "开始写入SM:$SM"
-	#ipmitool raw 0x30 0x90 0x05 0x02 0x03 0x00 0x00 0x0a
-	#ipmitool raw 0x30 0x90 0x04 0x02 0x03 0x00 0x00 $(printf "0x%02x\n" "${#SM}") $(echo -n "$SM" | od -A n -t x1 -v | sed -e 's/^ *//' -e '/^$/d' -e 's/ / 0x/g' -e 's/^/0x/')
-	#ipmitool raw 0x30 0x90 0x06 0x02 0xAA
+expect "Please select (1-3)"
+send "2\r"
 
-	echo "开始写入SP:$SP"
-	ipmitool raw 0x30 0x90 0x05 0x02 0x03 0x01 0x00 0x0a
-	ipmitool raw 0x30 0x90 0x04 0x02 0x03 0x01 0x00 $(printf "0x%02x\n" "${#SP}") $(echo -n "$SP" | od -A n -t x1 -v | sed -e 's/^ *//' -e '/^$/d' -e 's/ / 0x/g' -e 's/^/0x/')
-	ipmitool raw 0x30 0x90 0x06 0x02 0xAA
+expect "Please select (1-5)"
+send "3\r"
 
-	echo "写入完成，系统即将重启"
-	awk -F. '{print $1}' /proc/uptime > TestLog/BurnInLog/$(date +%Y%m%d%H%M%S)
-	touch FlagRecordBurnInTime
-	sync
-	sleep 5
-	reboot
-	exit 1
-fi
+expect "Please select field number"
+send "5\r"
+
+expect "Enter new value (max 255 chars):"
+send "HUAKUN\r"
+
+expect "Press Enter to continue..."
+send "\r"
+
+expect "Please select (1-5):"
+send "5\r"
+
+expect "Please select (1-3)"
+send "3\r"
+
+expect eof
+EOF
 
 
+expect <<EOF
+set timeout 30
 
-exit 0
+spawn ./fru_tool
+
+expect "Please select (1-3)"
+send "2\r"
+
+expect "Please select (1-5)"
+send "3\r"
+
+expect "Please select field number"
+send "1\r"
+
+expect "Enter new value (max 255 chars):"
+send "$SP\r"
+
+expect "Press Enter to continue..."
+send "\r"
+
+expect "Please select (1-5):"
+send "5\r"
+
+expect "Please select (1-3)"
+send "3\r"
+
+expect eof
+EOF
+
+
+expect <<EOF
+set timeout 30
+
+spawn ./fru_tool
+
+expect "Please select (1-3)"
+send "2\r"
+
+expect "Please select (1-5)"
+send "3\r"
+
+expect "Please select field number"
+send "3\r"
+
+expect "Enter new value (max 255 chars):"
+send "1.0\r"
+
+expect "Press Enter to continue..."
+send "\r"
+
+expect "Please select (1-5):"
+send "5\r"
+
+expect "Please select (1-3)"
+send "3\r"
+
+expect eof
+EOF
+
+
+expect <<EOF
+set timeout 30
+
+spawn ./fru_tool
+
+expect "Please select (1-3)"
+send "2\r"
+
+expect "Please select (1-5)"
+send "3\r"
+
+expect "Please select field number"
+send "4\r"
+
+expect "Enter new value (max 255 chars):"
+send "$SN\r"
+
+expect "Press Enter to continue..."
+send "\r"
+
+expect "Please select (1-5):"
+send "5\r"
+
+expect "Please select (1-3)"
+send "3\r"
+
+expect eof
+EOF
+
+
+#返回测试软件目录
+cd $path
