@@ -11,13 +11,30 @@ then
 	exit 1
 fi
 
-NeddWrite=0
-SS=$SN
 
-#TODO  SP="国内版HuaKun DT618C B1；海外版HuaKun AT600W (DT)"
+echo "开始读取MTM信息 "
 
-SP="HuaKun DT618C B1"
-npu-smi info | grep A2G4 && SP="HuaKun AT600W (DT)"
+mtm=$(cat SNINFO | jq -r .mtm || exit 1)
+echo "MTM:$mtm"
+
+code=$(curl -s -o MTMINFO -w "%{http_code}" -X 'GET' "http://10.1.1.200:5010/api/mes/mtm?PN=$mtm" -H 'accept: */*')
+MTMINFO=$(cat MTMINFO)
+if [[ $code  != '200' ]] 
+then
+	echo "MTM信息读取错误"
+	echo $MTMINFO
+	rm -rf MTMINFO
+	exit 1
+fi
+
+MTMINFO=$(cat MTMINFO)
+echo "MTM信息读取成功，开始读取productModel"
+
+#读取
+SP=$(cat MTMINFO | jq .productModel -r)
+
+
+
 
 #进入DMI文件目录，开始写入DMI信息
 cd fru_info_change
