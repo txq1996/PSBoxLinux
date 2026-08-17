@@ -411,10 +411,12 @@ class MainForm():
         self.CheckSuccess[self.Btn_CPUTemp.cget('text')]=self.Btn_CPUTemp
 
 
-        # DVD测试
-        #self.BTN_DvdTest = tkinter.Button(self.Form, text="风扇服务检查", font=DefFont, bg="whitesmoke")
-        #self.BTN_DvdTest.config(command=lambda: self.RunTestScript("风扇服务检查",self.BTN_DvdTest,"sh/checkfan.sh"))
-        #self.BTN_DvdTest.place(x=910, y=50, width=140, height=60)
+        # 风扇服务检查
+        self.BTN_DvdTest = tkinter.Button(self.Form, text="风扇服务检查", font=DefFont, bg="whitesmoke")
+        self.BTN_DvdTest.config(command=lambda: self.RunTestScript("风扇服务检查",self.BTN_DvdTest,"sh/checkfan.sh"))
+        self.BTN_DvdTest.place(x=910, y=50, width=140, height=60)
+        self.CheckSuccess[self.BTN_DvdTest.cget('text')]=self.BTN_DvdTest
+
         
         # 上传测试日志
         self.BTN_UploadTestLog = tkinter.Button(self.Form, text="上传测试日志", font=DefFont, bg="whitesmoke")
