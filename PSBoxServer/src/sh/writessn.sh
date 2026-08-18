@@ -11,6 +11,7 @@ then
 	exit 1
 fi
 
+HKSN=$(cat re | jq .uwipData -r | jq .hkLuckyNumber -r)
 
 echo "开始读取MTM信息 "
 
@@ -144,7 +145,7 @@ expect "Please select field number"
 send "4\r"
 
 expect "Enter new value (max 255 chars):"
-send "$SN\r"
+send "$HKSN\r"
 
 expect "Press Enter to continue..."
 send "\r"

@@ -484,10 +484,12 @@ class MainForm():
             self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
             
 
-        # DVD-RW测试
-        #self.BTN_DVRRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefFont, bg="whitesmoke")
-        #self.BTN_DVRRW.config(command=lambda: self.RunTestScript("DVD-RW测试",self.BTN_DVRRW,"sh/dvdrwtest.sh"))
-        #self.BTN_DVRRW.place(x=10, y=180, width=140, height=60)
+        # BMC升级
+        self.BTN_UPDATEBMC = tkinter.Button(self.Form, text="BMC升级", font=DefFont, bg="whitesmoke")
+        self.BTN_UPDATEBMC.config(command=lambda: self.RunTestScript("BMC升级",self.BTN_UPDATEBMC,"sh/upgradebmc.sh"))
+        self.BTN_UPDATEBMC.place(x=10, y=180, width=140, height=60)
+        self.CheckSuccess[self.BTN_UPDATEBMC.cget('text')]=self.BTN_UPDATEBMC
+
 
         self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试1", font=DefFont, bg="whitesmoke")
         self.BTN_Iperf3Test.config(command=lambda: self.RunTestScript("网卡数据传输检测1",self.BTN_Iperf3Test,"sh/testdownload.sh"))

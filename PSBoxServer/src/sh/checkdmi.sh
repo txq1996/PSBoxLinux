@@ -11,6 +11,9 @@ then
 	echo "MES SN验证失败"
 fi
 
+HKSN=$(cat re | jq .uwipData -r | jq .hkLuckyNumber -r)
+
+
 echo "开始读取MTM信息 "
 
 mtm=$(cat SNINFO | jq -r .mtm || exit 1)
@@ -29,7 +32,7 @@ fi
 PRODUCT_NAME=$(cat MTMINFO | jq .productModel -r)
 
 echo "Product Name:$PRODUCT_NAME"
-echo "MES SN:$SN"
+echo "HKSN:$HKSN"
 
 # dmidecode system
 echo "开始校验 dmidecode -t system"
@@ -57,7 +60,7 @@ then
 	exit 1
 fi
 
-echo "$SYSTEM_INFO" | grep -q "Serial Number:.*$SN"
+echo "$SYSTEM_INFO" | grep -q "Serial Number:.*$HKSN"
 if [[ $? != 0 ]]
 then
 	echo "system Serial Number校验失败"
@@ -100,7 +103,7 @@ then
 	exit 1
 fi
 
-echo "$BASEBOARD_INFO" | grep -q "Serial Number:.*$SN"
+echo "$BASEBOARD_INFO" | grep -q "Serial Number:.*$HKSN"
 if [[ $? != 0 ]]
 then
 	echo "baseboard Serial Number校验失败"
@@ -136,7 +139,7 @@ then
 	exit 1
 fi
 
-echo "$LSHW_INFO" | grep -q "serial:.*$SN"
+echo "$LSHW_INFO" | grep -q "serial:.*$HKSN"
 if [[ $? != 0 ]]
 then
 	echo "lshw serial校验失败"
@@ -150,7 +153,7 @@ echo "DMI信息全部校验通过"
 echo "Manufacturer: HUAKUN"
 echo "Product Name: $PRODUCT_NAME"
 echo "Version: 1.0"
-echo "Serial Number: $SN"
+echo "Serial Number: $HKSN"
 echo "SKU Number: LiqCool"
 echo "========================================"
 
