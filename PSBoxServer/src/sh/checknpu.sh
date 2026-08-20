@@ -1,6 +1,59 @@
 #!/bin/bash
 Pass=0
 
+
+SN=$(cat SN)
+path=$(pwd)
+
+rm -rf re
+code=$(curl -s -o re -w "%{http_code}" -X "GET" "http://10.1.1.200:5010/api/mes/sn?SN=$SN" -H "accept: */*")
+if [[ $code  != '200' ]] 
+then
+        cat re
+        echo "MES SN验证失败"
+        exit 1
+fi
+
+echo "MES SN验证成功"
+mtm=$(cat re | jq -r .mtm || exit 1)
+echo "MTM:$mtm"
+
+code=$(curl -s -o MTMINFO -w "%{http_code}" -X 'GET' "http://10.1.1.200:5010/api/mes/mtm?PN=$mtm" -H 'accept: */*')
+MTMINFO=$(cat MTMINFO)
+if [[ $code  != '200' ]] 
+then
+        echo "MTM信息读取错误"
+        echo $MTMINFO
+        rm -rf MTMINFO
+        exit 1
+fi
+
+MTMINFO=$(cat MTMINFO)
+echo "MTM信息读取成功，开始读取productModel"
+
+#读取
+SP=$(cat MTMINFO | jq .productModel -r)
+
+
+echo "productModel:$SP"
+MODEL="1234567890"
+
+if [[ $SP =~ 'HuaKun DT618C B1' ]]
+then
+    MODEL="910B4"
+elif [[ $SP =~ 'HuaKun AT600W (DT)' ]]
+then
+    MODEL="A2G4"
+else
+    echo "$SP 不在支持列表中"
+    exit 1
+fi
+
+
+
+
+echo "CEHCK NPU NAME:$MODEL"
+
 npu-smi info >/tmp/npuresult
 
 cat /tmp/npuresult
@@ -11,9 +64,9 @@ if [ $? -ne 0 ]; then
 fi
 
 
-num=$(cat /tmp/npuresult | grep -E "910B4|A2G4" | wc -l)
+num=$(cat /tmp/npuresult | grep -E $MODEL | wc -l)
 if [ $num -ne 2 ]; then
-	echo "数量校验失败"
+	echo "数量校验失败,检查NPU数量，驱动是否安装正确，正确NPUNAME:$MODEL"
 	exit 1
 fi
 
