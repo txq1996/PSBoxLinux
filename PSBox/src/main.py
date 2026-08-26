@@ -486,10 +486,10 @@ class MainForm():
         self.BTN_SenialTest.config(command=lambda: self.RunTestScript("串口测试",self.BTN_SenialTest,"sh/testserial.sh"))
         self.BTN_SenialTest.place(x=460, y=180, width=140, height=60)
 
-        # 网卡数据传输测试2
-        self.BTN_Iperf3Test2 = tkinter.Button(self.Form, text="网卡数据传输测试2", font=DefFont, bg="whitesmoke")
-        self.BTN_Iperf3Test2.config(command=lambda: self.RunTestScript("网卡数据传输检测2",self.BTN_Iperf3Test2,"sh/testdownload.sh"))
-        self.BTN_Iperf3Test2.place(x=610, y=180, width=140, height=60)
+        # PGM9000写入DMI
+        self.BTN_M900_DMI = tkinter.Button(self.Form, text="PGM900写入DMI", font=DefFont, bg="whitesmoke")
+        self.BTN_M900_DMI.config(command=lambda: self.RunTestScript("PGM900写入DMI",self.BTN_M900_DMI,"sh/M900DMI.sh"))
+        self.BTN_M900_DMI.place(x=610, y=180, width=140, height=60)
 
         # 配置核对2
         self.BTN_CHECKINFO2 = tkinter.Button(self.Form, text="配置核对2", font=DefFont, bg="whitesmoke")

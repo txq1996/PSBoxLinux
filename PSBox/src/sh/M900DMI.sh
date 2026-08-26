@@ -13,14 +13,47 @@ fi
 
 #判断是否已经写入SN，已经写入则不在写入
 SSN=$(dmidecode -s system-serial-number | xargs)
-if [[ $SSN == $SN ]] 
+if [[ $SSN == $SN ]]
 then
-	echo "DMI信息校验成功"
-	touch pass/$(basename "$0").pass
+	echo "SN信息校验成功"
+
+	#判断BIOS是否为9.30测试版
+	BIOSVER=$(dmidecode -s bios-version | xargs)
+	echo "当前BIOS版本:$BIOSVER"
+	if [[ $BIOSVER != *"9.30"* ]]
+	then
+		echo "BIOS为正式版，无需升级"
+		exit 0
+	fi
+
+	echo "BIOS为9.30测试版，开始升级1.51正式版BIOS"
+	cd bin/PGM900
+	bash ./PWHPC10051.sh silent
+	if [ ! -f "/boot/efi/UEFI_EC.bin" ]; then
+		echo "BIOS升级文件写入失败"
+		cd $path
+		exit 1
+	fi
+	echo "BIOS升级文件写入完成，10s后系统即将重启"
+	cd $path
+	sync
+	sleep 10
+	reboot
+	sleep 10
 	exit 0
 fi
 
-echo "DMI信息校验失败，开始写入DMI信息"
+echo "SN信息校验失败，先升级BIOS再写入DMI信息"
+
+cd bin/PGM900
+bash ./PanguW930.sh silent
+if [ ! -f "/boot/efi/UEFI_EC.bin" ]; then
+	echo "BIOS升级文件写入失败"
+	cd $path
+	exit 1
+fi
+cd $path
+echo "BIOS升级准备完成，开始写入DMI信息"
 
 
 echo "开始读取MTM信息 "
@@ -47,7 +80,7 @@ productModel=$(cat MTMINFO | jq .productModel -r | tr -d '[一-龥]')
 echo "productModel: $productModel ，开始写入DMI"
 
 #进入DMI文件目录，开始写入DMI信息
-cd bin/DMI
+cd bin/PGM900
 cat > "DMI.ini" << EOF
 Type1_ProductName=$productModel
 Type1_Manufacturer=IPASON
