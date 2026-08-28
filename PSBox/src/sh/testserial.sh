@@ -2,8 +2,22 @@
 CHECKNUM=AUTO
 CHECKNUM=1 #校验一个，删除此行自动校验所有接口
 PASS=0
-DEVICES=$(dmesg | grep ttyS | awk '{print "/dev/"$4}')
-TOTAL=$(dmesg | grep ttyS | awk '{print "/dev/"$4}' | wc -l)
+
+DEVICES=""
+TOTAL=0
+
+for tty in /sys/class/tty/tty*; do
+    if [ -e "$tty/device" ]; then
+        dev="/dev/$(basename "$tty")"
+
+        if [ -e "$dev" ]; then
+            DEVICES="$DEVICES $dev"
+            TOTAL=$((TOTAL + 1))
+        fi
+    fi
+done
+
+DEVICES="${DEVICES# }"
 
 if ((CHECKNUM=="AUTO")); then
 	CHECKNUM=$TOTAL
@@ -33,7 +47,8 @@ for tty in $DEVICES; do
         PASS=$(($PASS + 1))   
     else
         echo "$tty:测试失败"   
-    fi
+    
+
 done
 echo "通过$PASS/总数$TOTAL"
 if(($PASS >= $CHECKNUM));then
