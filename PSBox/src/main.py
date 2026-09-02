@@ -380,6 +380,10 @@ class MainForm():
         self.BTN_XXDU = tkinter.Button(self.Form, text="信息读取", font=DefFont, bg="whitesmoke", command=self.GetInfo)
         self.BTN_XXDU.place(x=600, y=6, width=140, height=33)
 
+        # 老化4H自动关机
+        self.BTN_Aging = tkinter.Button(self.Form, text="老化4H自动关机", font=DefFont, bg="whitesmoke", command=self.AgingTest)
+        self.BTN_Aging.place(x=1060, y=6, width=140, height=33)
+
         # 配置核对
         self.BTN_pzhd = tkinter.Button(self.Form, text="配置核对", font=DefFont, bg="whitesmoke", command=lambda: self.RunTestScript("配置核对",self.BTN_pzhd,"sh/checkinfo.sh"))
         self.BTN_pzhd.place(x=10, y=50, width=140, height=60)
@@ -517,6 +521,20 @@ class MainForm():
             self.LoadTestState() 
         except:
             self.Log_Error("加载测试状态失败")
+
+        # 显示上次老化测试结果，失败时弹窗阻塞，点击确定后继续
+        if (os.path.exists("AgingResult")):
+            AgingResult = open("AgingResult", 'r').read().strip()
+            if (AgingResult.startswith("PASS")):
+                self.Log_Auto("上次老化测试结果:" + AgingResult)
+            else:
+                self.Log_Error("上次老化测试结果:" + AgingResult)
+                if (AgingResult.startswith("RUNNING")):
+                    AgingResult = "上次老化测试异常中断(运行中断电或被强制终止)\n" + AgingResult
+                try:
+                    subprocess.call(["zenity", "--error", "--title", "老化测试失败", "--width", "420", "--height", "160", "--text", AgingResult])
+                except:
+                    tkinter.messagebox.showwarning("老化测试失败", AgingResult)
 
         self.BTN_Net.invoke()
         self.BTN_diskinifo.invoke()
@@ -740,6 +758,24 @@ class MainForm():
                 self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
                 return
         self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
+
+    # 老化4H自动关机
+    def AgingTest(self):
+        # 检查上传测试记录条件是否满足(与上传测试日志按钮相同)
+        for btn in self.CheckSuccess:
+            if(self.CheckSuccess[btn].cget('bg') != 'green'):
+                self.Log_Error("存在未通过测试项，无法开始老化测试:"+btn)
+                return
+        if (self.AgingProcess and self.AgingProcess.poll() is None):
+            self.Log_Error("老化测试正在运行中")
+            return
+        open('Tester', 'w').write(self.TXT_User.get().strip())
+        open('SN', 'w').write(self.TXT_SN.get().strip())
+        # 保存需检查通过状态的测试项按钮名，供脚本4小时上传前检查
+        open("AgingCheckList", 'w').write(",".join(b.winfo_name() for b in self.CheckSuccess.values()))
+        self.Log_Auto("开始老化4H自动关机测试")
+        self.RunTestScript("老化4H自动关机",self.BTN_Aging,"sh/aging4h.sh")
+
 
     # 获取信息
     def GetInfo(self):
