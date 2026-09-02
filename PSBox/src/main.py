@@ -380,6 +380,7 @@ class MainForm():
         self.BTN_XXDU = tkinter.Button(self.Form, text="信息读取", font=DefFont, bg="whitesmoke", command=self.GetInfo)
         self.BTN_XXDU.place(x=600, y=6, width=140, height=33)
 
+        self.AgingProcess =None
         # 老化4H自动关机
         self.BTN_Aging = tkinter.Button(self.Form, text="老化4H自动关机", font=DefFont, bg="whitesmoke", command=self.AgingTest)
         self.BTN_Aging.place(x=1060, y=6, width=140, height=33)
@@ -522,20 +523,6 @@ class MainForm():
         except:
             self.Log_Error("加载测试状态失败")
 
-        # 显示上次老化测试结果，失败时弹窗阻塞，点击确定后继续
-        if (os.path.exists("AgingResult")):
-            AgingResult = open("AgingResult", 'r').read().strip()
-            if (AgingResult.startswith("PASS")):
-                self.Log_Auto("上次老化测试结果:" + AgingResult)
-            else:
-                self.Log_Error("上次老化测试结果:" + AgingResult)
-                if (AgingResult.startswith("RUNNING")):
-                    AgingResult = "上次老化测试异常中断(运行中断电或被强制终止)\n" + AgingResult
-                try:
-                    subprocess.call(["zenity", "--error", "--title", "老化测试失败", "--width", "420", "--height", "160", "--text", AgingResult])
-                except:
-                    tkinter.messagebox.showwarning("老化测试失败", AgingResult)
-
         self.BTN_Net.invoke()
         self.BTN_diskinifo.invoke()
         self.BTN_OSActive.invoke()
@@ -545,6 +532,19 @@ class MainForm():
             self.BTN_pzhd.invoke()
             self.BTN_CHECKINFO2.invoke()
         self.TXT_User.focus_set()
+        
+
+        # 显示上次老化测试结果，失败时弹窗，但不阻塞主线程
+        if os.path.exists("AgingResult"):
+            AgingResult = open("AgingResult", 'r').read().strip()
+            if AgingResult.startswith("PASS"):
+                self.Log_Auto("上次老化测试结果:" + AgingResult)
+            else:
+                self.Log_Error("上次老化测试结果:" + AgingResult)
+                if AgingResult.startswith("RUNNING"):
+                    AgingResult = "上次老化测试异常中断(运行中断电或被强制终止)\n" + AgingResult
+                    self.Log_Error("上次老化测试结果:" + AgingResult)   
+
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")
         exit(0)
