@@ -86,7 +86,23 @@ num=$(echo -e $result | grep -o '7.8.0.6.201'  | wc -l)
 if [ $num -eq 2 ]; then
 	echo "固件校验成功"
 else
-	echo "固件校验失败"
+	echo "固件校验失败,开始升级固件"
+    sleep "2"
+
+    if [[ $MODEL =~ '910B4' ]]
+    then
+        bin/Ascend-hdk-910b-npu-firmware_7.8.0.6.201.run --upgrade
+    elif [[ $MODEL =~ 'A2G4' ]]
+    then
+        bin/HKZY-A2G-npu-HK-firmware_7.8.0.6.201.run  --upgrade
+    else
+        echo "$MODEL 不在支持列表中"
+        exit 1
+    fi
+
+	echo "固件升级完成，请检查升级结果，并重新测试"
+    sleep "2"
+
 	exit -1
 fi
 

@@ -52,7 +52,7 @@ expect "Please select (1-5)"
 send "3\r"
 
 expect "Please select field number"
-send "5\r"
+send "0\r"
 
 expect "Enter new value (max 255 chars):"
 send "HUAKUN\r"
@@ -159,6 +159,8 @@ send "3\r"
 expect eof
 EOF
 
+
+ipmitool raw 0x30 0x92 0xDB 0x07 0x00 0x5B 0x00 0x02 0x07 0x4C 0x69 0x71 0x43 0x6F 0x6F 0x6C
 
 #返回测试软件目录
 cd $path
