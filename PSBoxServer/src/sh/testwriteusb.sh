@@ -7,7 +7,7 @@ TMPTestFile="/tmp/tmptestfile.testfile"
 start_time=$(date +%s)
 found=0
 while true; do
-    rwpath=$(find /media -maxdepth 3 -type d 2>/dev/null | grep '255B2D30F15B8883E6CC2974A6C9CDAA')
+    rwpath=$(find /media /run/media -maxdepth 3 -type d 2>/dev/null | grep '255B2D30F15B8883E6CC2974A6C9CDAA')
 
     if [ $? -eq 0 ]; then
         found=1
@@ -61,7 +61,7 @@ fi
 start_time=$(date +%s)
 found=0
 while true; do
-    rwpath=$(find /media -maxdepth 3 -type d 2>/dev/null | grep '255B2D30F15B8883E6CC2974A6C9CDAA')
+    rwpath=$(find /media /run/media -maxdepth 3 -type d 2>/dev/null | grep '255B2D30F15B8883E6CC2974A6C9CDAA')
 
     if [ $? -eq 0 ]; then
         found=1
