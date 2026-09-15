@@ -757,6 +757,10 @@ class MainForm():
             if(self.CheckSuccess[btn].cget('bg') != 'green'):
                 self.Log_Error("存在未通过测试项，无法上传测试日志:"+btn)
                 return
+        code =self.RunTestScriptExt("上传前检查",self.BTN_UploadTestLog,"sh/uploadlogcheck.sh");
+        if (code != 0):
+            self.Log_Error("上传前检查失败，无法开始老化测试")
+            return
         self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
 
     # 老化4H自动关机
@@ -769,10 +773,12 @@ class MainForm():
         if (self.AgingProcess and self.AgingProcess.poll() is None):
             self.Log_Error("老化测试正在运行中")
             return
+        code =self.RunTestScriptExt("上传前检查",self.BTN_Aging,"sh/uploadlogcheck.sh");
+        if (code != 0):
+            self.Log_Error("上传前检查失败，无法开始老化测试")
+            return
         open('Tester', 'w').write(self.TXT_User.get().strip())
         open('SN', 'w').write(self.TXT_SN.get().strip())
-        # 保存需检查通过状态的测试项按钮名，供脚本4小时上传前检查
-        open("AgingCheckList", 'w').write(",".join(b.winfo_name() for b in self.CheckSuccess.values()))
         self.Log_Auto("开始老化4H自动关机测试")
         self.RunTestScript("老化4H自动关机",self.BTN_Aging,"sh/aging4h.sh")
 
@@ -796,5 +802,5 @@ class MainForm():
     def AutoRunTestScriptWithFlag(self,TestName,TestButton, TestScript):
         if os.path.exists(TestScript+'.autorun'):
             self.RunTestScriptExt(TestName,TestButton,TestScript)    
-            
+
 MainForm()

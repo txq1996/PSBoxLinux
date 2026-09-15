@@ -9,11 +9,7 @@
 TOTAL_SEC=14400
 WARN_TEMP=90
 HIGH_SEC=180
-# 需检查通过状态的测试项按钮名，由主程序老化按钮启动时写入AgingCheckList
-CHECK_LIST="BTN_CheckBiosVer,BTN_CHECKINFO2"
-if [[ -f AgingCheckList ]]; then
-    CHECK_LIST=$(cat AgingCheckList)
-fi
+
 RESULT_FILE=AgingResult
 
 do_poweroff() {
@@ -108,41 +104,7 @@ while :; do
     sleep 1
 done
 
-echo "老化测试时间到达，检查测试项通过状态"
 
-# 检查测试项通过状态(与上传测试日志按钮检查相同，读取主程序每秒保存的TestState.json)
-check_testitems() {
-    if [[ ! -f TestState.json ]]; then
-        echo "测试状态文件TestState.json不存在，无法确认测试项结果"
-        return 1
-    fi
-    local fail=0
-    if [[ -n "$CHECK_LIST" ]]; then
-        IFS=',' read -ra ITEMS <<< "$CHECK_LIST"
-        for item in "${ITEMS[@]}"; do
-            bg=$(jq -r --arg k "$item" '.[$k].bg // ""' TestState.json)
-            if [[ "$bg" != "green" ]]; then
-                echo "测试项未通过:$item"
-                fail=1
-            fi
-        done
-    fi
-    return $fail
-}
-
-if ! check_testitems; then
-    msg="老化失败:存在未通过测试项"
-    echo "$msg"
-    echo "FAIL:$msg $(date '+%Y-%m-%d %H:%M:%S')" > $RESULT_FILE
-    echo "老化失败，停止稳定性测试"
-    sh sh/stopstress.sh
-    if confirm_shutdown "老化失败：存在未通过测试项
-将在30秒后自动关机，点击[取消]则不关机"; then
-        echo "老化失败，关机"
-        do_poweroff
-    fi
-    exit 1
-fi
 
 echo "老化测试时间到达，开始上传测试记录"
 
