@@ -380,7 +380,6 @@ class MainForm():
         self.BTN_XXDU = tkinter.Button(self.Form, text="信息读取", font=DefFont, bg="whitesmoke", command=self.GetInfo)
         self.BTN_XXDU.place(x=600, y=6, width=140, height=33)
 
-        self.AgingProcess =None
         # 老化4H自动关机
         self.BTN_Aging = tkinter.Button(self.Form, text="老化4H自动关机", font=DefFont, bg="whitesmoke", command=self.AgingTest)
         self.BTN_Aging.place(x=1060, y=6, width=140, height=33)
@@ -759,7 +758,7 @@ class MainForm():
                 return
         code =self.RunTestScriptExt("上传前检查",self.BTN_UploadTestLog,"sh/uploadlogcheck.sh");
         if (code != 0):
-            self.Log_Error("上传前检查失败，无法开始老化测试")
+            self.Log_Error("上传前检查失败，无法开始上传测试日志")
             return
         self.RunTestScript("上传测试日志",self.BTN_UploadTestLog,"sh/uploadlog.sh")
 
@@ -770,12 +769,9 @@ class MainForm():
             if(self.CheckSuccess[btn].cget('bg') != 'green'):
                 self.Log_Error("存在未通过测试项，无法开始老化测试:"+btn)
                 return
-        if (self.AgingProcess and self.AgingProcess.poll() is None):
-            self.Log_Error("老化测试正在运行中")
-            return
         code =self.RunTestScriptExt("上传前检查",self.BTN_Aging,"sh/uploadlogcheck.sh");
         if (code != 0):
-            self.Log_Error("上传前检查失败，无法开始老化测试")
+            self.Log_Error("上传前检查失败，无法开始老化4H自动关机")
             return
         open('Tester', 'w').write(self.TXT_User.get().strip())
         open('SN', 'w').write(self.TXT_SN.get().strip())
