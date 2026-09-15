@@ -1,5 +1,5 @@
 #!/bin/sh
-killall -q stress > /dev/null 2>&1
+killall -q stress-ng > /dev/null 2>&1
 killall -q glxgears > /dev/null 2>&1
 killall -q fio > /dev/null 2>&1
 rm -rf /usr/share/applications/LinuxTestTools.desktop

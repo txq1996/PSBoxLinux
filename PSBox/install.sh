@@ -83,12 +83,12 @@ else
         echo "检测到 apt，执行更新并安装..."
         apt update
         # 直接运行 apt 安装命令
-        apt install -y ntpdate memtester mesa-utils ipmitool alsa-utils lm-sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tk scrot
+        apt install -y ntpdate memtester mesa-utils ipmitool alsa-utils lm-sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress-ng python3-psutil python3-requests python3-tk scrot dmidecode unzip zip net-tools
 
     elif command -v dnf &> /dev/null; then
         echo "检测到 dnf ,执行更新并安装..."
         dnf makecache
-        dnf install -y ntpdate memtester glx-utils ipmitool alsa-utils lm_sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress python3-psutil python3-requests python3-tkinter scrot
+        dnf install -y ntpdate memtester glx-utils ipmitool alsa-utils lm_sensors ffmpeg xorriso fio lshw zenity curl mplayer jq smartmontools stress-ng python3-psutil python3-requests python3-tkinter scrot dmidecode unzip zip net-tools
     else
         echo "❌ 错误: 系统既没有 apt 也没有 dnf"
         exit 1
