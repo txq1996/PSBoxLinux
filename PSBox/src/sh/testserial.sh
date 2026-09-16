@@ -47,8 +47,7 @@ for tty in $DEVICES; do
         PASS=$(($PASS + 1))   
     else
         echo "$tty:测试失败"   
-    
-
+    fi
 done
 echo "通过$PASS/总数$TOTAL"
 if(($PASS >= $CHECKNUM));then
