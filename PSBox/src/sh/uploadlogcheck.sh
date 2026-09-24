@@ -9,6 +9,17 @@ then
 	exit 1
 fi
 
+SSN=$(dmidecode -s system-serial-number)
+if [[ $SSN  == $SN ]] 
+then
+	echo "系统SN验证成功 $SN"
+else
+	echo "系统SN验证失败 $SN "
+	echo "MES SN: $SN"
+	echo "系统SN: $SSN"
+	exit 1
+fi
+
 
 
 if  cat re | jq .description -r | grep -q '试用' 

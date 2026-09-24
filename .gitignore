@@ -356,4 +356,7 @@ FodyWeavers.xsd
 /PSBoxXunFeiServer/src/Ascend-hdk-310p-mcu_24.6.3.hpm
 /*/src/deb/*
 /PSBoxServer/src/*/upgrade_bmc_v4
-/.trae/documents
+/.trae
+/.commandcode
+/.codebuddy
+/.idea
