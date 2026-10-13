@@ -1,0 +1,69 @@
+# Release Notes
+### V2.4.1
+
+一个完善版本
+
+### V2.4.0
+
+区分update buff size 和 update file size，解决verify arm分支无法正确校验问题.
+
+### V2.3.0
+
+Kltool:
+解决没有RAS区更新挂死的问题
+
+### V2.2.4
+
+klbootmgr:
+解决修该启动项后产生重复启动项问题.
+SetupTool:
+优化配置文件过大，导致挂死问题。
+Kltool:
+优化帮助信息等问题。
+
+### V2.2.3
+
+klbootmgr:
+增加设置平台信息等命令。
+SetupTool:
+1、解决export和import同时输入不报错的问题
+2、解决龙芯平台下界面小键盘输入问题。
+3、解决单层结构无效的问题
+klupdate:
+解决命令不完全匹配的问题
+
+### V2.2.2
+
+添加了klupdate verify及kldmi的dryrun模式。
+
+### V2.2.1
+
+SetupTool：
+解决windows下界面导出问题
+
+
+### V2.2.0
+
+添加对fts5000c-e的支持
+
+### V2.1.1
+
+klbootmgr：
+可以指定固定Variable下的启动顺序
+
+
+### V2.1.0
+
+klbootmgr：
+优化klbootmgr功能，无需产生中间文件
+
+
+### V2.0.0
+
+1、解决UOS加签后功能无法使用的问题 
+ 2、缩减window工具大小
+SetupTool：
+优化modify的执行时间
+
+
+
