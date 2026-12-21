@@ -460,15 +460,6 @@ class MainForm():
             self.BTN_ClearAndShutdown.place(x=1060, y=115, width=140, height=60)
             
 
-        # DVD-RW测试
-        self.BTN_DVDRW = tkinter.Button(self.Form, text="DVD-RW测试", font=DefaultFont, bg="whitesmoke")
-        self.BTN_DVDRW.config(command=lambda: self.RunTestScriptAsync("DVD-RW测试",self.BTN_DVDRW,"sh/dvdrwtest.sh"))
-        self.BTN_DVDRW.place(x=10, y=180, width=140, height=60)
-
-        self.BTN_Iperf3Test = tkinter.Button(self.Form, text="网卡数据传输测试1", font=DefaultFont, bg="whitesmoke")
-        self.BTN_Iperf3Test.config(command=lambda: self.RunTestScriptAsync("网卡数据传输检测1",self.BTN_Iperf3Test,"sh/testdownload.sh"))
-        self.BTN_Iperf3Test.place(x=160, y=180, width=140, height=60)
-
         # 获取主机SN
         self.BTN_GetMESSN = tkinter.Button(self.Form, text="获取主机SN", font=DefaultFont, bg="whitesmoke")
         self.BTN_GetMESSN.config(command=self.GetMESSN)
@@ -478,11 +469,6 @@ class MainForm():
         self.BTN_SerialTest = tkinter.Button(self.Form, text="串口测试", font=DefaultFont, bg="whitesmoke")
         self.BTN_SerialTest.config(command=lambda: self.RunTestScriptAsync("串口测试",self.BTN_SerialTest,"sh/testserial.sh"))
         self.BTN_SerialTest.place(x=460, y=180, width=140, height=60)
-
-        # PGM9000写入DMI
-        self.BTN_M900DMI = tkinter.Button(self.Form, text="PGM900写入DMI", font=DefaultFont, bg="whitesmoke")
-        self.BTN_M900DMI.config(command=lambda: self.RunTestScriptAsync("PGM900写入DMI",self.BTN_M900DMI,"sh/M900DMI.sh"))
-        self.BTN_M900DMI.place(x=610, y=180, width=140, height=60)
 
         # 配置核对2
         self.BTN_CheckInfo2 = tkinter.Button(self.Form, text="配置核对2", font=DefaultFont, bg="whitesmoke")
