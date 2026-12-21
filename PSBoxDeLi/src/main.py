@@ -421,8 +421,8 @@ class MainForm():
         self.BTN_AudioTest2.place(x=160, y=115, width=140, height=60)
 
         # 写入SSN
-        self.BTN_SSNWrite = tkinter.Button(self.Form, text="写入SSN", font=DefaultFont, bg="whitesmoke")
-        self.BTN_SSNWrite.config(command=lambda: self.RunTestScriptAsync("写入SSN",self.BTN_SSNWrite,"sh/writessn.sh"))
+        self.BTN_SSNWrite = tkinter.Button(self.Form, text="写入得力SN SKU", font=DefaultFont, bg="whitesmoke")
+        self.BTN_SSNWrite.config(command=lambda: self.RunTestScriptAsync("写入得力SN SKU",self.BTN_SSNWrite,"sh/writessn.sh"))
         self.BTN_SSNWrite.place(x=310, y=115, width=140, height=60)
 
         # 摄像头测试
