@@ -1,0 +1,12 @@
+1.确保文件可执行：
+  bash
+  chmod +x kldmi
+
+2.查看当前原始信息（备份）：
+  sudo dmidecode -t system     (记录所有系统信息）
+
+3.执行写入命令：
+  sudo ./kldmi --sn=新sn
+
+4.验证修改：（需要重启）
+  sudo dmidecode -s system-serial-number

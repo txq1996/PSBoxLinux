@@ -1,0 +1,53 @@
+kldmi
+
+
+kldmi utility: update smbios data in the flash chip.
+Copyright (c) 2005-2024, Kunlun BIOS, Kunlun Technology (Beijing) Co., Ltd.
+
+Usage: 
+  kldmi [Options]
+
+Options:
+System Information (Type 1):
+ --mfr=Manufacturer                    Set System Manufacturer.
+ --prodname=ProductName                Set System Product Name.
+ --ver=Version                         Set System Version.
+ --sn=SerialNumber                     Set System Serial Number.
+ --sku=SKUNumber                       Set System SKU Number.
+ --family=Family                       Set System Family.
+ --uuid={auto|UUID}                    Set System UUID.
+                                       UUID format: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
+                                       'X' should be: 0-9, A-F or a-f.
+
+Baseboard/Module Information (Type 2):
+ --bdmfr=BaseBoardManufacturer         Set BaseBoard Manufacturer.
+ --bdprodname=BaseBoardProductName     Set BaseBoard Product Name.
+ --bdver=BaseBoardVersion              Set BaseBoard Version.
+ --bdsn=BaseBoardSerialNumber          Set BaseBoard Serial Number.
+ --bdasset=AssetTag                    Set BaseBoard Asset Tag.
+ --bdcha=ChassisLocation               Set Location in Chassis.
+
+System Enclosure or Chassis (Type 3):
+ --chamfr=ChassisManufacturer          Set Chassis Manufacturer.
+ --chaver=ChassisVersion               Set Chassis Version.
+ --chasn=ChassisSerialNumber           Set Chassis Serial Number.
+ --chaasset=ChassisAssetTagNo          Set Chassis Asset Tag Number.
+
+System Enclosure or Chassis (Type 11):
+ --strings=Strings                     Set Strings.
+
+Other:
+ --file=SmbiosFile                     Set the path of SMBIOS file, containing DMI data.
+ --config=CfgFile                      Set the path of configuration file.
+ -i, --platinfo                        Display platform information, such as flash size, sector size etc.
+ --plat=PLATFORM                       Set Platform, such as: FT-2000/4, D2000/8, FT-2000+/64, FT-2500,S5000C, Loongson-3A or 3A5000.
+                                       Loongson-3A:     For LS3A4000
+                                       3A5000: For LS3A5000
+                                       3C5000: For LS3C5000
+                                       3A6000: For LS3A6000
+                                       Hygon: For HYGON
+                                       ZHAOXIN: For ZHAOXIN
+ -b, --backup                          Backup the smbios data in flash into file dmi.bin.
+ -v, --version                         Show the version.
+ -h, --help                            Show this message.
+
