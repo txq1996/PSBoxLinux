@@ -1,6 +1,7 @@
 # -*-coding:utf-8-*-
 import datetime
 import tkinter
+import tkinter.messagebox
 import _thread
 import os
 import time
@@ -438,12 +439,12 @@ class MainForm():
         # Smart
         self.BTN_DiskInfo = tkinter.Button(self.Form, text="Smart测试", font=DefaultFont, bg="whitesmoke")
         self.BTN_DiskInfo.config(command=lambda: self.RunTestScriptAsync("Smart测试",self.BTN_DiskInfo,"sh/checksmart.sh"))
-        self.BTN_DiskInfo.place(x=610, y=115, width=140, height=60)
+        self.BTN_DiskInfo.place(x=760, y=115, width=140, height=60)
         
         # BIOS
         self.BTN_CheckBiosVer = tkinter.Button(self.Form, text="BIOS核对", font=DefaultFont, bg="whitesmoke")
         self.BTN_CheckBiosVer.config(command=lambda: self.RunTestScriptAsync("BIOS测试",self.BTN_CheckBiosVer,"sh/checkbiosver.sh"))
-        self.BTN_CheckBiosVer.place(x=760, y=115, width=140, height=60)
+        self.BTN_CheckBiosVer.place(x=610, y=115, width=140, height=60)
         self.CheckItems[self.BTN_CheckBiosVer.cget('text')]=self.BTN_CheckBiosVer
         
         if os.path.exists("TESTOS"):
@@ -451,9 +452,10 @@ class MainForm():
             self.BTN_ExitTestMode = tkinter.Button(self.Form, text="退出测试模式", font=DefaultFont, bg="whitesmoke",command=lambda: self.RunTestScriptAsync("退出测试模式",self.BTN_ExitTestMode,"sh/exittestmode.sh"))
             self.BTN_ExitTestMode.place(x=1060, y=180, width=140, height=60)
         else:
+            # 清除测试软件功能已取消，x=910,y=115位置留空，防止误点清除测试软件
             # 清除测试软件
-            self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefaultFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
-            self.BTN_Clear.place(x=910, y=115, width=140, height=60)
+            # self.BTN_Clear = tkinter.Button(self.Form, text="清除测试软件", font=DefaultFont, bg="whitesmoke",command=lambda:os.system("bash sh/clear.sh"))
+            # self.BTN_Clear.place(x=910, y=115, width=140, height=60)
 
             # 清除并关机
             self.BTN_ClearAndShutdown = tkinter.Button(self.Form, text="清除并关机", font=DefaultFont, bg="whitesmoke",command=lambda:os.system("bash sh/clearandshutdown.sh"))
@@ -522,16 +524,20 @@ class MainForm():
         self.TXT_User.focus_set()
         
 
-        # 显示上次老化测试结果
+        # 显示上次老化测试结果，并在弹窗中再次显示相同日志内容
         if os.path.exists("AgingResult"):
             agingResult = open("AgingResult", 'r').read().strip()
+            logMessage = "上次老化测试结果:" + agingResult
             if agingResult.startswith("PASS"):
-                self.LogAuto("上次老化测试结果:" + agingResult)
+                self.LogAuto(logMessage)
+                showResultPopup = tkinter.messagebox.showinfo
             else:
-                self.LogError("上次老化测试结果:" + agingResult)
+                self.LogError(logMessage)
+                showResultPopup = tkinter.messagebox.showwarning
                 if agingResult.startswith("RUNNING"):
-                    agingResult = "上次老化测试异常中断(运行中断电或被强制终止)\n" + agingResult
-                    self.LogError("上次老化测试结果:" + agingResult)
+                    logMessage = "上次老化测试结果:上次老化测试异常中断(运行中断电或被强制终止)\n" + agingResult
+                    self.LogError(logMessage)
+            self.Form.after(200, lambda: showResultPopup("老化测试结果", logMessage, parent=self.Form))
 
         self.Form.mainloop()
         os.system("bash sh/exitcommand.sh")

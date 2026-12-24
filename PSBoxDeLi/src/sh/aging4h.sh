@@ -1,9 +1,10 @@
 #!/bin/bash
 # 老化4H自动关机(由主界面"老化4H自动关机"按钮启动，无需参数)
 # 流程: 每秒轮询稳定性测试进程存活和CPU温度
-#       4H到达 -> 上传测试记录(失败重试3次) -> 延迟确认后关机(可取消)
-#       稳定性测试异常退出 / CPU高温持续超阈值 -> 停止稳定性测试 -> 延迟确认后关机(可取消)
+#       4H到达 -> 上传测试记录(失败重试3次) -> shutdown -h +1 延迟关机，脚本立即返回结果
+#       稳定性测试异常退出 / CPU高温持续超阈值 -> 停止稳定性测试 -> shutdown -h +1 延迟关机
 #       首次启动时稳定性测试未运行 -> 直接失败，不关机
+#       脚本提前退出: 上传成功返回0，上传失败或老化异常返回1，主程序据此更新按钮颜色
 # 结果写入 AgingResult，下次开机由主程序显示；环境变量 AGING_TEST=1 时不真正关机
 
 TOTAL_SEC=14400
@@ -12,26 +13,14 @@ HIGH_SEC=180
 
 RESULT_FILE=AgingResult
 
-do_poweroff() {
+# 延迟关机: 立即返回主程序更新按钮状态，1分钟后关机
+schedule_shutdown() {
     if [[ "$AGING_TEST" == "1" ]]; then
         echo "[AGING_TEST] 测试模式，跳过关机"
     else
-        sync
-        poweroff
+        echo "将在1分钟后自动关机"
+        shutdown -h +1
     fi
-}
-
-# 延迟确认关机: 30秒内点击[取消]则不关机(返回1)，确定或超时则关机(返回0)
-confirm_shutdown() {
-    timeout 30 zenity --question --title "老化测试" --width 420 --height 160 \
-        --text "$1" 2>/dev/null
-    local rc=$?
-    if [[ $rc -eq 1 ]]; then
-        echo "已取消自动关机，请人工处理"
-        return 1
-    fi
-    # 0=用户确定关机 124=30秒超时自动关机 127=zenity不可用自动关机
-    return 0
 }
 
 echo "RUNNING:$(date '+%Y-%m-%d %H:%M:%S')" > $RESULT_FILE
@@ -63,11 +52,7 @@ while :; do
         echo "FAIL:$msg $(date '+%Y-%m-%d %H:%M:%S')" > $RESULT_FILE
         echo "老化失败，停止稳定性测试"
         sh sh/stopstress.sh
-        if confirm_shutdown "老化失败：稳定性测试异常退出
-将在30秒后自动关机，点击[取消]则不关机"; then
-            echo "老化失败，关机"
-            do_poweroff
-        fi
+        schedule_shutdown
         exit 1
     fi
 
@@ -85,11 +70,7 @@ while :; do
                 echo "FAIL:$msg $(date '+%Y-%m-%d %H:%M:%S')" > $RESULT_FILE
                 echo "老化失败，停止稳定性测试"
                 sh sh/stopstress.sh
-                if confirm_shutdown "老化失败：CPU高温${TEMP}℃持续${HIGH_SEC}秒
-将在30秒后自动关机，点击[取消]则不关机"; then
-                    echo "老化失败，关机"
-                    do_poweroff
-                fi
+                schedule_shutdown
                 exit 1
             fi
         else
@@ -121,17 +102,14 @@ done
 
 if (( UPLOAD_OK == 1 )); then
     echo "PASS:老化4H测试通过 $(date '+%Y-%m-%d %H:%M:%S')" > $RESULT_FILE
-    UPLOAD_TEXT="老化测试完成，测试记录上传成功
-将在30秒后自动关机，点击[取消]则不关机"
 else
     echo "FAIL:老化4H测试通过但测试记录上传失败(已重试3次) $(date '+%Y-%m-%d %H:%M:%S')" > $RESULT_FILE
-    UPLOAD_TEXT="老化测试完成，但测试记录上传失败(已重试3次)
-将在30秒后自动关机，点击[取消]则不关机"
     echo "测试记录上传失败(已重试3次)"
 fi
 
-if confirm_shutdown "$UPLOAD_TEXT"; then
-    echo "老化测试完成，关机"
-    do_poweroff
+schedule_shutdown
+if (( UPLOAD_OK == 1 )); then
+    exit 0
+else
+    exit 1
 fi
-exit 0
